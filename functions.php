@@ -706,6 +706,71 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 }
 
 /**
+ * Normalise ACF taxonomy field values to term IDs.
+ *
+ * @param mixed $categories Term objects, IDs, or mixed.
+ * @return int[]
+ */
+function travelseen_term_ids_from_field( $categories ) {
+	$term_ids = array();
+	if ( ! is_array( $categories ) ) {
+		return $term_ids;
+	}
+
+	foreach ( $categories as $term ) {
+		if ( is_object( $term ) && isset( $term->term_id ) ) {
+			$term_ids[] = (int) $term->term_id;
+		} elseif ( is_numeric( $term ) ) {
+			$term_ids[] = (int) $term;
+		}
+	}
+
+	return array_values( array_filter( $term_ids ) );
+}
+
+/**
+ * Category terms for Edit / Trending topic nav.
+ *
+ * @param int[] $term_ids Preferred term IDs (preserves order when possible).
+ * @return WP_Term[]
+ */
+function travelseen_edit_nav_terms( $term_ids = array() ) {
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+
+	if ( $term_ids ) {
+		$terms = array();
+		foreach ( $term_ids as $term_id ) {
+			$term = get_term( $term_id, 'category' );
+			if ( $term instanceof WP_Term && ! is_wp_error( $term ) ) {
+				$terms[] = $term;
+			}
+		}
+		return $terms;
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => true,
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return array();
+	}
+
+	$filtered = array();
+	foreach ( $terms as $term ) {
+		if ( 1 === (int) $term->term_id && count( $terms ) > 1 ) {
+			continue;
+		}
+		$filtered[] = $term;
+	}
+
+	return $filtered;
+}
+
+/**
  * Resolve the Been & Seen feature post.
  *
  * Uses a pinned post when set; otherwise the latest published post

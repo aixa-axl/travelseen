@@ -84,4 +84,16 @@
   .ts-been-seen-meta {
     @apply flex w-full max-w-[303px] flex-col gap-[18px] font-sans text-sm leading-normal text-primary;
   }
+
+  .ts-edit-featured-image {
+    @apply relative aspect-[16/11] w-full overflow-hidden bg-primary/10 md:aspect-[16/10] xl:aspect-auto xl:h-[533px];
+  }
+
+  .ts-edit-grid {
+    @apply flex flex-col gap-7 md:grid md:grid-cols-2 md:gap-5 xl:grid-cols-3;
+  }
+
+  .ts-edit-card {
+    @apply flex w-full flex-col;
+  }
 }

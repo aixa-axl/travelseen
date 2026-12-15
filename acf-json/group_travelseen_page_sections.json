@@ -530,6 +530,137 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_edit": {
+                    "key": "layout_ts_edit",
+                    "name": "edit",
+                    "label": "The TravelSeen Edit",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_edit_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The TravelSeen Edit",
+                            "maxlength": "",
+                            "placeholder": "The TravelSeen Edit",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_edit_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The latest from TravelSeen",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_edit_categories",
+                            "label": "Categories",
+                            "name": "categories",
+                            "aria-label": "",
+                            "type": "taxonomy",
+                            "instructions": "Topic nav + auto feed. Leave Posts empty to show the latest post from each selected category (first card is featured). Leave empty to use the most recently active categories.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "taxonomy": "category",
+                            "add_term": 0,
+                            "save_terms": 0,
+                            "load_terms": 0,
+                            "return_format": "object",
+                            "field_type": "multi_select",
+                            "allow_null": 1,
+                            "bidirectional": 0,
+                            "multiple": 0,
+                            "bidirectional_target": []
+                        },
+                        {
+                            "key": "field_ts_edit_posts",
+                            "label": "Posts",
+                            "name": "posts",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Optional. Leave empty to auto-update with the latest post per category. First post is the featured story.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search",
+                                "taxonomy"
+                            ],
+                            "return_format": "object",
+                            "min": "",
+                            "max": "",
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "bidirectional": 0,
+                            "bidirectional_target": []
+                        },
+                        {
+                            "key": "field_ts_edit_posts_count",
+                            "label": "Number of posts",
+                            "name": "posts_count",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "Total stories including the featured one (default 4 = 1 featured + 3 grid).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 4,
+                            "min": 1,
+                            "max": 12,
+                            "placeholder": "4",
+                            "step": 1,
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -558,5 +689,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765817400
+    "modified": 1765818000
 }
