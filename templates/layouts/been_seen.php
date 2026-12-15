@@ -2,20 +2,60 @@
 /**
  * Layout: Been & Seen feature.
  *
- * Fields: image, title, author, excerpt, link, logo.
+ * Fields: post, image, title, author, excerpt, link, logo.
+ * Connecting a post fills image / title / author / excerpt / CTA from that post
+ * unless an override field is set.
  *
  * @package TravelSeen
  */
 
-$image   = get_sub_field( 'image' );
-$title   = get_sub_field( 'title' );
-$author  = get_sub_field( 'author' );
-$excerpt = get_sub_field( 'excerpt' );
-$link    = get_sub_field( 'link' );
-$logo    = get_sub_field( 'logo' );
+$post_obj = get_sub_field( 'post' );
+$image    = get_sub_field( 'image' );
+$title    = get_sub_field( 'title' );
+$author   = get_sub_field( 'author' );
+$excerpt  = get_sub_field( 'excerpt' );
+$link     = get_sub_field( 'link' );
+$logo     = get_sub_field( 'logo' );
+
+$post_id = 0;
+if ( $post_obj instanceof WP_Post ) {
+	$post_id = (int) $post_obj->ID;
+} elseif ( is_numeric( $post_obj ) ) {
+	$post_id = (int) $post_obj;
+}
 
 $image_url = travelseen_image_url( $image, 'full' );
 $image_alt = travelseen_image_alt( $image );
+
+if ( ! $image_url && $post_id && has_post_thumbnail( $post_id ) ) {
+	$thumb_id  = get_post_thumbnail_id( $post_id );
+	$image_url = wp_get_attachment_image_url( $thumb_id, 'full' );
+	$image_alt = trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) );
+	if ( '' === $image_alt ) {
+		$image_alt = get_the_title( $post_id );
+	}
+}
+
+if ( ! $title && $post_id ) {
+	$title = get_the_title( $post_id );
+}
+
+if ( ! $author && $post_id ) {
+	$author = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) );
+}
+
+if ( ! $excerpt && $post_id ) {
+	$excerpt = get_the_excerpt( $post_id );
+}
+
+$cta_url    = ! empty( $link['url'] ) ? $link['url'] : '';
+$cta_label  = ! empty( $link['title'] ) ? $link['title'] : __( 'Read the travel diary →', 'travelseen' );
+$cta_target = ! empty( $link['target'] ) ? $link['target'] : '';
+$cta_rel    = '_blank' === $cta_target ? 'noopener noreferrer' : '';
+
+if ( ! $cta_url && $post_id ) {
+	$cta_url = get_permalink( $post_id );
+}
 
 if ( ! $image_url && ! $title && ! $excerpt ) {
 	return;
@@ -25,11 +65,6 @@ $logo_url = travelseen_image_url( $logo, 'full' );
 if ( ! $logo_url ) {
 	$logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.svg';
 }
-
-$cta_url    = ! empty( $link['url'] ) ? $link['url'] : '';
-$cta_label  = ! empty( $link['title'] ) ? $link['title'] : __( 'Read the travel diary →', 'travelseen' );
-$cta_target = ! empty( $link['target'] ) ? $link['target'] : '';
-$cta_rel    = '_blank' === $cta_target ? 'noopener noreferrer' : '';
 ?>
 <section class="ts-been-seen relative w-full overflow-hidden bg-primary text-primary">
 	<?php if ( $image_url ) : ?>

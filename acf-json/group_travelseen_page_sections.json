@@ -363,13 +363,41 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_ts_been_seen_post",
+                            "label": "Post",
+                            "name": "post",
+                            "aria-label": "",
+                            "type": "post_object",
+                            "instructions": "Connect a post to pull its featured image, title, author, excerpt, and permalink. Override any field below if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "return_format": "object",
+                            "multiple": 0,
+                            "allow_null": 1,
+                            "bidirectional": 0,
+                            "ui": 1,
+                            "bidirectional_target": []
+                        },
+                        {
                             "key": "field_ts_been_seen_image",
-                            "label": "Background image",
+                            "label": "Background image override",
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Full-bleed landscape photo. Sky/open area should leave room for the logo and copy.",
-                            "required": 1,
+                            "instructions": "Optional if a post is connected — otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
+                            "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
@@ -400,11 +428,11 @@
                         },
                         {
                             "key": "field_ts_been_seen_title",
-                            "label": "Title",
+                            "label": "Title override",
                             "name": "title",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Wrap italic words in *asterisks*, e.g. Three nights at Anassa, *Cyprus*",
+                            "instructions": "Leave blank to use the post title. Wrap italic words in *asterisks*, e.g. Three nights at Anassa, *Cyprus*",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -420,11 +448,11 @@
                         },
                         {
                             "key": "field_ts_been_seen_author",
-                            "label": "Author",
+                            "label": "Author override",
                             "name": "author",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "",
+                            "instructions": "Leave blank to use the post author name.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -440,11 +468,11 @@
                         },
                         {
                             "key": "field_ts_been_seen_excerpt",
-                            "label": "Excerpt",
+                            "label": "Excerpt override",
                             "name": "excerpt",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "",
+                            "instructions": "Leave blank to use the post excerpt.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -460,11 +488,11 @@
                         },
                         {
                             "key": "field_ts_been_seen_link",
-                            "label": "CTA link",
+                            "label": "CTA link override",
                             "name": "link",
                             "aria-label": "",
                             "type": "link",
-                            "instructions": "Button label defaults to “Read the travel diary →” if the link title is empty.",
+                            "instructions": "Leave blank to link to the connected post. Label defaults to “Read the travel diary →” if empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -505,5 +533,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765816500
+    "modified": 1765817000
 }
