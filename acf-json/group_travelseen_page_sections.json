@@ -154,6 +154,56 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_intro": {
+                    "key": "layout_ts_intro",
+                    "name": "intro",
+                    "label": "Intro",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_intro_text",
+                            "label": "Body text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Main centered paragraph (regular IvyOra Display).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Travel Seen brings you a curated view of the world through inspiring stories, insider recommendations and the latest in travel and lifestyle.",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_intro_tagline",
+                            "label": "Tagline",
+                            "name": "tagline",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Second line, shown in italic.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "For those who love to travel, even when they're not travelling.",
+                            "maxlength": "",
+                            "rows": 2,
+                            "placeholder": "",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -182,5 +232,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765814000
+    "modified": 1765815000
 }
