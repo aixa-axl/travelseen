@@ -36,7 +36,7 @@ if ( ! $posts ) {
 }
 ?>
 <section class="bg-white text-primary">
-	<div class="mx-auto flex max-w-site flex-col items-center gap-10 px-4 py-10 md:px-5 md:py-16 xl:px-5 xl:py-20">
+	<div class="ts-section gap-10">
 		<?php if ( $heading || $heading_emphasis || $subtitle ) : ?>
 			<header class="flex flex-col items-center gap-1 text-center text-primary">
 				<?php if ( $heading || $heading_emphasis ) : ?>

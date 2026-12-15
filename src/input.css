@@ -37,6 +37,14 @@
 }
 
 @layer components {
+  /**
+   * Shared page-section shell (Figma: 16/40 mobile, 20/80 desktop).
+   * Keep intro, trending, and future layouts on the same margins.
+   */
+  .ts-section {
+    @apply mx-auto flex w-full max-w-site flex-col items-center px-4 py-10 md:px-5 md:py-16 xl:px-5 xl:py-20;
+  }
+
   .ts-nav-link {
     @apply font-display text-base leading-none text-white no-underline;
   }
