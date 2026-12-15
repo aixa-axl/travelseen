@@ -48,4 +48,8 @@
   .ts-subscribe-btn {
     @apply inline-flex items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
   }
+
+  .ts-footer-link {
+    @apply font-sans text-xs uppercase leading-tight text-white no-underline transition hover:opacity-80 xl:text-sm xl:leading-normal;
+  }
 }

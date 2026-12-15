@@ -166,12 +166,17 @@ function travelseen_image_alt( $image ) {
  *
  * @param int|array|false $image Image field value.
  * @param string          $class CSS classes for the image.
- * @param string          $size  desktop|mobile logo asset when no ACF image.
+ * @param string          $size  desktop|mobile|footer logo asset when no ACF image.
  */
 function travelseen_the_logo( $image, $class = 'h-8 w-auto', $size = 'desktop' ) {
 	$url = travelseen_image_url( $image );
 	if ( ! $url ) {
-		$file = ( 'mobile' === $size ) ? 'logo-travelseen-sm.svg' : 'logo-travelseen.svg';
+		$files = array(
+			'mobile'  => 'logo-travelseen-sm.svg',
+			'footer'  => 'logo-travelseen-footer.svg',
+			'desktop' => 'logo-travelseen.svg',
+		);
+		$file = isset( $files[ $size ] ) ? $files[ $size ] : $files['desktop'];
 		$url  = TRAVELSEEN_URI . '/assets/images/' . $file;
 	}
 
@@ -421,4 +426,48 @@ function travelseen_the_header_nav( $class, $link_class = 'ts-nav-link-desktop' 
 		'header',
 		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline'
 	);
+}
+
+/**
+ * Print a footer nav column from ACF links or a menu location.
+ *
+ * @param string      $heading     Column heading.
+ * @param array|false $rows        ACF link rows.
+ * @param string      $location    Theme menu location fallback.
+ * @param string      $list_class  List classes.
+ * @param string      $heading_class Heading classes.
+ */
+function travelseen_the_footer_column( $heading, $rows, $location, $list_class, $heading_class = 'font-display text-[23px] leading-none text-white xl:text-4xl' ) {
+	$fallback_heading = $heading ? $heading : $location;
+	?>
+	<nav class="flex w-full flex-col gap-4 xl:w-[180px] xl:gap-10" aria-label="<?php echo esc_attr( $fallback_heading ); ?>">
+		<?php if ( $heading ) : ?>
+			<p class="<?php echo esc_attr( $heading_class ); ?>"><?php echo esc_html( $heading ); ?></p>
+		<?php endif; ?>
+		<?php
+		if ( ! travelseen_the_link_rows( $rows, $list_class, 'ts-footer-link' ) ) {
+			travelseen_the_menu(
+				$location,
+				$list_class . ' [&>li>a]:ts-footer-link'
+			);
+		}
+		?>
+	</nav>
+	<?php
+}
+
+/**
+ * Trust badge image URL from ACF or theme asset.
+ *
+ * @param int|array|false $image   ACF image.
+ * @param string          $fallback Filename in assets/images/.
+ * @return string
+ */
+function travelseen_trust_logo_url( $image, $fallback ) {
+	$url = travelseen_image_url( $image );
+	if ( $url ) {
+		return $url;
+	}
+
+	return TRAVELSEEN_URI . '/assets/images/' . ltrim( $fallback, '/' );
 }
