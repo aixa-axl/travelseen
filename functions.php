@@ -2,8 +2,6 @@
 /**
  * TravelSeen theme functions and definitions.
  *
- * Next: register flexible content `page_sections` + layout templates under templates/layouts/.
- *
  * @package TravelSeen
  */
 
@@ -470,4 +468,22 @@ function travelseen_trust_logo_url( $image, $fallback ) {
 	}
 
 	return TRAVELSEEN_URI . '/assets/images/' . ltrim( $fallback, '/' );
+}
+
+/**
+ * True when the first page section is a hero the header should overlay.
+ *
+ * @return bool
+ */
+function travelseen_header_overlays_hero() {
+	if ( ! function_exists( 'get_field' ) || ! is_singular() ) {
+		return false;
+	}
+
+	$sections = get_field( 'page_sections' );
+	if ( empty( $sections[0]['acf_fc_layout'] ) ) {
+		return false;
+	}
+
+	return 'hero' === $sections[0]['acf_fc_layout'];
 }

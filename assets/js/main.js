@@ -1,58 +1,125 @@
 /**
  * TravelSeen theme scripts.
- * Mobile / tablet navigation overlay.
  */
 (function () {
+  /**
+   * Mobile / tablet navigation overlay.
+   */
   const toggle = document.querySelector('[data-menu-toggle]');
   const closeButtons = document.querySelectorAll('[data-menu-close]');
   const panel = document.querySelector('[data-menu-panel]');
 
-  if (!toggle || !panel) {
-    return;
+  if (toggle && panel) {
+    const openMenu = function () {
+      panel.classList.remove('invisible', 'pointer-events-none', 'opacity-0');
+      panel.classList.add('opacity-100');
+      panel.setAttribute('aria-hidden', 'false');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('overflow-hidden');
+    };
+
+    const closeMenu = function () {
+      panel.classList.add('invisible', 'pointer-events-none', 'opacity-0');
+      panel.classList.remove('opacity-100');
+      panel.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('overflow-hidden');
+    };
+
+    toggle.addEventListener('click', function () {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    closeButtons.forEach(function (button) {
+      button.addEventListener('click', closeMenu);
+    });
+
+    panel.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.matchMedia('(min-width: 1280px)').matches) {
+        closeMenu();
+      }
+    });
   }
 
-  const openMenu = function () {
-    panel.classList.remove('invisible', 'pointer-events-none', 'opacity-0');
-    panel.classList.add('opacity-100');
-    panel.setAttribute('aria-hidden', 'false');
-    toggle.setAttribute('aria-expanded', 'true');
-    document.documentElement.classList.add('overflow-hidden');
-  };
-
-  const closeMenu = function () {
-    panel.classList.add('invisible', 'pointer-events-none', 'opacity-0');
-    panel.classList.remove('opacity-100');
-    panel.setAttribute('aria-hidden', 'true');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.remove('overflow-hidden');
-  };
-
-  toggle.addEventListener('click', function () {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
+  /**
+   * Hero slider — autoplay + dots (matches Figma afterDelay / onClick).
+   */
+  document.querySelectorAll('[data-hero-slider]').forEach(function (root) {
+    const slides = Array.prototype.slice.call(root.querySelectorAll('[data-hero-slide]'));
+    const dots = Array.prototype.slice.call(root.querySelectorAll('[data-hero-dot]'));
+    if (slides.length < 2) {
+      return;
     }
-  });
 
-  closeButtons.forEach(function (button) {
-    button.addEventListener('click', closeMenu);
-  });
+    let index = 0;
+    let timer = null;
+    const delay = parseInt(root.getAttribute('data-autoplay') || '6000', 10);
 
-  panel.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', closeMenu);
-  });
+    const setActive = function (next) {
+      index = (next + slides.length) % slides.length;
 
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
-  });
+      slides.forEach(function (slide, i) {
+        const active = i === index;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
 
-  window.addEventListener('resize', function () {
-    if (window.matchMedia('(min-width: 1280px)').matches) {
-      closeMenu();
-    }
+      dots.forEach(function (dot, i) {
+        const active = i === index;
+        dot.classList.toggle('w-12', active);
+        dot.classList.toggle('bg-white', active);
+        dot.classList.toggle('w-7', !active);
+        dot.classList.toggle('bg-secondary/50', !active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+
+    const stop = function () {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const start = function () {
+      stop();
+      if (delay > 0) {
+        timer = window.setInterval(function () {
+          setActive(index + 1);
+        }, delay);
+      }
+    };
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        const i = parseInt(dot.getAttribute('data-index') || '0', 10);
+        setActive(i);
+        start();
+      });
+    });
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+
+    start();
   });
 })();

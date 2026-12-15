@@ -1,0 +1,186 @@
+{
+    "key": "group_travelseen_page_sections",
+    "title": "Page sections",
+    "fields": [
+        {
+            "key": "field_ts_page_sections",
+            "label": "Page sections",
+            "name": "page_sections",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "Add and reorder page layouts. The Hero layout sits under a transparent header when first.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_ts_hero": {
+                    "key": "layout_ts_hero",
+                    "name": "hero",
+                    "label": "Hero",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_hero_slides",
+                            "label": "Slides",
+                            "name": "slides",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Full-bleed image slides. Italic word sits between “The” and the rest of the line.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "field_ts_hero_slide_emphasis",
+                            "button_label": "Add slide",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_hero_slide_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "Large landscape photo. Shown cover-cropped.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_ts_hero_slides"
+                                },
+                                {
+                                    "key": "field_ts_hero_slide_prefix",
+                                    "label": "Text before italic",
+                                    "name": "prefix",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Defaults to “The ”.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "The ",
+                                    "maxlength": "",
+                                    "placeholder": "The ",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_hero_slides"
+                                },
+                                {
+                                    "key": "field_ts_hero_slide_emphasis",
+                                    "label": "Italic word",
+                                    "name": "emphasis",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "e.g. places, hotels, people, experiences",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "experiences",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_hero_slides"
+                                },
+                                {
+                                    "key": "field_ts_hero_slide_suffix",
+                                    "label": "Text after italic",
+                                    "name": "suffix",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "e.g. worth travelling for.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "worth travelling for.",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_hero_slides"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ts_hero_autoplay",
+                            "label": "Autoplay interval (ms)",
+                            "name": "autoplay",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "Milliseconds between slides. Use 0 to disable autoplay. Default 6000.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 6000,
+                            "min": 0,
+                            "max": "",
+                            "placeholder": "6000",
+                            "step": 500,
+                            "prepend": "",
+                            "append": "ms"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": 0,
+            "max": 0,
+            "button_label": "Add section"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1765814000
+}

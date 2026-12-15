@@ -23,6 +23,10 @@ if ( ! $menu_tagline ) {
 
 $menu_icon  = TRAVELSEEN_URI . '/assets/images/icons/menu.svg';
 $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
+$overlay    = travelseen_header_overlays_hero();
+$header_class = $overlay
+	? 'absolute inset-x-0 top-0 z-50 bg-transparent text-white'
+	: 'relative z-50 bg-primary text-white';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -33,7 +37,7 @@ $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
 <body <?php body_class( 'min-h-screen flex flex-col bg-white text-primary antialiased' ); ?>>
 <?php wp_body_open(); ?>
 
-<header class="relative z-50 bg-primary text-white">
+<header class="<?php echo esc_attr( $header_class ); ?>">
 	<!-- Desktop (xl+) — tablet keeps the compact header + overlay menu -->
 	<div class="mx-auto hidden max-w-site items-start justify-between px-5 pb-1 pt-5 xl:flex">
 		<div class="flex w-[200px] shrink-0 flex-col items-start">

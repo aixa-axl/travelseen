@@ -2,8 +2,8 @@
 /**
  * Page template.
  *
- * Next: ACF Pro flexible content field `page_sections` will drive layouts
- * loaded from templates/layouts/{layout}.php. Do not hardcode page content here.
+ * Flexible field `page_sections` loads templates/layouts/{layout}.php.
+ * Do not hardcode page content fallbacks here.
  *
  * @package TravelSeen
  */
@@ -14,7 +14,6 @@ if ( have_posts() ) :
 	while ( have_posts() ) :
 		the_post();
 
-		// ACF Pro + flexible layouts come next. Loop page_sections when present.
 		if ( function_exists( 'have_rows' ) && have_rows( 'page_sections' ) ) :
 			while ( have_rows( 'page_sections' ) ) :
 				the_row();
