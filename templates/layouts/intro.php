@@ -23,7 +23,7 @@ if ( ! $text && ! $tagline ) {
 				</p>
 			<?php endif; ?>
 			<?php if ( $tagline ) : ?>
-				<p class="m-0 font-display text-[20px] italic leading-[1.2] text-primary md:text-[22px] xl:text-2xl">
+				<p class="m-0 font-display text-[20px] leading-[1.2] text-primary md:text-[22px] xl:text-2xl">
 					<?php echo esc_html( $tagline ); ?>
 				</p>
 			<?php endif; ?>
