@@ -21,6 +21,7 @@ function travelseen_setup() {
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_image_size( 'travelseen-card', 800, 1000, true );
 	add_theme_support(
 		'html5',
 		array(
@@ -55,7 +56,7 @@ function travelseen_enqueue_assets() {
 
 	wp_enqueue_style(
 		'travelseen-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap',
 		array(),
 		null
 	);
@@ -486,4 +487,145 @@ function travelseen_header_overlays_hero() {
 	}
 
 	return 'hero' === $sections[0]['acf_fc_layout'];
+}
+
+/**
+ * Render post titles with *emphasis* segments as italic IvyOra.
+ *
+ * @param string $title Raw post title.
+ * @return string Safe HTML.
+ */
+function travelseen_format_title( $title ) {
+	$title = (string) $title;
+	if ( '' === $title ) {
+		return '';
+	}
+
+	$parts  = preg_split( '/(\*[^*]+\*)/', $title, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$output = '';
+
+	foreach ( (array) $parts as $part ) {
+		if ( '' === $part ) {
+			continue;
+		}
+		if ( preg_match( '/^\*([^*]+)\*$/', $part, $matches ) ) {
+			$output .= '<em class="italic">' . esc_html( $matches[1] ) . '</em>';
+			continue;
+		}
+		$output .= esc_html( $part );
+	}
+
+	return $output;
+}
+
+/**
+ * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function travelseen_post_category_label( $post_id = 0 ) {
+	$terms = get_the_category( $post_id );
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return '';
+	}
+
+	$names = array();
+	foreach ( $terms as $term ) {
+		$names[] = $term->name;
+	}
+
+	return '— ' . implode( ', ', $names );
+}
+
+/**
+ * Author byline for cards. Uses co-authors if that plugin is active.
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function travelseen_post_byline( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+
+	if ( function_exists( 'get_coauthors' ) ) {
+		$authors = get_coauthors( $post_id );
+		$names   = array();
+		foreach ( (array) $authors as $author ) {
+			if ( ! empty( $author->display_name ) ) {
+				$names[] = $author->display_name;
+			}
+		}
+		if ( $names ) {
+			$last = array_pop( $names );
+			$line = $names ? implode( ', ', $names ) . ' & ' . $last : $last;
+			return sprintf(
+				/* translators: %s: author name(s) */
+				__( 'By %s', 'travelseen' ),
+				$line
+			);
+		}
+	}
+
+	$name = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) );
+	if ( ! $name ) {
+		return '';
+	}
+
+	return sprintf(
+		/* translators: %s: author name */
+		__( 'By %s', 'travelseen' ),
+		$name
+	);
+}
+
+/**
+ * Resolve posts for the Trending layout.
+ *
+ * @param array|null $selected Selected WP_Post objects from ACF relationship.
+ * @param int        $count    Max posts when auto-querying.
+ * @param array      $term_ids Optional category term IDs to filter the auto query.
+ * @return WP_Post[]
+ */
+function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() ) {
+	$count = max( 1, (int) $count );
+
+	if ( is_array( $selected ) && $selected ) {
+		$posts = array();
+		foreach ( $selected as $item ) {
+			if ( $item instanceof WP_Post ) {
+				$posts[] = $item;
+			} elseif ( is_numeric( $item ) ) {
+				$post = get_post( (int) $item );
+				if ( $post instanceof WP_Post ) {
+					$posts[] = $post;
+				}
+			}
+			if ( count( $posts ) >= $count ) {
+				break;
+			}
+		}
+		return $posts;
+	}
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $count,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	);
+
+	$term_ids = array_filter( array_map( 'intval', (array) $term_ids ) );
+	if ( $term_ids ) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'term_id',
+				'terms'    => $term_ids,
+			),
+		);
+	}
+
+	$query = new WP_Query( $args );
+	return $query->posts ? $query->posts : array();
 }

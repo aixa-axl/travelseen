@@ -204,6 +204,157 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_trending": {
+                    "key": "layout_ts_trending",
+                    "name": "trending",
+                    "label": "Trending Now",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_trending_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Regular part before the italic word. Include trailing space if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Trending ",
+                            "maxlength": "",
+                            "placeholder": "Trending ",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_trending_heading_emphasis",
+                            "label": "Heading italic",
+                            "name": "heading_emphasis",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown in IvyOra italic after the heading.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "now",
+                            "maxlength": "",
+                            "placeholder": "now",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_trending_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The latest from TravelSeen",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_trending_posts",
+                            "label": "Posts",
+                            "name": "posts",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Optional. Leave empty to show the latest posts automatically. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is…",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search",
+                                "taxonomy"
+                            ],
+                            "return_format": "object",
+                            "min": "",
+                            "max": "",
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "bidirectional": 0,
+                            "bidirectional_target": []
+                        },
+                        {
+                            "key": "field_ts_trending_posts_count",
+                            "label": "Number of posts",
+                            "name": "posts_count",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "How many cards to show (default 4).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 4,
+                            "min": 1,
+                            "max": 12,
+                            "placeholder": "4",
+                            "step": 1,
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_trending_categories",
+                            "label": "Limit to categories",
+                            "name": "categories",
+                            "aria-label": "",
+                            "type": "taxonomy",
+                            "instructions": "Only used when Posts is empty. Filter the automatic latest-posts query. Each post can still have multiple categories assigned in the editor.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "taxonomy": "category",
+                            "add_term": 0,
+                            "save_terms": 0,
+                            "load_terms": 0,
+                            "return_format": "object",
+                            "field_type": "multi_select",
+                            "allow_null": 1,
+                            "bidirectional": 0,
+                            "multiple": 0,
+                            "bidirectional_target": []
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -232,5 +383,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765815000
+    "modified": 1765815600
 }
