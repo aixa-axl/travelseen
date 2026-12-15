@@ -11,6 +11,7 @@ module.exports = {
         primary: '#0c1535',
         secondary: '#f1fafd',
         muted: '#6c738b',
+        gold: '#b09a72',
       },
       fontFamily: {
         display: ['"IvyOra Display"', 'Georgia', 'serif'],

@@ -771,6 +771,60 @@ function travelseen_edit_nav_terms( $term_ids = array() ) {
 }
 
 /**
+ * Resolve recent posts for a category-driven section (e.g. Jenside Track).
+ *
+ * @param array|null $selected Selected WP_Post objects from ACF relationship.
+ * @param int        $count    Max posts when auto-querying.
+ * @param array      $term_ids Category term IDs to filter the auto query.
+ * @return WP_Post[]
+ */
+function travelseen_category_recent_posts( $selected, $count = 2, $term_ids = array() ) {
+	$count = max( 1, (int) $count );
+
+	if ( is_array( $selected ) && $selected ) {
+		$posts = array();
+		foreach ( $selected as $item ) {
+			if ( $item instanceof WP_Post ) {
+				$posts[] = $item;
+			} elseif ( is_numeric( $item ) ) {
+				$post = get_post( (int) $item );
+				if ( $post instanceof WP_Post ) {
+					$posts[] = $post;
+				}
+			}
+			if ( count( $posts ) >= $count ) {
+				break;
+			}
+		}
+		return $posts;
+	}
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $count,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	$term_ids = array_filter( array_map( 'intval', (array) $term_ids ) );
+	if ( $term_ids ) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'term_id',
+				'terms'    => $term_ids,
+			),
+		);
+	}
+
+	$query = new WP_Query( $args );
+	return $query->posts ? $query->posts : array();
+}
+
+/**
  * Resolve the Been & Seen feature post.
  *
  * Uses a pinned post when set; otherwise the latest published post

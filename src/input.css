@@ -96,4 +96,32 @@
   .ts-edit-card {
     @apply flex w-full flex-col;
   }
+
+  .ts-jenside-portrait {
+    @apply aspect-square w-full xl:aspect-[338/381];
+  }
+
+  .ts-jenside-card-image {
+    @apply aspect-[16/11] xl:aspect-square xl:min-h-0 xl:flex-1;
+  }
+
+  .ts-jenside-card {
+    @apply flex w-full flex-col bg-primary;
+  }
+
+  .ts-jenside-layout {
+    @apply flex flex-col gap-10 xl:grid xl:grid-cols-3 xl:items-start xl:gap-6;
+  }
+
+  .ts-jenside-posts {
+    @apply flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-5 xl:contents;
+  }
+
+  .ts-jenside-post-a {
+    @apply xl:pt-10;
+  }
+
+  .ts-jenside-post-b {
+    @apply xl:pt-24;
+  }
 }
