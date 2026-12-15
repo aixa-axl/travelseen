@@ -629,3 +629,53 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 	$query = new WP_Query( $args );
 	return $query->posts ? $query->posts : array();
 }
+
+/**
+ * Resolve the Been & Seen feature post.
+ *
+ * Uses a pinned post when set; otherwise the latest published post
+ * (optionally limited to category term IDs).
+ *
+ * @param WP_Post|int|null $pinned   Optional pinned post.
+ * @param array            $term_ids Optional category term IDs for auto mode.
+ * @return WP_Post|null
+ */
+function travelseen_been_seen_post( $pinned = null, $term_ids = array() ) {
+	if ( $pinned instanceof WP_Post ) {
+		return $pinned;
+	}
+	if ( is_numeric( $pinned ) && (int) $pinned > 0 ) {
+		$post = get_post( (int) $pinned );
+		if ( $post instanceof WP_Post ) {
+			return $post;
+		}
+	}
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 1,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	$term_ids = array_filter( array_map( 'intval', (array) $term_ids ) );
+	if ( $term_ids ) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'term_id',
+				'terms'    => $term_ids,
+			),
+		);
+	}
+
+	$query = new WP_Query( $args );
+	if ( empty( $query->posts[0] ) || ! ( $query->posts[0] instanceof WP_Post ) ) {
+		return null;
+	}
+
+	return $query->posts[0];
+}

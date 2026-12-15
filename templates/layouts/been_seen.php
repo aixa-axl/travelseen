@@ -2,27 +2,35 @@
 /**
  * Layout: Been & Seen feature.
  *
- * Fields: post, image, title, author, excerpt, link, logo.
- * Connecting a post fills image / title / author / excerpt / CTA from that post
- * unless an override field is set.
+ * Fields: post, categories, image, title, author, excerpt, link, logo.
+ * Defaults to the latest post (auto-updates). Pin a post to lock it.
+ * Override fields win when filled.
  *
  * @package TravelSeen
  */
 
-$post_obj = get_sub_field( 'post' );
-$image    = get_sub_field( 'image' );
-$title    = get_sub_field( 'title' );
-$author   = get_sub_field( 'author' );
-$excerpt  = get_sub_field( 'excerpt' );
-$link     = get_sub_field( 'link' );
-$logo     = get_sub_field( 'logo' );
+$pinned     = get_sub_field( 'post' );
+$categories = get_sub_field( 'categories' );
+$image      = get_sub_field( 'image' );
+$title      = get_sub_field( 'title' );
+$author     = get_sub_field( 'author' );
+$excerpt    = get_sub_field( 'excerpt' );
+$link       = get_sub_field( 'link' );
+$logo       = get_sub_field( 'logo' );
 
-$post_id = 0;
-if ( $post_obj instanceof WP_Post ) {
-	$post_id = (int) $post_obj->ID;
-} elseif ( is_numeric( $post_obj ) ) {
-	$post_id = (int) $post_obj;
+$term_ids = array();
+if ( is_array( $categories ) ) {
+	foreach ( $categories as $term ) {
+		if ( is_object( $term ) && isset( $term->term_id ) ) {
+			$term_ids[] = (int) $term->term_id;
+		} elseif ( is_numeric( $term ) ) {
+			$term_ids[] = (int) $term;
+		}
+	}
 }
+
+$feature_post = travelseen_been_seen_post( $pinned, $term_ids );
+$post_id      = $feature_post instanceof WP_Post ? (int) $feature_post->ID : 0;
 
 $image_url = travelseen_image_url( $image, 'full' );
 $image_alt = travelseen_image_alt( $image );

@@ -364,15 +364,15 @@
                     "sub_fields": [
                         {
                             "key": "field_ts_been_seen_post",
-                            "label": "Post",
+                            "label": "Pin a post",
                             "name": "post",
                             "aria-label": "",
                             "type": "post_object",
-                            "instructions": "Connect a post to pull its featured image, title, author, excerpt, and permalink. Override any field below if needed.",
+                            "instructions": "Leave empty to always show the latest published post (auto-updates). Pick a post only if you want to pin a specific story.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -391,12 +391,37 @@
                             "bidirectional_target": []
                         },
                         {
+                            "key": "field_ts_been_seen_categories",
+                            "label": "Limit auto-latest to categories",
+                            "name": "categories",
+                            "aria-label": "",
+                            "type": "taxonomy",
+                            "instructions": "Only used when Pin a post is empty. e.g. select a “Been & Seen” category so only those posts rotate in.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "taxonomy": "category",
+                            "add_term": 0,
+                            "save_terms": 0,
+                            "load_terms": 0,
+                            "return_format": "object",
+                            "field_type": "multi_select",
+                            "allow_null": 1,
+                            "bidirectional": 0,
+                            "multiple": 0,
+                            "bidirectional_target": []
+                        },
+                        {
                             "key": "field_ts_been_seen_image",
                             "label": "Background image override",
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Optional if a post is connected — otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
+                            "instructions": "Optional — otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -533,5 +558,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765817000
+    "modified": 1765817200
 }
