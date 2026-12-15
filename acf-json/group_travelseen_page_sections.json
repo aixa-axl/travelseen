@@ -277,7 +277,7 @@
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to show the latest posts automatically. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is…",
+                            "instructions": "Optional. Leave empty to auto-show the latest post in each category. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is…",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -311,7 +311,7 @@
                             "name": "posts_count",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many cards to show (default 4).",
+                            "instructions": "How many category cards to show (default 4). One latest post per category.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -329,11 +329,11 @@
                         },
                         {
                             "key": "field_ts_trending_categories",
-                            "label": "Limit to categories",
+                            "label": "Categories",
                             "name": "categories",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Only used when Posts is empty. Filter the automatic latest-posts query. Each post can still have multiple categories assigned in the editor.",
+                            "instructions": "Only used when Posts is empty. Pick categories (e.g. Hotels, Trends, People) to show the latest post from each. Leave empty to use the most recently active categories.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -558,5 +558,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765817200
+    "modified": 1765817400
 }

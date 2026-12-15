@@ -581,9 +581,12 @@ function travelseen_post_byline( $post_id = 0 ) {
 /**
  * Resolve posts for the Trending layout.
  *
+ * Manual relationship selection wins. Otherwise returns the latest post
+ * for each category (selected categories, or the most recently active ones).
+ *
  * @param array|null $selected Selected WP_Post objects from ACF relationship.
- * @param int        $count    Max posts when auto-querying.
- * @param array      $term_ids Optional category term IDs to filter the auto query.
+ * @param int        $count    Max cards when auto-querying.
+ * @param array      $term_ids Optional category term IDs for auto mode.
  * @return WP_Post[]
  */
 function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() ) {
@@ -607,27 +610,99 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 		return $posts;
 	}
 
-	$args = array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => $count,
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
-	);
+	return travelseen_latest_posts_per_category( $count, $term_ids );
+}
 
-	$term_ids = array_filter( array_map( 'intval', (array) $term_ids ) );
-	if ( $term_ids ) {
-		$args['tax_query'] = array(
+/**
+ * Latest published post for each category, up to $count cards.
+ *
+ * @param int   $count    Max posts to return.
+ * @param array $term_ids Category term IDs. Empty = most recently active categories.
+ * @return WP_Post[]
+ */
+function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() ) {
+	$count    = max( 1, (int) $count );
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+
+	if ( ! $term_ids ) {
+		$terms = get_terms(
 			array(
-				'taxonomy' => 'category',
-				'field'    => 'term_id',
-				'terms'    => $term_ids,
-			),
+				'taxonomy'   => 'category',
+				'hide_empty' => true,
+			)
 		);
+
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			return array();
+		}
+
+		$dated = array();
+		foreach ( $terms as $term ) {
+			// Skip default Uncategorized when other categories exist.
+			if ( 1 === (int) $term->term_id && count( $terms ) > 1 ) {
+				continue;
+			}
+
+			$query = new WP_Query(
+				array(
+					'post_type'           => 'post',
+					'post_status'         => 'publish',
+					'posts_per_page'      => 1,
+					'cat'                 => (int) $term->term_id,
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+					'fields'              => 'ids',
+					'orderby'             => 'date',
+					'order'               => 'DESC',
+				)
+			);
+
+			if ( empty( $query->posts[0] ) ) {
+				continue;
+			}
+
+			$dated[ (int) $term->term_id ] = (int) get_post_time( 'U', true, $query->posts[0] );
+		}
+
+		arsort( $dated, SORT_NUMERIC );
+		$term_ids = array_slice( array_keys( $dated ), 0, $count );
 	}
 
-	$query = new WP_Query( $args );
-	return $query->posts ? $query->posts : array();
+	$posts = array();
+	$seen  = array();
+
+	foreach ( $term_ids as $term_id ) {
+		if ( count( $posts ) >= $count ) {
+			break;
+		}
+
+		$query = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 1,
+				'cat'                 => (int) $term_id,
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+			)
+		);
+
+		if ( empty( $query->posts[0] ) || ! ( $query->posts[0] instanceof WP_Post ) ) {
+			continue;
+		}
+
+		$post = $query->posts[0];
+		if ( isset( $seen[ $post->ID ] ) ) {
+			continue;
+		}
+
+		$seen[ $post->ID ] = true;
+		$posts[]           = $post;
+	}
+
+	return $posts;
 }
 
 /**
