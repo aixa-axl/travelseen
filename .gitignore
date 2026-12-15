@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

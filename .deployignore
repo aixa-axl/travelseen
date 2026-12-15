@@ -1,0 +1,15 @@
+# Keep deploy payload to theme runtime files only
+.git/
+.github/
+.gitignore
+.deployignore
+node_modules/
+package.json
+package-lock.json
+tailwind.config.js
+src/
+*.md
+.DS_Store
+.editorconfig
+.eslintrc*
+.prettierrc*
