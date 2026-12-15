@@ -24,6 +24,17 @@ if ( '' === $posts_count || null === $posts_count ) {
 	$posts_count = 2;
 }
 
+// Brand title fallbacks (ACF defaults only apply when the layout is first added).
+if ( null === $heading_prefix || false === $heading_prefix || '' === trim( (string) $heading_prefix ) ) {
+	$heading_prefix = 'The ';
+}
+if ( ! $heading_emphasis ) {
+	$heading_emphasis = 'Jenside';
+}
+if ( null === $heading_suffix || false === $heading_suffix || '' === trim( (string) $heading_suffix ) ) {
+	$heading_suffix = ' Track';
+}
+
 if ( ! $post_label ) {
 	$post_label = __( 'Latest from Jen', 'travelseen' );
 }
@@ -58,49 +69,27 @@ if ( ! $cta_url && $category instanceof WP_Term ) {
 }
 
 $has_heading = $heading_prefix || $heading_emphasis || $heading_suffix;
-$wordmark    = TRAVELSEEN_URI . '/assets/images/jenside-wordmark.svg';
-$track_mark  = TRAVELSEEN_URI . '/assets/images/jenside-track-wordmark.svg';
 
 if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 	return;
 }
 ?>
 <section class="ts-jenside overflow-hidden bg-primary text-secondary">
-	<div class="ts-jenside-frame relative mx-auto w-full max-w-site">
-		<?php // Desktop wordmarks — Figma 1280 frame coords. ?>
+	<div class="ts-jenside-frame relative mx-auto w-full max-w-site overflow-hidden">
+		<?php // Desktop wordmarks — oversized so edges clip (Figma overflow). ?>
 		<?php if ( $has_heading ) : ?>
-			<img
-				class="pointer-events-none absolute left-[505px] top-[-14px] z-0 hidden w-[799px] max-w-none select-none xl:block"
-				src="<?php echo esc_url( $wordmark ); ?>"
-				alt=""
-				aria-hidden="true"
-				width="799"
-				height="276"
-				decoding="async"
-			/>
-			<img
-				class="pointer-events-none absolute left-[628px] top-[830px] z-0 hidden w-[659px] max-w-none select-none xl:block"
-				src="<?php echo esc_url( $track_mark ); ?>"
-				alt=""
-				aria-hidden="true"
-				width="659"
-				height="222"
-				decoding="async"
-			/>
+			<p class="ts-jenside-wordmark-top" aria-hidden="true">
+				<span class="not-italic"><?php echo esc_html( $heading_prefix ); ?></span><em class="not-italic italic"><?php echo esc_html( $heading_emphasis ); ?></em>
+			</p>
+			<p class="ts-jenside-wordmark-bottom" aria-hidden="true">
+				<?php echo esc_html( trim( $heading_suffix ) ); ?>
+			</p>
 		<?php endif; ?>
 
 		<div class="ts-jenside-shell relative z-10">
 		<?php if ( $has_heading ) : ?>
 			<h2 class="m-0 font-display text-[42px] leading-none text-white xl:sr-only">
-				<?php if ( $heading_prefix ) : ?>
-					<span><?php echo esc_html( $heading_prefix ); ?></span>
-				<?php endif; ?>
-				<?php if ( $heading_emphasis ) : ?>
-					<em class="not-italic italic"><?php echo esc_html( $heading_emphasis ); ?></em>
-				<?php endif; ?>
-				<?php if ( $heading_suffix ) : ?>
-					<span><?php echo esc_html( $heading_suffix ); ?></span>
-				<?php endif; ?>
+				<span><?php echo esc_html( $heading_prefix ); ?></span><em class="not-italic italic"><?php echo esc_html( $heading_emphasis ); ?></em><span><?php echo esc_html( $heading_suffix ); ?></span>
 			</h2>
 		<?php endif; ?>
 

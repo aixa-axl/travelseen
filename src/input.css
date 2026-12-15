@@ -100,7 +100,13 @@
   /**
    * Jenside Track — desktop matches Figma 1280×1027:
    * intro 338 @ x86, post A 331 @ x491, post B 331 @ x872 (gaps 67 / 50).
+   * Top/bottom wordmarks overflow and clip on the frame edges.
    */
+  .ts-jenside-wordmark-top,
+  .ts-jenside-wordmark-bottom {
+    display: none;
+  }
+
   .ts-jenside-shell {
     @apply relative z-10 mx-auto flex w-full max-w-site flex-col gap-10 px-6 py-8 md:px-5 md:py-12;
   }
@@ -146,6 +152,47 @@
     .ts-jenside-frame {
       min-height: 1027px;
       overflow: hidden;
+    }
+
+    .ts-jenside-wordmark-top {
+      display: block;
+      position: absolute;
+      top: -0.12em;
+      left: 50%;
+      z-index: 0;
+      margin: 0;
+      width: max-content;
+      max-width: none;
+      transform: translateX(-50%);
+      font-family: "IvyOra Display", Georgia, serif;
+      font-size: clamp(140px, 15.5vw, 200px);
+      font-weight: 400;
+      line-height: 0.85;
+      color: #f1fafd;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ts-jenside-wordmark-bottom {
+      display: block;
+      position: absolute;
+      bottom: -0.18em;
+      left: 50%;
+      z-index: 0;
+      margin: 0;
+      width: max-content;
+      max-width: none;
+      transform: translateX(-42%);
+      font-family: "IvyOra Display", Georgia, serif;
+      font-size: clamp(140px, 16vw, 210px);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 0.85;
+      color: #f1fafd;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
     }
 
     .ts-jenside-shell {
