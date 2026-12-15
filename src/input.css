@@ -76,4 +76,12 @@
   .ts-trending-image {
     @apply relative aspect-[4/5] w-full overflow-hidden bg-primary/10;
   }
+
+  .ts-been-seen {
+    @apply isolate;
+  }
+
+  .ts-been-seen-meta {
+    @apply flex w-full max-w-[303px] flex-col gap-[18px] font-sans text-sm leading-normal text-primary;
+  }
 }

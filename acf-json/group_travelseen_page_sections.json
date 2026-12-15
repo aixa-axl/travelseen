@@ -355,6 +355,128 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_been_seen": {
+                    "key": "layout_ts_been_seen",
+                    "name": "been_seen",
+                    "label": "Been & Seen",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_been_seen_image",
+                            "label": "Background image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Full-bleed landscape photo. Sky/open area should leave room for the logo and copy.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_been_seen_logo",
+                            "label": "Logo override",
+                            "name": "logo",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Optional. Defaults to the theme Been & Seen mark.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_been_seen_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Three nights at Anassa, *Cyprus*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Three nights at Anassa, *Cyprus*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_been_seen_author",
+                            "label": "Author",
+                            "name": "author",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Rosie Relton",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_been_seen_excerpt",
+                            "label": "Excerpt",
+                            "name": "excerpt",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_been_seen_link",
+                            "label": "CTA link",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Button label defaults to “Read the travel diary →” if the link title is empty.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -383,5 +505,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765815600
+    "modified": 1765816500
 }
