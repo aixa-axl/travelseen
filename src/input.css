@@ -97,31 +97,110 @@
     @apply flex w-full flex-col;
   }
 
+  /**
+   * Jenside Track — desktop matches Figma 1280×1027:
+   * intro 338 @ x86, post A 331 @ x491, post B 331 @ x872 (gaps 67 / 50).
+   */
+  .ts-jenside-shell {
+    @apply relative z-10 mx-auto flex w-full max-w-site flex-col gap-10 px-6 py-8 md:px-5 md:py-12;
+  }
+
+  .ts-jenside-intro {
+    @apply flex w-full flex-col gap-3.5;
+  }
+
   .ts-jenside-portrait {
-    @apply aspect-square w-full xl:aspect-[338/381];
+    @apply aspect-square w-full;
   }
 
   .ts-jenside-card-image {
-    @apply aspect-[16/11] xl:aspect-square xl:min-h-0 xl:flex-1;
+    @apply aspect-[16/11] w-full;
   }
 
-  .ts-jenside-card {
-    @apply flex w-full flex-col bg-primary;
+  .ts-jenside-card-link {
+    @apply flex h-full flex-col bg-primary text-inherit no-underline;
   }
 
   .ts-jenside-layout {
-    @apply flex flex-col gap-10 xl:grid xl:grid-cols-3 xl:items-start xl:gap-6;
+    @apply flex flex-col gap-10;
   }
 
-  .ts-jenside-posts {
-    @apply flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-5 xl:contents;
-  }
-
-  .ts-jenside-post-a {
-    @apply xl:pt-10;
-  }
-
+  .ts-jenside-post-a,
   .ts-jenside-post-b {
-    @apply xl:pt-24;
+    @apply w-full;
+  }
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .ts-jenside-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.25rem;
+    }
+
+    .ts-jenside-intro {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-jenside-frame {
+      min-height: 1027px;
+      overflow: hidden;
+    }
+
+    .ts-jenside-shell {
+      min-height: 1027px;
+      padding: 282px 77px 40px 86px;
+      gap: 0;
+      max-width: none;
+    }
+
+    .ts-jenside-layout {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .ts-jenside-intro {
+      width: 338px;
+      flex-shrink: 0;
+      gap: 0;
+    }
+
+    .ts-jenside-portrait {
+      width: 338px;
+      height: 381px;
+      aspect-ratio: auto;
+      margin-bottom: 35px;
+    }
+
+    .ts-jenside-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .ts-jenside-post-a {
+      width: 331px;
+      flex-shrink: 0;
+      margin-left: 67px;
+      margin-top: 39px;
+    }
+
+    .ts-jenside-post-b {
+      width: 331px;
+      flex-shrink: 0;
+      margin-left: 50px;
+      margin-top: 39px;
+    }
+
+    .ts-jenside-card-link {
+      height: 435px;
+    }
+
+    .ts-jenside-card-image {
+      aspect-ratio: auto;
+      flex: 1 1 0;
+      min-height: 0;
+    }
   }
 }
