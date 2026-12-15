@@ -155,46 +155,58 @@
       overflow: hidden;
     }
 
-    /* “The Jenside” — sized to clip both left and right edges of the 1280 frame */
+    /*
+     * Wordmarks sit on the frame (not the padded content shell),
+     * flush to the layout edges and clipped by overflow.
+     */
     .ts-jenside-wordmark-top {
       display: block;
       position: absolute;
-      top: -0.2em;
-      left: 50%;
+      top: -0.22em;
+      left: 0;
       z-index: 0;
       margin: 0;
-      width: max-content;
+      width: 100%;
       max-width: none;
-      transform: translateX(-50%);
+      padding: 0;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 22cqi; /* ~282px at 1280 — wider than the frame */
+      font-size: 28cqi;
       font-weight: 400;
-      line-height: 0.82;
-      letter-spacing: -0.02em;
+      font-style: normal;
+      line-height: 0.8;
+      letter-spacing: -0.03em;
       color: #f1fafd;
+      text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
     }
 
-    /* “Track” — starts mid-layout, overflows the right edge (Figma) */
+    .ts-jenside-wordmark-top em {
+      font-family: "IvyOra Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* “Track” — T starts at the left edge of the layout */
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      bottom: -0.22em;
-      left: 49%;
+      bottom: -0.24em;
+      left: 0;
       z-index: 0;
       margin: 0;
-      width: max-content;
+      width: 100%;
       max-width: none;
-      transform: none;
+      padding: 0;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 24cqi; /* ~307px at 1280 */
+      font-size: 36cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.82;
-      letter-spacing: -0.02em;
+      line-height: 0.8;
+      letter-spacing: -0.03em;
       color: #f1fafd;
+      text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;

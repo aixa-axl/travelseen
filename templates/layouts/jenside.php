@@ -79,7 +79,7 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 		<?php // Desktop wordmarks — oversized so edges clip (Figma overflow). ?>
 		<?php if ( $has_heading ) : ?>
 			<p class="ts-jenside-wordmark-top" aria-hidden="true">
-				<span class="not-italic"><?php echo esc_html( $heading_prefix ); ?></span><em class="not-italic italic"><?php echo esc_html( $heading_emphasis ); ?></em>
+				<span><?php echo esc_html( $heading_prefix ); ?></span><em><?php echo esc_html( $heading_emphasis ); ?></em>
 			</p>
 			<p class="ts-jenside-wordmark-bottom" aria-hidden="true">
 				<?php echo esc_html( trim( $heading_suffix ) ); ?>
@@ -89,7 +89,7 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 		<div class="ts-jenside-shell relative z-10">
 		<?php if ( $has_heading ) : ?>
 			<h2 class="m-0 font-display text-[42px] leading-none text-white xl:sr-only">
-				<span><?php echo esc_html( $heading_prefix ); ?></span><em class="not-italic italic"><?php echo esc_html( $heading_emphasis ); ?></em><span><?php echo esc_html( $heading_suffix ); ?></span>
+				<span><?php echo esc_html( $heading_prefix ); ?></span><em class="italic"><?php echo esc_html( $heading_emphasis ); ?></em><span><?php echo esc_html( $heading_suffix ); ?></span>
 			</h2>
 		<?php endif; ?>
 
