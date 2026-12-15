@@ -8,7 +8,7 @@
 </main>
 
 <footer class="mt-auto border-t border-slate-200 bg-slate-50">
-	<div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:px-8">
+	<div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
 		<div>
 			<?php
 			wp_nav_menu(
@@ -27,6 +27,19 @@
 			wp_nav_menu(
 				array(
 					'theme_location' => 'footer_col_2',
+					'container'      => false,
+					'menu_class'     => 'flex flex-col gap-2 text-sm text-slate-700',
+					'fallback_cb'    => false,
+					'depth'          => 1,
+				)
+			);
+			?>
+		</div>
+		<div>
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'footer_col_3',
 					'container'      => false,
 					'menu_class'     => 'flex flex-col gap-2 text-sm text-slate-700',
 					'fallback_cb'    => false,

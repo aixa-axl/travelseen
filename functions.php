@@ -42,6 +42,7 @@ function travelseen_setup() {
 			'header'       => __( 'Header menu', 'travelseen' ),
 			'footer_col_1' => __( 'Footer column 1', 'travelseen' ),
 			'footer_col_2' => __( 'Footer column 2', 'travelseen' ),
+			'footer_col_3' => __( 'Footer column 3', 'travelseen' ),
 			'footer_legal'  => __( 'Footer legal', 'travelseen' ),
 		)
 	);
