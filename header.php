@@ -1,15 +1,28 @@
 <?php
 /**
- * Theme header.
+ * Theme header — desktop / tablet / mobile from TravelSeen Figma.
  *
  * Options (Header & Footer → Header):
- * header_logo, header_nav_links, header_button.
+ * header_logo, header_tagline, header_nav_links, header_button,
+ * header_social, header_menu_tagline.
  *
  * @package TravelSeen
  */
 
-$logo   = function_exists( 'get_field' ) ? get_field( 'header_logo', 'option' ) : null;
-$button = function_exists( 'get_field' ) ? get_field( 'header_button', 'option' ) : null;
+$logo         = function_exists( 'get_field' ) ? get_field( 'header_logo', 'option' ) : null;
+$button       = function_exists( 'get_field' ) ? get_field( 'header_button', 'option' ) : null;
+$tagline      = function_exists( 'get_field' ) ? get_field( 'header_tagline', 'option' ) : '';
+$menu_tagline = function_exists( 'get_field' ) ? get_field( 'header_menu_tagline', 'option' ) : '';
+
+if ( ! $tagline ) {
+	$tagline = __( 'For the love of travel', 'travelseen' );
+}
+if ( ! $menu_tagline ) {
+	$menu_tagline = __( 'A little escapism to your inbox.', 'travelseen' );
+}
+
+$menu_icon  = TRAVELSEEN_URI . '/assets/images/icons/menu.svg';
+$close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -17,42 +30,116 @@ $button = function_exists( 'get_field' ) ? get_field( 'header_button', 'option' 
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'min-h-screen flex flex-col bg-white text-slate-900 antialiased' ); ?>>
+<body <?php body_class( 'min-h-screen flex flex-col bg-white text-primary antialiased' ); ?>>
 <?php wp_body_open(); ?>
 
-<header class="border-b border-slate-200">
-	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-		<a class="text-lg font-semibold tracking-tight text-slate-900" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php travelseen_the_logo( $logo, 'h-8 w-auto' ); ?>
+<header class="relative z-50 bg-primary text-white">
+	<!-- Desktop (xl+) — tablet keeps the compact header + overlay menu -->
+	<div class="mx-auto hidden max-w-site items-start justify-between px-5 pb-1 pt-5 xl:flex">
+		<div class="flex w-[200px] shrink-0 flex-col items-start">
+			<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 16 ); ?>
+		</div>
+
+		<div class="flex flex-col items-center justify-center gap-5">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-center gap-1 no-underline">
+				<?php travelseen_the_logo( $logo, 'h-[31px] w-[200px] max-w-[200px] object-contain', 'desktop' ); ?>
+				<span class="font-display text-sm italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
+			</a>
+			<nav aria-label="<?php esc_attr_e( 'Header menu', 'travelseen' ); ?>">
+				<?php travelseen_the_header_nav( 'm-0 flex list-none flex-wrap items-center justify-center gap-6 p-0' ); ?>
+			</nav>
+		</div>
+
+		<div class="flex w-[200px] shrink-0 justify-end">
+			<?php travelseen_the_subscribe_button( $button ); ?>
+		</div>
+	</div>
+
+	<!-- Mobile / tablet (< xl) -->
+	<div class="mx-auto flex max-w-site items-start justify-between p-4 xl:hidden">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start gap-1 no-underline">
+			<?php travelseen_the_logo( $logo, 'h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
+			<span class="font-display text-xs italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
 		</a>
 
 		<button
 			type="button"
-			class="inline-flex items-center justify-center rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 md:hidden"
+			class="inline-flex items-center justify-center self-stretch p-0"
 			data-menu-toggle
-			aria-controls="site-navigation"
+			aria-controls="mobile-navigation"
 			aria-expanded="false"
 		>
-			<span class="sr-only"><?php esc_html_e( 'Toggle menu', 'travelseen' ); ?></span>
-			<span aria-hidden="true"><?php esc_html_e( 'Menu', 'travelseen' ); ?></span>
+			<span class="sr-only"><?php esc_html_e( 'Open menu', 'travelseen' ); ?></span>
+			<img src="<?php echo esc_url( $menu_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
 		</button>
+	</div>
 
-		<nav
-			id="site-navigation"
-			class="hidden w-full items-center gap-6 md:flex md:w-auto"
-			data-menu-panel
-			aria-label="<?php esc_attr_e( 'Header menu', 'travelseen' ); ?>"
-		>
-			<?php travelseen_the_header_nav( 'flex flex-col gap-3 md:flex-row md:items-center md:gap-6 text-sm text-slate-700' ); ?>
-			<?php if ( ! empty( $button['url'] ) ) : ?>
-				<?php
-				travelseen_the_link(
-					$button,
-					'inline-flex items-center rounded-md bg-slate-900 px-3 py-2 text-sm font-medium text-white no-underline hover:bg-slate-800'
-				);
+	<!-- Full-screen mobile / tablet menu -->
+	<div
+		id="mobile-navigation"
+		class="invisible fixed inset-0 z-[100] flex flex-col bg-primary opacity-0 pointer-events-none transition-opacity duration-300 xl:hidden"
+		data-menu-panel
+		aria-hidden="true"
+	>
+		<div class="flex items-start justify-between p-4">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start gap-1 no-underline" data-menu-close>
+				<?php travelseen_the_logo( $logo, 'h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
+				<span class="font-display text-xs italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
+			</a>
+			<button type="button" class="inline-flex items-center justify-center p-0" data-menu-close>
+				<span class="sr-only"><?php esc_html_e( 'Close menu', 'travelseen' ); ?></span>
+				<img src="<?php echo esc_url( $close_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
+			</button>
+		</div>
+
+		<nav class="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-4" aria-label="<?php esc_attr_e( 'Header menu', 'travelseen' ); ?>">
+			<?php
+			$rows = function_exists( 'get_field' ) ? get_field( 'header_nav_links', 'option' ) : array();
+			if ( is_array( $rows ) && $rows ) :
 				?>
-			<?php endif; ?>
+				<ul class="m-0 flex list-none flex-col p-0">
+					<?php
+					$index = 0;
+					foreach ( $rows as $row ) :
+						$link = isset( $row['link'] ) ? $row['link'] : null;
+						if ( empty( $link['url'] ) ) {
+							continue;
+						}
+						$border = ( 0 === $index ) ? 'border-y' : 'border-b';
+						++$index;
+						?>
+						<li class="<?php echo esc_attr( $border ); ?> border-secondary/80 border-solid">
+							<a class="block px-2 py-6 font-display text-base leading-none text-white no-underline" href="<?php echo esc_url( $link['url'] ); ?>">
+								<?php echo esc_html( ! empty( $link['title'] ) ? $link['title'] : $link['url'] ); ?>
+							</a>
+						</li>
+						<?php
+					endforeach;
+					?>
+				</ul>
+				<?php
+			elseif ( has_nav_menu( 'header' ) ) :
+				wp_nav_menu(
+					array(
+						'theme_location' => 'header',
+						'container'      => false,
+						'menu_class'     => 'm-0 flex list-none flex-col p-0 [&>li]:border-b [&>li]:border-secondary/80 [&>li]:border-solid [&>li:first-child]:border-t [&>li>a]:block [&>li>a]:px-2 [&>li>a]:py-6 [&>li>a]:font-display [&>li>a]:text-base [&>li>a]:leading-none [&>li>a]:text-white [&>li>a]:no-underline',
+						'fallback_cb'    => false,
+						'depth'          => 1,
+					)
+				);
+			endif;
+			?>
 		</nav>
+
+		<div class="mt-auto flex flex-col gap-8 px-4 pb-10 pt-4">
+			<div class="flex flex-col gap-4">
+				<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-white"><?php esc_html_e( 'Follow us', 'travelseen' ); ?></p>
+				<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 26 ); ?>
+			</div>
+			<?php travelseen_the_subscribe_button( $button, 'ts-subscribe-btn w-full' ); ?>
+			<p class="m-0 text-center font-display text-xl italic leading-none text-white"><?php echo esc_html( $menu_tagline ); ?></p>
+		</div>
 	</div>
 </header>
 

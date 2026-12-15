@@ -25,7 +25,7 @@
             "name": "header_logo",
             "aria-label": "",
             "type": "image",
-            "instructions": "Shown in the site header. Falls back to the site name when empty.",
+            "instructions": "Optional override. Theme SVG wordmark is used when empty.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -36,6 +36,89 @@
             "return_format": "array",
             "library": "all",
             "preview_size": "medium"
+        },
+        {
+            "key": "field_ts_header_tagline",
+            "label": "Tagline",
+            "name": "header_tagline",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Under the logo. Defaults to “For the love of travel”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "For the love of travel",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_header_social",
+            "label": "Social links",
+            "name": "header_social",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Desktop header (left) and mobile menu. Use labels Instagram, TikTok, Facebook, or LinkedIn for icons.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add social link",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_ts_header_social_label",
+                    "label": "Label",
+                    "name": "label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Instagram",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ts_header_social"
+                },
+                {
+                    "key": "field_ts_header_social_url",
+                    "label": "URL",
+                    "name": "url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "parent_repeater": "field_ts_header_social"
+                }
+            ]
         },
         {
             "key": "field_ts_header_nav_links",
@@ -80,11 +163,11 @@
         },
         {
             "key": "field_ts_header_button",
-            "label": "Header button",
+            "label": "Subscribe button",
             "name": "header_button",
             "aria-label": "",
             "type": "link",
-            "instructions": "Optional CTA button in the header.",
+            "instructions": "Desktop header and mobile menu Subscribe CTA.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -93,6 +176,26 @@
                 "id": ""
             },
             "return_format": "array"
+        },
+        {
+            "key": "field_ts_header_menu_tagline",
+            "label": "Mobile menu tagline",
+            "name": "header_menu_tagline",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Shown under Subscribe in the mobile menu. Defaults to “A little escapism to your inbox.”",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "A little escapism to your inbox.",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_ts_footer_tab",
@@ -393,5 +496,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765807500
+    "modified": 1765810000
 }

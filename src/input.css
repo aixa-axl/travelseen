@@ -1,3 +1,51 @@
+@font-face {
+  font-family: 'IvyOra Display';
+  src: url('../fonts/IvyOraDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IvyOra Display';
+  src: url('../fonts/IvyOraDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IvyOra Display';
+  src: url('../fonts/IvyOraDisplay-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-primary antialiased;
+  }
+}
+
+@layer components {
+  .ts-nav-link {
+    @apply font-display text-base leading-none text-white no-underline;
+  }
+
+  .ts-nav-link-desktop {
+    @apply font-sans text-sm font-semibold uppercase leading-tight tracking-normal text-white no-underline;
+  }
+
+  .ts-subscribe-btn {
+    @apply inline-flex items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
+  }
+}

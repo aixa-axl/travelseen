@@ -6,7 +6,19 @@ module.exports = {
     './assets/js/**/*.js',
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: '#0c1535',
+        secondary: '#f1fafd',
+      },
+      fontFamily: {
+        display: ['"IvyOra Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        site: '1280px',
+      },
+    },
   },
   plugins: [],
 };

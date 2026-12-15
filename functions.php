@@ -49,16 +49,23 @@ function travelseen_setup() {
 add_action( 'after_setup_theme', 'travelseen_setup' );
 
 /**
- * Enqueue compiled CSS and theme JS.
+ * Enqueue fonts, compiled CSS, and theme JS.
  */
 function travelseen_enqueue_assets() {
 	$css_path = TRAVELSEEN_DIR . '/assets/css/style.css';
 	$js_path  = TRAVELSEEN_DIR . '/assets/js/main.js';
 
 	wp_enqueue_style(
+		'travelseen-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
 		'travelseen-style',
 		TRAVELSEEN_URI . '/assets/css/style.css',
-		array(),
+		array( 'travelseen-fonts' ),
 		file_exists( $css_path ) ? (string) filemtime( $css_path ) : TRAVELSEEN_VERSION
 	);
 
@@ -155,24 +162,161 @@ function travelseen_image_alt( $image ) {
 }
 
 /**
- * Print site logo from options, or site name text.
+ * Print site logo from options, theme SVG fallback, or site name text.
  *
  * @param int|array|false $image Image field value.
  * @param string          $class CSS classes for the image.
+ * @param string          $size  desktop|mobile logo asset when no ACF image.
  */
-function travelseen_the_logo( $image, $class = 'h-8 w-auto' ) {
+function travelseen_the_logo( $image, $class = 'h-8 w-auto', $size = 'desktop' ) {
 	$url = travelseen_image_url( $image );
-	if ( $url ) {
-		printf(
-			'<img src="%s" alt="%s" class="%s" />',
-			esc_url( $url ),
-			esc_attr( travelseen_image_alt( $image ) ),
-			esc_attr( $class )
-		);
-		return;
+	if ( ! $url ) {
+		$file = ( 'mobile' === $size ) ? 'logo-travelseen-sm.svg' : 'logo-travelseen.svg';
+		$url  = TRAVELSEEN_URI . '/assets/images/' . $file;
 	}
 
-	echo esc_html( get_bloginfo( 'name' ) );
+	printf(
+		'<img src="%s" alt="%s" class="%s" />',
+		esc_url( $url ),
+		esc_attr( travelseen_image_alt( $image ) ),
+		esc_attr( $class )
+	);
+}
+
+/**
+ * Social rows from Header & Footer options.
+ *
+ * @return array
+ */
+function travelseen_social_links() {
+	$rows = function_exists( 'get_field' ) ? get_field( 'header_social', 'option' ) : array();
+	if ( is_array( $rows ) && $rows ) {
+		return $rows;
+	}
+
+	return array(
+		array(
+			'label' => 'Instagram',
+			'url'   => '',
+		),
+		array(
+			'label' => 'TikTok',
+			'url'   => '',
+		),
+		array(
+			'label' => 'Facebook',
+			'url'   => '',
+		),
+		array(
+			'label' => 'LinkedIn',
+			'url'   => '',
+		),
+	);
+}
+
+/**
+ * Theme icon path for a social network label.
+ *
+ * @param string $label Network name.
+ * @return string
+ */
+function travelseen_social_icon_uri( $label ) {
+	$map = array(
+		'instagram' => 'instagram.svg',
+		'tiktok'    => 'tiktok.svg',
+		'facebook'  => 'facebook.svg',
+		'linkedin'  => 'linkedin.svg',
+	);
+	$key = strtolower( trim( (string) $label ) );
+
+	if ( ! isset( $map[ $key ] ) ) {
+		return '';
+	}
+
+	return TRAVELSEEN_URI . '/assets/images/icons/' . $map[ $key ];
+}
+
+/**
+ * Print social icon row.
+ *
+ * @param string $class List class.
+ * @param int    $size  Icon size in px.
+ */
+function travelseen_the_social_icons( $class = 'm-0 flex list-none items-center gap-3 p-0', $size = 16 ) {
+	$links = travelseen_social_links();
+	$size  = max( 1, (int) $size );
+
+	echo '<ul class="' . esc_attr( $class ) . '">';
+	foreach ( $links as $item ) {
+		$label = isset( $item['label'] ) ? $item['label'] : '';
+		$url   = isset( $item['url'] ) ? $item['url'] : '';
+		$icon  = travelseen_social_icon_uri( $label );
+
+		if ( ! $icon ) {
+			continue;
+		}
+
+		$img = sprintf(
+			'<img src="%s" alt="" width="%d" height="%d" class="block" style="width:%dpx;height:%dpx" />',
+			esc_url( $icon ),
+			$size,
+			$size,
+			$size,
+			$size
+		);
+
+		echo '<li>';
+		if ( $url ) {
+			printf(
+				'<a href="%s" class="block" target="_blank" rel="noopener noreferrer">%s<span class="sr-only">%s</span></a>',
+				esc_url( $url ),
+				$img, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				esc_html( $label )
+			);
+		} else {
+			echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '</li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Print the Subscribe button from options, or a default label.
+ *
+ * @param array|false $button Link field.
+ * @param string      $class  Button classes.
+ */
+function travelseen_the_subscribe_button( $button, $class = 'ts-subscribe-btn' ) {
+	$mail = TRAVELSEEN_URI . '/assets/images/icons/mail.svg';
+	$icon = sprintf(
+		'<img src="%s" alt="" width="20" height="20" class="block size-5" />',
+		esc_url( $mail )
+	);
+
+	if ( ! empty( $button['url'] ) ) {
+		$title  = ! empty( $button['title'] ) ? $button['title'] : __( 'Subscribe', 'travelseen' );
+		$target = ! empty( $button['target'] ) ? $button['target'] : '';
+		$rel    = '_blank' === $target ? 'noopener noreferrer' : '';
+		?>
+		<a
+			href="<?php echo esc_url( $button['url'] ); ?>"
+			class="<?php echo esc_attr( $class ); ?>"
+			<?php echo $target ? ' target="' . esc_attr( $target ) . '"' : ''; ?>
+			<?php echo $rel ? ' rel="' . esc_attr( $rel ) . '"' : ''; ?>
+		>
+			<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span><?php echo esc_html( $title ); ?></span>
+		</a>
+		<?php
+		return;
+	}
+	?>
+	<span class="<?php echo esc_attr( $class ); ?>">
+		<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<span><?php esc_html_e( 'Subscribe', 'travelseen' ); ?></span>
+	</span>
+	<?php
 }
 
 /**
@@ -202,11 +346,12 @@ function travelseen_the_link( $link, $class = '' ) {
 /**
  * Print a list of ACF link rows. Returns true when at least one link printed.
  *
- * @param array|false $rows  Repeater rows with a link sub field.
- * @param string      $class List class.
+ * @param array|false $rows       Repeater rows with a link sub field.
+ * @param string      $class      List class.
+ * @param string      $link_class Anchor class.
  * @return bool
  */
-function travelseen_the_link_rows( $rows, $class ) {
+function travelseen_the_link_rows( $rows, $class, $link_class = 'text-inherit no-underline hover:underline' ) {
 	if ( ! is_array( $rows ) || ! $rows ) {
 		return false;
 	}
@@ -221,7 +366,7 @@ function travelseen_the_link_rows( $rows, $class ) {
 		}
 		$printed = true;
 		echo '<li>';
-		travelseen_the_link( $link, 'text-inherit no-underline hover:underline' );
+		travelseen_the_link( $link, $link_class );
 		echo '</li>';
 	}
 	echo '</ul>';
@@ -260,16 +405,20 @@ function travelseen_the_menu( $location, $class ) {
 /**
  * Print header nav from ACF options, or the Header menu location.
  *
- * @param string $class Menu class.
+ * @param string $class      Menu / list class.
+ * @param string $link_class Anchor class for ACF rows.
  */
-function travelseen_the_header_nav( $class ) {
+function travelseen_the_header_nav( $class, $link_class = 'ts-nav-link-desktop' ) {
 	$rows = function_exists( 'get_field' ) ? get_field( 'header_nav_links', 'option' ) : array();
 
 	if ( is_array( $rows ) && $rows ) {
-		if ( travelseen_the_link_rows( $rows, $class ) ) {
+		if ( travelseen_the_link_rows( $rows, $class, $link_class ) ) {
 			return;
 		}
 	}
 
-	travelseen_the_menu( 'header', $class );
+	travelseen_the_menu(
+		'header',
+		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline'
+	);
 }
