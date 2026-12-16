@@ -294,7 +294,7 @@
 
   /**
    * Newsletter — desktop overlay card on photo; mobile/tablet stacked.
-   * Form via Fluent Forms shortcode (.ts-newsletter-fluent).
+   * Form via Reach CRM embed (.ts-newsletter-embed).
    */
   .ts-newsletter-bg {
     @apply relative z-0 block h-auto w-full object-cover;
@@ -319,19 +319,18 @@
     }
   }
 
-  .ts-newsletter-fluent,
-  .ts-newsletter-fluent .fluentform,
-  .ts-newsletter-fluent .frm-fluent-form {
+  .ts-newsletter-embed {
     width: 100%;
   }
 
-  .ts-newsletter-fluent .ff-el-group {
+  .ts-newsletter-embed form,
+  .ts-newsletter-embed .ff-el-group,
+  .ts-newsletter-embed .form-group {
     margin-bottom: 1rem;
   }
 
-  .ts-newsletter-fluent .ff-el-input--label,
-  .ts-newsletter-fluent .ff-el-input--label label,
-  .ts-newsletter-fluent label {
+  .ts-newsletter-embed label {
+    display: block;
     margin: 0 0 0.25rem;
     color: #fff;
     font-family: Inter, system-ui, sans-serif;
@@ -340,12 +339,12 @@
     line-height: 1.5;
   }
 
-  .ts-newsletter-fluent .ff-el-form-control,
-  .ts-newsletter-fluent input[type="text"],
-  .ts-newsletter-fluent input[type="email"],
-  .ts-newsletter-fluent input[type="tel"],
-  .ts-newsletter-fluent textarea,
-  .ts-newsletter-fluent select {
+  .ts-newsletter-embed input[type="text"],
+  .ts-newsletter-embed input[type="email"],
+  .ts-newsletter-embed input[type="tel"],
+  .ts-newsletter-embed input[type="number"],
+  .ts-newsletter-embed textarea,
+  .ts-newsletter-embed select {
     width: 100%;
     min-height: 42px;
     margin: 0;
@@ -358,20 +357,21 @@
     font-size: 0.75rem;
     line-height: 1.5;
     box-shadow: none;
+    box-sizing: border-box;
   }
 
-  .ts-newsletter-fluent .ff-el-form-control:focus,
-  .ts-newsletter-fluent input:focus,
-  .ts-newsletter-fluent textarea:focus,
-  .ts-newsletter-fluent select:focus {
+  .ts-newsletter-embed input:focus,
+  .ts-newsletter-embed textarea:focus,
+  .ts-newsletter-embed select:focus {
     border-color: #fff;
     outline: none;
     box-shadow: none;
   }
 
-  .ts-newsletter-fluent .ff-btn-submit,
-  .ts-newsletter-fluent button[type="submit"],
-  .ts-newsletter-fluent .ff-btn {
+  .ts-newsletter-embed button[type="submit"],
+  .ts-newsletter-embed input[type="submit"],
+  .ts-newsletter-embed .ff-btn-submit,
+  .ts-newsletter-embed .ff-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -392,44 +392,30 @@
     transition: background-color 0.15s ease;
   }
 
-  .ts-newsletter-fluent .ff-btn-submit:hover,
-  .ts-newsletter-fluent button[type="submit"]:hover,
-  .ts-newsletter-fluent .ff-btn:hover {
+  .ts-newsletter-embed button[type="submit"]:hover,
+  .ts-newsletter-embed input[type="submit"]:hover {
     background: rgba(255, 255, 255, 0.1);
   }
 
-  .ts-newsletter-fluent .ff-el-is-error .error,
-  .ts-newsletter-fluent .text-danger,
-  .ts-newsletter-fluent .error-text {
-    color: #fff;
-    font-size: 0.75rem;
-  }
-
-  .ts-newsletter-fluent .ff-message-success {
-    color: #fff;
-    font-size: 0.875rem;
-  }
-
   @media (min-width: 1280px) {
-    .ts-newsletter-fluent .ff-el-input--label,
-    .ts-newsletter-fluent .ff-el-input--label label,
-    .ts-newsletter-fluent label {
+    .ts-newsletter-embed label {
       font-size: 0.875rem;
     }
 
-    .ts-newsletter-fluent .ff-el-form-control,
-    .ts-newsletter-fluent input[type="text"],
-    .ts-newsletter-fluent input[type="email"],
-    .ts-newsletter-fluent input[type="tel"],
-    .ts-newsletter-fluent textarea,
-    .ts-newsletter-fluent select {
+    .ts-newsletter-embed input[type="text"],
+    .ts-newsletter-embed input[type="email"],
+    .ts-newsletter-embed input[type="tel"],
+    .ts-newsletter-embed input[type="number"],
+    .ts-newsletter-embed textarea,
+    .ts-newsletter-embed select {
       border-color: #fff;
       font-size: 0.875rem;
     }
 
-    .ts-newsletter-fluent .ff-btn-submit,
-    .ts-newsletter-fluent button[type="submit"],
-    .ts-newsletter-fluent .ff-btn {
+    .ts-newsletter-embed button[type="submit"],
+    .ts-newsletter-embed input[type="submit"],
+    .ts-newsletter-embed .ff-btn-submit,
+    .ts-newsletter-embed .ff-btn {
       width: auto;
       min-height: 0;
       border: 0;
@@ -439,9 +425,8 @@
       gap: 0.625rem;
     }
 
-    .ts-newsletter-fluent .ff-btn-submit:hover,
-    .ts-newsletter-fluent button[type="submit"]:hover,
-    .ts-newsletter-fluent .ff-btn:hover {
+    .ts-newsletter-embed button[type="submit"]:hover,
+    .ts-newsletter-embed input[type="submit"]:hover {
       background: rgba(12, 21, 53, 0.9);
     }
   }

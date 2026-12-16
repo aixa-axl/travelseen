@@ -1082,12 +1082,12 @@
                             "new_lines": ""
                         },
                         {
-                            "key": "field_ts_newsletter_shortcode",
-                            "label": "Fluent Forms shortcode",
-                            "name": "shortcode",
+                            "key": "field_ts_newsletter_crm_embed",
+                            "label": "Reach CRM embed code",
+                            "name": "crm_embed",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "Required for the form to appear. Paste from Fluent Forms \u2192 All Forms \u2192 Shortcode (e.g. [fluentform id=\"1\"]). Include First name, Last name, Email, and Subscribe.",
+                            "type": "textarea",
+                            "instructions": "Paste the Reach CRM form embed HTML/script when ready. It renders in the teal card form area; leave blank until you have the code. Theme styles common inputs/buttons to match the layout.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1097,9 +1097,9 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "[fluentform id=\"1\"]",
-                            "prepend": "",
-                            "append": ""
+                            "rows": 6,
+                            "placeholder": "<!-- Reach CRM embed -->",
+                            "new_lines": ""
                         },
                         {
                             "key": "field_ts_newsletter_privacy_text",
@@ -1188,5 +1188,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797425824
+    "modified": 1797426991
 }

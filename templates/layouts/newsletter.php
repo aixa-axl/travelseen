@@ -4,9 +4,9 @@
  *
  * Desktop: full-bleed image with teal card overlay.
  * Mobile/tablet: stacked image + teal panel.
- * Form: Fluent Forms shortcode.
+ * Form: Reach CRM embed code (ACF).
  *
- * Fields: image, eyebrow, heading, heading_emphasis, text, shortcode,
+ * Fields: image, eyebrow, heading, heading_emphasis, text, crm_embed,
  * privacy_text, privacy_link, show_social.
  *
  * @package TravelSeen
@@ -17,16 +17,15 @@ $eyebrow          = get_sub_field( 'eyebrow' );
 $heading          = get_sub_field( 'heading' );
 $heading_emphasis = get_sub_field( 'heading_emphasis' );
 $text             = get_sub_field( 'text' );
-$shortcode        = get_sub_field( 'shortcode' );
+$crm_embed        = get_sub_field( 'crm_embed' );
 $privacy_text     = get_sub_field( 'privacy_text' );
 $privacy_link     = get_sub_field( 'privacy_link' );
 $show_social      = get_sub_field( 'show_social' );
 
 $image_url = travelseen_image_url( $image, 'full' );
 $image_alt = travelseen_image_alt( $image );
-$shortcode = is_string( $shortcode ) ? trim( $shortcode ) : '';
+$crm_embed = is_string( $crm_embed ) ? trim( $crm_embed ) : '';
 
-// Allow the section to render without an image so the card/form still show while editing.
 $has_image = (bool) $image_url;
 
 $privacy_html = '';
@@ -52,7 +51,7 @@ if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
 	}
 }
 
-if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text && ! $shortcode && ! $privacy_html ) {
+if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text && ! $crm_embed && ! $privacy_html ) {
 	return;
 }
 ?>
@@ -97,9 +96,9 @@ if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text 
 			</div>
 
 			<div class="ts-newsletter-form flex w-full flex-col gap-4 px-4 pb-10 pt-4 xl:gap-4 xl:px-0 xl:pb-0 xl:pt-0">
-				<?php if ( $shortcode ) : ?>
-					<div class="ts-newsletter-fluent">
-						<?php echo do_shortcode( $shortcode ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fluent Forms shortcode HTML. ?>
+				<?php if ( $crm_embed ) : ?>
+					<div class="ts-newsletter-embed">
+						<?php echo $crm_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reach CRM embed HTML/script from ACF (editors only). ?>
 					</div>
 				<?php endif; ?>
 
