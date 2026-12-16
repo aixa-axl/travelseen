@@ -187,7 +187,8 @@
     }
 
     .ts-jenside-wordmark-top {
-      top: 0;
+      /* Pull past font metrics so caps sit flush with the section top edge. */
+      top: -0.14em;
       font-size: 20cqi;
     }
 
