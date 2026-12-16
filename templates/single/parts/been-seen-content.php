@@ -2,7 +2,7 @@
 /**
  * Been & Seen single — article content (flexible ACF blocks).
  *
- * Layouts: text, image, images_2, images_3.
+ * Layouts: text, image, images_2, images_3, cta.
  *
  * @package TravelSeen
  */
@@ -150,6 +150,119 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 						></button>
 					<?php endforeach; ?>
 				</div>
+			</div>
+			<?php
+
+		elseif ( 'cta' === $layout ) :
+			$eyebrow           = get_sub_field( 'eyebrow', false );
+			$heading           = get_sub_field( 'heading', false );
+			$lead              = get_sub_field( 'lead', false );
+			$body              = get_sub_field( 'body', false );
+			$cta_label         = get_sub_field( 'cta_label', false );
+			$cta_url           = get_sub_field( 'cta_url' );
+			$disclosure_title  = get_sub_field( 'disclosure_title', false );
+			$disclosure_text   = get_sub_field( 'disclosure_text', false );
+
+			$eyebrow          = is_string( $eyebrow ) ? trim( $eyebrow ) : '';
+			$heading          = is_string( $heading ) ? trim( $heading ) : '';
+			$lead             = is_string( $lead ) ? trim( $lead ) : '';
+			$body             = is_string( $body ) ? trim( $body ) : '';
+			$cta_label        = is_string( $cta_label ) ? trim( $cta_label ) : '';
+			$cta_url          = is_string( $cta_url ) ? trim( $cta_url ) : '';
+			$disclosure_title = is_string( $disclosure_title ) ? trim( $disclosure_title ) : '';
+			$disclosure_text  = is_string( $disclosure_text ) ? trim( $disclosure_text ) : '';
+
+			if ( '' === $heading && '' === $body && '' === $cta_label && '' === $disclosure_text ) {
+				continue;
+			}
+
+			$tags   = array();
+			$post_id = get_the_ID();
+			$cats    = get_the_category( $post_id );
+			if ( is_array( $cats ) ) {
+				foreach ( $cats as $term ) {
+					if ( ! ( $term instanceof WP_Term ) || 1 === (int) $term->term_id ) {
+						continue;
+					}
+					$tags[ strtolower( $term->name ) ] = $term->name;
+				}
+			}
+			$post_tags = get_the_tags( $post_id );
+			if ( is_array( $post_tags ) ) {
+				foreach ( $post_tags as $term ) {
+					if ( ! ( $term instanceof WP_Term ) ) {
+						continue;
+					}
+					$tags[ strtolower( $term->name ) ] = $term->name;
+				}
+			}
+			?>
+			<div class="ts-bs-article__block ts-bs-article__cta-shell">
+				<section class="ts-bs-article__cta" aria-label="<?php esc_attr_e( 'Plan your trip', 'travelseen' ); ?>">
+					<div class="ts-bs-article__cta-top">
+						<div class="ts-bs-article__cta-copy">
+							<?php if ( '' !== $eyebrow ) : ?>
+								<p class="ts-bs-article__cta-eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
+							<?php endif; ?>
+							<?php if ( '' !== $heading ) : ?>
+								<h2 class="ts-bs-article__cta-heading">
+									<?php echo travelseen_format_title( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+								</h2>
+							<?php endif; ?>
+							<?php if ( '' !== $lead ) : ?>
+								<p class="ts-bs-article__cta-lead"><?php echo travelseen_format_title( $lead ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></p>
+							<?php endif; ?>
+							<?php if ( '' !== $body ) : ?>
+								<div class="ts-bs-article__cta-body">
+									<?php echo wp_kses_post( wpautop( travelseen_format_title( $body ) ) ); ?>
+								</div>
+							<?php endif; ?>
+							<?php if ( '' !== $cta_label && '' !== $cta_url ) : ?>
+								<p class="ts-bs-article__cta-action">
+									<a class="ts-bs-article__cta-link" href="<?php echo esc_url( $cta_url ); ?>">
+										<span><?php echo esc_html( $cta_label ); ?></span>
+										<span class="ts-bs-article__cta-arrow" aria-hidden="true">→</span>
+									</a>
+								</p>
+							<?php elseif ( '' !== $cta_label ) : ?>
+								<p class="ts-bs-article__cta-action">
+									<span class="ts-bs-article__cta-link ts-bs-article__cta-link--static">
+										<span><?php echo esc_html( $cta_label ); ?></span>
+										<span class="ts-bs-article__cta-arrow" aria-hidden="true">→</span>
+									</span>
+								</p>
+							<?php endif; ?>
+						</div>
+
+						<?php if ( $tags ) : ?>
+							<p class="ts-bs-article__cta-tags">
+								<?php
+								$i = 0;
+								foreach ( $tags as $label ) :
+									if ( $i > 0 ) {
+										echo '<span class="sr-only">, </span>';
+									}
+									?>
+									<span><?php echo esc_html( $label ); ?></span>
+									<?php
+									++$i;
+								endforeach;
+								?>
+							</p>
+						<?php endif; ?>
+					</div>
+
+					<?php if ( '' !== $disclosure_title || '' !== $disclosure_text ) : ?>
+						<div class="ts-bs-article__cta-disclosure">
+							<?php if ( '' !== $disclosure_title ) : ?>
+								<p class="ts-bs-article__cta-disclosure-title"><?php echo esc_html( $disclosure_title ); ?></p>
+							<?php endif; ?>
+							<?php if ( '' !== $disclosure_text ) : ?>
+								<p class="ts-bs-article__cta-disclosure-text"><?php echo esc_html( $disclosure_text ); ?></p>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
+				</section>
 			</div>
 			<?php
 		endif;

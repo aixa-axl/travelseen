@@ -48,7 +48,7 @@
             "name": "bs_sections",
             "aria-label": "",
             "type": "flexible_content",
-            "instructions": "Build the diary body in order: text blocks, single images, pairs, and triples. Matches the Figma article layout.",
+            "instructions": "Build the diary body in order: text, images, pairs, triples, and the end CTA / disclosure panel.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -290,6 +290,173 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_bs_cta": {
+                    "key": "layout_ts_bs_cta",
+                    "name": "cta",
+                    "label": "CTA / disclosure",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_bs_cta_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Small uppercase line. Category tags top-right come from the post automatically.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Inspired to travel?",
+                            "maxlength": "",
+                            "placeholder": "Inspired to travel?",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Start planning your Anassa escape",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_lead",
+                            "label": "Lead line",
+                            "name": "lead",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional. Shown from tablet up (hidden on mobile), e.g. Inspired by our stay?",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Inspired by our stay?",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_body",
+                            "label": "Body",
+                            "name": "body",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Paragraph under the heading. Wrap italic words in *asterisks*.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "Explore Anassa in more detail…",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_label",
+                            "label": "CTA label",
+                            "name": "cta_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Arrow is added automatically.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Explore with Lux Collective",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_url",
+                            "label": "CTA URL",
+                            "name": "cta_url",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "https://"
+                        },
+                        {
+                            "key": "field_ts_bs_cta_disclosure_title",
+                            "label": "Disclosure title",
+                            "name": "disclosure_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Hosted experience disclosure",
+                            "maxlength": "",
+                            "placeholder": "Hosted experience disclosure",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_bs_cta_disclosure_text",
+                            "label": "Disclosure text",
+                            "name": "disclosure_text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "placeholder": "Our visit to Anassa was kindly hosted by the hotel. All views are our own.",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": "",
@@ -318,5 +485,5 @@
     "description": "Been & Seen diary fields: standfirst, author, and flexible article content.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797442800
+    "modified": 1797446400
 }
