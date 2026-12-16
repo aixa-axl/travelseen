@@ -906,6 +906,76 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_social": {
+                    "key": "layout_ts_social",
+                    "name": "social",
+                    "label": "As seen on social",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_social_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Regular part before the italic word. Include trailing space if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "As seen on ",
+                            "maxlength": "",
+                            "placeholder": "As seen on ",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_social_heading_emphasis",
+                            "label": "Heading italic",
+                            "name": "heading_emphasis",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown in IvyOra italic after the heading.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "social",
+                            "maxlength": "",
+                            "placeholder": "social",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_social_shortcode",
+                            "label": "Smash Balloon shortcode",
+                            "name": "shortcode",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Paste the Smash Balloon Instagram Feed shortcode from Instagram Feed → All Feeds (e.g. [instagram-feed feed=1]). Configure the feed for 12 posts and a 4-column grid; the theme styles the flush Instagram look.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "[instagram-feed feed=1]",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -934,5 +1004,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765819000
+    "modified": 1765888800
 }

@@ -267,4 +267,76 @@
       min-height: 0;
     }
   }
+
+  /**
+   * As seen on social — Smash Balloon Instagram Feed.
+   * Flush 2 / 3 / 4-col grid (mobile / tablet / desktop), ~2px gutters.
+   */
+  .ts-social #sb_instagram,
+  .ts-social .sbi {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .ts-social .sb_instagram_header,
+  .ts-social .sbi_header,
+  .ts-social .sbi_follow_btn,
+  .ts-social .sbi_load_btn,
+  .ts-social .sbi_footer,
+  .ts-social #sbi_load {
+    display: none !important;
+  }
+
+  .ts-social #sbi_images,
+  .ts-social .sbi_images {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ts-social .sbi_item {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: 1 / 1;
+  }
+
+  .ts-social .sbi_photo_wrap,
+  .ts-social .sbi_photo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ts-social .sbi_photo img,
+  .ts-social .sbi_imgLiquid_bgimg,
+  .ts-social .sbi_item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  @media (min-width: 768px) {
+    .ts-social #sbi_images,
+    .ts-social .sbi_images {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-social #sbi_images,
+    .ts-social .sbi_images {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 }
