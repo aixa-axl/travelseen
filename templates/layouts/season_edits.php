@@ -144,8 +144,24 @@ if ( '' === $heading && '' === $subtitle && ! $edits ) {
 								/>
 
 								<?php if ( '' !== $overlay ) : ?>
-									<p class="ts-season-edit__overlay pointer-events-none absolute z-10 m-0 font-display text-[28px] leading-none text-white xl:text-[40px] <?php echo $image_first ? 'bottom-4 left-4 xl:bottom-8 xl:left-10' : 'left-4 top-4 xl:bottom-8 xl:left-auto xl:right-10 xl:top-auto'; ?>">
-										<?php echo travelseen_format_title( $overlay ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+									<?php
+									$overlay_line_1 = $overlay;
+									$overlay_line_2 = '';
+									if ( preg_match( '/^(.*)\s+(\S+)$/u', $overlay, $overlay_parts ) ) {
+										$overlay_line_1 = trim( $overlay_parts[1] );
+										$overlay_line_2 = $overlay_parts[2];
+									}
+									$overlay_pos = $image_first
+										? 'bottom-4 left-4 text-left xl:bottom-8 xl:left-10'
+										: 'left-4 top-4 text-left xl:bottom-8 xl:left-auto xl:right-10 xl:top-auto xl:text-right';
+									?>
+									<p class="ts-season-edit__overlay pointer-events-none absolute z-10 m-0 font-display text-white <?php echo esc_attr( $overlay_pos ); ?>">
+										<span class="block">
+											<?php echo travelseen_format_title( $overlay_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+										</span>
+										<?php if ( '' !== $overlay_line_2 ) : ?>
+											<span class="block"><?php echo esc_html( $overlay_line_2 ); ?></span>
+										<?php endif; ?>
 									</p>
 								<?php endif; ?>
 

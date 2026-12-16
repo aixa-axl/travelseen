@@ -519,8 +519,34 @@
     border-top: 0.5px solid #6c738b;
   }
 
+  /**
+   * Jenside Track image wordmark — Figma ~323×123 on desktop
+   * (Jenside letterforms ~74px tall); mobile group ~171×65.
+   */
+  .ts-season-edit__overlay {
+    font-size: 2rem; /* 32px */
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+
   .ts-season-edit__overlay em {
     font-style: italic;
+    font-weight: 400;
+  }
+
+  @media (min-width: 768px) {
+    .ts-season-edit__overlay {
+      font-size: 3rem; /* 48px */
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-season-edit__overlay {
+      font-size: 4.5rem; /* 72px — matches Figma Jenside height */
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+    }
   }
 
   @media (min-width: 768px) {
