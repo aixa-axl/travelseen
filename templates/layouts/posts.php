@@ -54,14 +54,15 @@ if ( $fill_width ) {
 	$track_class .= ' ts-trending-track--fill';
 }
 
-$heading_align  = ( 'left' === $heading_align ) ? 'left' : 'center';
-// Left only on desktop (xl); mobile/tablet stay centered like existing layouts.
+$heading_align = ( 'left' === $heading_align ) ? 'left' : 'center';
+// Left on desktop only. w-full/self-stretch so .ts-section items-center
+// does not keep the header as a centered shrink-wrap block.
 $header_classes = ( 'left' === $heading_align )
-	? 'flex flex-col items-center gap-1 text-center text-primary xl:items-start xl:text-left'
+	? 'flex w-full flex-col items-center gap-1 self-stretch text-center text-primary xl:items-start xl:text-left'
 	: 'flex flex-col items-center gap-1 text-center text-primary';
 ?>
 <section class="bg-white text-primary">
-	<div class="ts-section gap-10">
+	<div class="ts-section gap-10<?php echo 'left' === $heading_align ? ' xl:items-stretch' : ''; ?>">
 		<?php if ( $heading || $heading_emphasis || $subtitle ) : ?>
 			<header class="<?php echo esc_attr( $header_classes ); ?>">
 				<?php if ( $heading || $heading_emphasis ) : ?>
