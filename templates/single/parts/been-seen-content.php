@@ -18,8 +18,8 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 		$layout = get_row_layout();
 
 		if ( 'text' === $layout ) :
-			$heading = get_sub_field( 'heading' );
-			$body    = get_sub_field( 'body' );
+			$heading = get_sub_field( 'heading', false );
+			$body    = get_sub_field( 'body', false );
 			$heading = is_string( $heading ) ? trim( $heading ) : '';
 			$body    = is_string( $body ) ? trim( $body ) : '';
 			if ( '' === $heading && '' === $body ) {
@@ -30,12 +30,12 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 				<div class="ts-bs-article__text-inner">
 					<?php if ( '' !== $heading ) : ?>
 						<h2 class="ts-bs-article__heading">
-							<span><?php echo esc_html( $heading ); ?></span>
+							<span><?php echo travelseen_format_title( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></span>
 						</h2>
 					<?php endif; ?>
 					<?php if ( '' !== $body ) : ?>
 						<div class="ts-bs-article__body">
-							<?php echo wp_kses_post( $body ); ?>
+							<?php echo wp_kses_post( wpautop( travelseen_format_title( $body ) ) ); ?>
 						</div>
 					<?php endif; ?>
 				</div>

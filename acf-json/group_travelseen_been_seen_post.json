@@ -69,7 +69,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Optional. Centered IvyOra line above the body (e.g. First impressions). Leave empty for body-only.",
+                            "instructions": "Optional. Centered IvyOra line above the body. Wrap italic words in *asterisks*, e.g. Pure *inspiration*. Leave empty for body-only.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -79,7 +79,7 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "First impressions",
+                            "placeholder": "Pure *inspiration*",
                             "prepend": "",
                             "append": ""
                         },
@@ -89,7 +89,7 @@
                             "name": "body",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paragraphs. Use a blank line between paragraphs.",
+                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*, e.g. a true *Mediterranean* treasure.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
