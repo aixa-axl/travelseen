@@ -627,18 +627,23 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 
 	// Single category (e.g. Been & Seen) → N latest posts from that category.
 	if ( 1 === count( $term_ids ) ) {
-		$query = new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => $count,
-				'cat'                 => (int) $term_ids[0],
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-				'orderby'             => 'date',
-				'order'               => 'DESC',
-			)
+		$query_args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $count,
+			'cat'                 => (int) $term_ids[0],
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
 		);
+
+		// On a single post, skip the current article in related/auto lists.
+		if ( is_singular( 'post' ) ) {
+			$query_args['post__not_in'] = array( (int) get_queried_object_id() );
+		}
+
+		$query = new WP_Query( $query_args );
 
 		$posts = array();
 		if ( ! empty( $query->posts ) ) {
@@ -663,8 +668,9 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
  * @return WP_Post[]
  */
 function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() ) {
-	$count    = max( 1, (int) $count );
-	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$count      = max( 1, (int) $count );
+	$term_ids   = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$exclude_id = is_singular( 'post' ) ? (int) get_queried_object_id() : 0;
 
 	if ( ! $term_ids ) {
 		$terms = get_terms(
@@ -685,19 +691,22 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 				continue;
 			}
 
-			$query = new WP_Query(
-				array(
-					'post_type'           => 'post',
-					'post_status'         => 'publish',
-					'posts_per_page'      => 1,
-					'cat'                 => (int) $term->term_id,
-					'ignore_sticky_posts' => true,
-					'no_found_rows'       => true,
-					'fields'              => 'ids',
-					'orderby'             => 'date',
-					'order'               => 'DESC',
-				)
+			$probe_args = array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 1,
+				'cat'                 => (int) $term->term_id,
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'fields'              => 'ids',
+				'orderby'             => 'date',
+				'order'               => 'DESC',
 			);
+			if ( $exclude_id ) {
+				$probe_args['post__not_in'] = array( $exclude_id );
+			}
+
+			$query = new WP_Query( $probe_args );
 
 			if ( empty( $query->posts[0] ) ) {
 				continue;
@@ -718,18 +727,21 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 			break;
 		}
 
-		$query = new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => 1,
-				'cat'                 => (int) $term_id,
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-				'orderby'             => 'date',
-				'order'               => 'DESC',
-			)
+		$card_args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 1,
+			'cat'                 => (int) $term_id,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
 		);
+		if ( $exclude_id ) {
+			$card_args['post__not_in'] = array( $exclude_id );
+		}
+
+		$query = new WP_Query( $card_args );
 
 		if ( empty( $query->posts[0] ) || ! ( $query->posts[0] instanceof WP_Post ) ) {
 			continue;
