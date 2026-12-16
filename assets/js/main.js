@@ -124,8 +124,8 @@
   });
 
   /**
-   * Jenside wordmarks — scale type so the glyphs span the full section
-   * width on desktop (measure inner .ts-jenside-wordmark-fit, not the 100% box).
+   * Jenside wordmarks — top spans full section width; bottom “Track”
+   * matches that font-size, stays right-aligned in its own bottom band.
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -150,39 +150,47 @@
       reset(bottom);
       if (shell) {
         shell.style.paddingTop = '';
+        shell.style.paddingBottom = '';
       }
       return;
     }
 
-    const fit = function (el) {
-      if (!el) {
-        return 0;
-      }
+    if (!top) {
+      return;
+    }
 
-      const inner = el.querySelector('.ts-jenside-wordmark-fit');
-      if (!inner) {
-        return 0;
-      }
+    const inner = top.querySelector('.ts-jenside-wordmark-fit');
+    if (!inner) {
+      return;
+    }
 
-      el.style.fontSize = '';
+    top.style.fontSize = '';
+    if (bottom) {
+      bottom.style.fontSize = '';
+    }
 
-      const target = section.clientWidth;
-      const textWidth = inner.getBoundingClientRect().width;
-      if (!target || !textWidth) {
-        return el.offsetHeight || 0;
-      }
+    const target = section.clientWidth;
+    const textWidth = inner.getBoundingClientRect().width;
+    if (!target || !textWidth) {
+      return;
+    }
 
-      const computed = window.getComputedStyle(el);
-      const base = parseFloat(computed.fontSize) || 16;
-      el.style.fontSize = base * (target / textWidth) + 'px';
-      return el.offsetHeight || 0;
-    };
+    const computed = window.getComputedStyle(top);
+    const base = parseFloat(computed.fontSize) || 16;
+    const size = base * (target / textWidth) + 'px';
 
-    const topHeight = fit(top);
-    fit(bottom);
+    top.style.fontSize = size;
+    if (bottom) {
+      // Same size as top — do not stretch “Track” to full width.
+      bottom.style.fontSize = size;
+    }
 
-    if (shell && topHeight) {
+    if (shell) {
+      const topHeight = top.offsetHeight || 0;
+      const bottomHeight = bottom ? bottom.offsetHeight || 0 : 0;
       shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 20) + 'px';
+      // Keep content clear of the right-aligned “Track” band.
+      shell.style.paddingBottom = Math.max(220, Math.ceil(bottomHeight * 0.7) + 40) + 'px';
     }
   };
 

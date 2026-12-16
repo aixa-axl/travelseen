@@ -159,19 +159,16 @@
     }
 
     /*
-     * Full section width. JS measures .ts-jenside-wordmark-fit and
-     * sets font-size so glyphs span 100% edge-to-edge.
+     * Top: JS scales glyphs to full section width.
+     * Bottom “Track”: same font-size as top, right-aligned, own bottom band.
      */
     .ts-jenside-wordmark-top,
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      left: 0;
-      right: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
-      width: 100%;
       max-width: none;
       box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
@@ -180,22 +177,27 @@
       line-height: 0.78;
       letter-spacing: -0.04em;
       color: #f1fafd;
-      text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
     }
 
     .ts-jenside-wordmark-top {
-      /* Pull past font metrics so caps sit flush with the section edges. */
       top: -0.14em;
       left: -0.06em;
+      right: 0;
+      width: 100%;
       font-size: 20cqi;
+      text-align: left;
     }
 
     .ts-jenside-wordmark-bottom {
-      bottom: 0;
-      font-size: 26cqi;
+      bottom: -0.12em;
+      left: auto;
+      right: -0.04em;
+      width: auto;
+      font-size: 20cqi;
+      text-align: right;
     }
 
     .ts-jenside-wordmark-fit {
@@ -211,7 +213,8 @@
 
     .ts-jenside-shell {
       min-height: 1027px;
-      padding: 282px 77px 40px 86px;
+      /* Extra bottom padding reserves space for “Track” so content never overlaps it. */
+      padding: 282px 77px 220px 86px;
       gap: 0;
       max-width: none;
     }
