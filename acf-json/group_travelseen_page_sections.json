@@ -163,15 +163,34 @@
                     "sub_fields": [
                         {
                             "key": "field_ts_been_seen_hero_logo",
-                            "label": "Been & Seen logo",
+                            "label": "Logo (desktop / tablet)",
                             "name": "logo",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Italic wordmark (white/light works best on the navy band). Theme SVG is used when empty.",
+                            "instructions": "Light/white italic wordmark for the navy band. Theme white SVG is used when empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "50",
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "mime_types": "jpg,jpeg,png,svg,webp"
+                        },
+                        {
+                            "key": "field_ts_been_seen_hero_logo_mobile",
+                            "label": "Logo (mobile)",
+                            "name": "logo_mobile",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Navy/dark italic wordmark for the white mobile band (inverted colourway). Theme navy SVG is used when empty.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
                                 "class": "",
                                 "id": ""
                             },
@@ -186,11 +205,11 @@
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Optional full-bleed photo behind the logo. Leave empty for solid navy.",
+                            "instructions": "Optional full-bleed photo behind the desktop/tablet logo. Hidden on mobile. Leave empty for solid navy.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "50",
+                                "width": "34",
                                 "class": "",
                                 "id": ""
                             },
@@ -1962,5 +1981,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797438600
+    "modified": 1797439200
 }

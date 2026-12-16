@@ -122,16 +122,17 @@
   }
 
   /**
-   * Been & Seen page hero — navy wordmark band + intro.
-   * Header overlays this band on all breakpoints.
+   * Been & Seen page hero.
+   * Mobile: white band + dark logo. Desktop/tablet: navy + light logo.
+   * (Not a header-overlay hero — solid header sits above so mobile stays readable.)
    */
   .ts-been-seen-hero__band {
-    min-height: 300px;
-    padding: 5.5rem 1.5rem 2.75rem;
+    min-height: 180px;
+    padding: 2.5rem 1.5rem;
   }
 
   .ts-been-seen-hero__logo {
-    max-width: 262px;
+    max-width: 162px;
   }
 
   .ts-been-seen-intro__inner {
@@ -150,8 +151,8 @@
 
   @media (min-width: 768px) {
     .ts-been-seen-hero__band {
-      min-height: 400px;
-      padding: 7rem 2rem 3.5rem;
+      min-height: 360px;
+      padding: 3.5rem 2rem;
     }
 
     .ts-been-seen-hero__logo {
@@ -174,8 +175,8 @@
 
   @media (min-width: 1280px) {
     .ts-been-seen-hero__band {
-      min-height: 454px;
-      padding: 11.125rem 2.5rem 4rem; /* clears overlay header */
+      min-height: 340px;
+      padding: 4rem 2.5rem;
     }
 
     .ts-been-seen-hero__logo {
