@@ -98,10 +98,14 @@
   }
 
   /**
-   * Jenside Track — desktop matches Figma 1280×1027:
-   * intro 338 @ x86, post A 331 @ x491, post B 331 @ x872 (gaps 67 / 50).
-   * Top/bottom wordmarks overflow and clip on the frame edges.
+   * Jenside Track — desktop matches Figma 1280×1027 content,
+   * with full-bleed wordmarks clipped by the section edges.
    */
+  .ts-jenside {
+    position: relative;
+    isolation: isolate;
+  }
+
   .ts-jenside-wordmark-top,
   .ts-jenside-wordmark-bottom {
     display: none;
@@ -150,35 +154,33 @@
 
   @media (min-width: 1280px) {
     .ts-jenside-frame {
-      /* Keep wordmark z-index from covering sections below (social, newsletter). */
-      isolation: isolate;
-      container-type: inline-size;
       min-height: 1027px;
-      overflow: hidden;
     }
 
     /*
-     * Wordmarks sit on the frame (not the padded content shell),
-     * flush to the layout edges and clipped by overflow.
+     * “The Jenside” — oversized, centered, clipped on top + both sides
+     * (Figma: The @ left -35 / top -26, Jenside @ left 505 / top -14).
+     * vw keeps the bleed correct at every desktop width.
      */
     .ts-jenside-wordmark-top {
       display: block;
       position: absolute;
-      top: -0.22em;
-      left: 0;
+      top: 0;
+      left: 50%;
       z-index: 0;
       margin: 0;
-      width: 100%;
-      max-width: none;
       padding: 0;
+      width: max-content;
+      max-width: none;
+      transform: translateX(-50%);
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 28cqi;
+      font-size: 17.5vw;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.8;
-      letter-spacing: -0.03em;
+      line-height: 0.72;
+      letter-spacing: -0.04em;
       color: #f1fafd;
-      text-align: left;
+      text-align: center;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
@@ -190,28 +192,29 @@
       font-weight: 400;
     }
 
-    /* “Track” — T starts at the left edge of the layout */
+    /* “Track” — oversized, flush to bottom / left, clipped by section edges */
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      bottom: -0.24em;
+      bottom: 0;
       left: 0;
       z-index: 0;
       margin: 0;
-      width: 100%;
-      max-width: none;
       padding: 0;
+      width: max-content;
+      max-width: none;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 36cqi;
+      font-size: 22vw;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.8;
-      letter-spacing: -0.03em;
+      line-height: 0.72;
+      letter-spacing: -0.04em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
+      transform: translateY(0.18em);
     }
 
     .ts-jenside-shell {
