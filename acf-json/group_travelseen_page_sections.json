@@ -263,6 +263,76 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_jenside_intro": {
+                    "key": "layout_ts_jenside_intro",
+                    "name": "jenside_intro",
+                    "label": "Jenside Track intro",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_jenside_intro_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Gold uppercase line above the heading.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "An insider's view of travel",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_jenside_intro_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Centered IvyOra display line.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "A personal perspective.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_jenside_intro_text",
+                            "label": "Body text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Centered intro paragraph under the heading.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "placeholder": "Personal recommendations, industry insights\u2026",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_intro": {
                     "key": "layout_ts_intro",
                     "name": "intro",
@@ -1296,5 +1366,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797431370
+    "modified": 1797432238
 }
