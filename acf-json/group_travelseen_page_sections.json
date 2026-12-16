@@ -647,7 +647,7 @@
                             "name": "categories",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Only used when Posts is empty. Pick categories (e.g. Hotels, Trends, People) to show the latest post from each. Leave empty to use the most recently active categories.",
+                            "instructions": "Only used when Posts is empty. Pick categories (e.g. Hotels, Trends, People) to show the latest post from each. Leave empty to use the most recently active categories. Choose Been & Seen to show the Been & Seen logo on each card.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -2000,5 +2000,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797440400
+    "modified": 1797441000
 }

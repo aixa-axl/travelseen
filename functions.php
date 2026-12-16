@@ -612,6 +612,35 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 		return $posts;
 	}
 
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+
+	// Single category (e.g. Been & Seen) → N latest posts from that category.
+	if ( 1 === count( $term_ids ) ) {
+		$query = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $count,
+				'cat'                 => (int) $term_ids[0],
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+			)
+		);
+
+		$posts = array();
+		if ( ! empty( $query->posts ) ) {
+			foreach ( $query->posts as $post ) {
+				if ( $post instanceof WP_Post ) {
+					$posts[] = $post;
+				}
+			}
+		}
+
+		return $posts;
+	}
+
 	return travelseen_latest_posts_per_category( $count, $term_ids );
 }
 
@@ -705,6 +734,77 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 	}
 
 	return $posts;
+}
+
+/**
+ * Whether a category term is the Been & Seen brand category.
+ *
+ * Matches common slugs/names: been-seen, been_seen, been-and-seen, "Been & Seen".
+ *
+ * @param WP_Term|object|string $term Term object, slug, or name.
+ * @return bool
+ */
+function travelseen_is_been_seen_term( $term ) {
+	$slug = '';
+	$name = '';
+
+	if ( $term instanceof WP_Term || ( is_object( $term ) && isset( $term->slug ) ) ) {
+		$slug = (string) $term->slug;
+		$name = isset( $term->name ) ? (string) $term->name : '';
+	} elseif ( is_string( $term ) ) {
+		$slug = $term;
+		$name = $term;
+	}
+
+	$haystack = strtolower( trim( $slug . ' ' . $name ) );
+	if ( '' === $haystack ) {
+		return false;
+	}
+
+	return (bool) preg_match( '/been[\s_\-&]*seen/', $haystack );
+}
+
+/**
+ * Whether a list of categories (layout field or post terms) includes Been & Seen.
+ *
+ * @param mixed $categories Term objects, IDs, or mixed.
+ * @return bool
+ */
+function travelseen_categories_include_been_seen( $categories ) {
+	if ( ! is_array( $categories ) || ! $categories ) {
+		return false;
+	}
+
+	foreach ( $categories as $term ) {
+		if ( is_numeric( $term ) ) {
+			$term = get_term( (int) $term, 'category' );
+		}
+		if ( travelseen_is_been_seen_term( $term ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Whether a post belongs to the Been & Seen category.
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function travelseen_post_has_been_seen( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+
+	$terms = get_the_category( $post_id );
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return false;
+	}
+
+	return travelseen_categories_include_been_seen( $terms );
 }
 
 /**

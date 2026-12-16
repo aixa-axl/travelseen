@@ -45,6 +45,9 @@ $card_count = count( $posts );
 $cols       = min( 4, max( 1, $card_count ) );
 $fill_width = (bool) $fill_width;
 
+$section_been_seen = travelseen_categories_include_been_seen( $categories );
+$been_seen_logo    = TRAVELSEEN_URI . '/assets/images/logo-been-seen.svg';
+
 $track_class = 'ts-trending-track w-full';
 if ( $fill_width ) {
 	$track_class .= ' ts-trending-track--fill';
@@ -93,6 +96,8 @@ if ( $fill_width ) {
 				if ( '' === $thumb_alt ) {
 					$thumb_alt = $title;
 				}
+
+				$show_been_seen_logo = $section_been_seen || travelseen_post_has_been_seen( $post_id );
 				?>
 				<article class="ts-trending-card" role="listitem">
 					<a class="group flex h-full flex-col gap-3.5 text-inherit no-underline" href="<?php echo esc_url( $permalink ); ?>">
@@ -109,7 +114,7 @@ if ( $fill_width ) {
 						</div>
 
 						<div class="flex flex-col gap-1">
-							<?php if ( $cat_label ) : ?>
+							<?php if ( $cat_label && ! $show_been_seen_logo ) : ?>
 								<p class="m-0 font-sans text-xs font-bold leading-normal text-primary">
 									<?php echo esc_html( $cat_label ); ?>
 								</p>
@@ -119,17 +124,29 @@ if ( $fill_width ) {
 								<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 							</h3>
 
-							<?php if ( $byline || $date ) : ?>
-								<div class="mt-0 font-sans text-xs leading-[1.2] text-muted xl:text-sm">
-									<?php if ( $byline ) : ?>
-										<p class="m-0"><?php echo esc_html( $byline ); ?></p>
-									<?php endif; ?>
-									<?php if ( $date ) : ?>
-										<p class="m-0">
-											<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_id ) ); ?>">
-												<?php echo esc_html( $date ); ?>
-											</time>
-										</p>
+							<?php if ( $byline || $date || $show_been_seen_logo ) : ?>
+								<div class="ts-trending-meta mt-0 flex items-start gap-3">
+									<div class="min-w-0 flex-1 font-sans text-xs leading-[1.2] text-muted xl:text-sm">
+										<?php if ( $byline ) : ?>
+											<p class="m-0"><?php echo esc_html( $byline ); ?></p>
+										<?php endif; ?>
+										<?php if ( $date ) : ?>
+											<p class="m-0">
+												<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_id ) ); ?>">
+													<?php echo esc_html( $date ); ?>
+												</time>
+											</p>
+										<?php endif; ?>
+									</div>
+									<?php if ( $show_been_seen_logo ) : ?>
+										<img
+											class="ts-trending-been-seen-logo mt-0.5 h-auto w-[72px] shrink-0 xl:w-[102px]"
+											src="<?php echo esc_url( $been_seen_logo ); ?>"
+											alt="<?php echo esc_attr__( 'Been & Seen', 'travelseen' ); ?>"
+											width="102"
+											height="35"
+											decoding="async"
+										/>
 									<?php endif; ?>
 								</div>
 							<?php endif; ?>
