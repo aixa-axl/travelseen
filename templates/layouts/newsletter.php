@@ -30,9 +30,21 @@ $crm_embed = is_string( $crm_embed ) ? trim( $crm_embed ) : '';
 $has_image = (bool) $image_url;
 
 $allowed_panels = array( 'teal', 'secondary', 'primary' );
-if ( ! is_string( $panel_color ) || ! in_array( $panel_color, $allowed_panels, true ) ) {
+// ACF select may return a string value or, rarely, an array when return_format differs.
+if ( is_array( $panel_color ) ) {
+	$panel_color = isset( $panel_color['value'] ) ? $panel_color['value'] : (string) reset( $panel_color );
+}
+$panel_color = is_string( $panel_color ) ? sanitize_key( $panel_color ) : '';
+if ( ! in_array( $panel_color, $allowed_panels, true ) ) {
 	$panel_color = 'secondary';
 }
+
+$panel_hex = array(
+	'teal'      => '#3a6878',
+	'secondary' => '#f1fafd',
+	'primary'   => '#0c1535',
+);
+$panel_fg = ( 'secondary' === $panel_color ) ? '#0c1535' : '#ffffff';
 
 $privacy_html = '';
 if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
@@ -61,7 +73,13 @@ if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text 
 	return;
 }
 
-$card_class = 'ts-newsletter-card ts-newsletter-card--' . $panel_color;
+// Full class names listed for Tailwind detection / debugging.
+$panel_classes = array(
+	'teal'      => 'ts-newsletter-card--teal',
+	'secondary' => 'ts-newsletter-card--secondary',
+	'primary'   => 'ts-newsletter-card--primary',
+);
+$card_class = 'ts-newsletter-card ' . $panel_classes[ $panel_color ];
 ?>
 <section class="ts-newsletter bg-secondary">
 	<div class="ts-newsletter-shell relative w-full overflow-hidden xl:min-h-[632px]">
@@ -77,7 +95,11 @@ $card_class = 'ts-newsletter-card ts-newsletter-card--' . $panel_color;
 			/>
 		<?php endif; ?>
 
-		<div class="<?php echo esc_attr( $card_class ); ?> relative z-10 flex w-full flex-col xl:absolute xl:right-5 xl:top-8 xl:w-[338px] xl:min-h-[580px] xl:justify-between xl:px-6 xl:py-3">
+		<div
+			class="<?php echo esc_attr( $card_class ); ?> relative z-10 flex w-full flex-col xl:absolute xl:right-5 xl:top-8 xl:w-[338px] xl:min-h-[580px] xl:justify-between xl:px-6 xl:py-3"
+			style="background-color: <?php echo esc_attr( $panel_hex[ $panel_color ] ); ?>; color: <?php echo esc_attr( $panel_fg ); ?>;"
+			data-panel="<?php echo esc_attr( $panel_color ); ?>"
+		>
 			<div class="ts-newsletter-copy flex w-full flex-col gap-1 px-4 pt-10 text-center xl:gap-3 xl:px-0 xl:pt-0">
 				<?php if ( $eyebrow ) : ?>
 					<p class="ts-newsletter-fg m-0 font-sans text-xs font-semibold uppercase leading-normal xl:text-sm">

@@ -5,6 +5,11 @@ module.exports = {
     './templates/**/*.php',
     './assets/js/**/*.js',
   ],
+  safelist: [
+    'ts-newsletter-card--teal',
+    'ts-newsletter-card--secondary',
+    'ts-newsletter-card--primary',
+  ],
   theme: {
     extend: {
       colors: {
