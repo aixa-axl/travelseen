@@ -9,3 +9,4 @@
 
 include TRAVELSEEN_DIR . '/templates/single/parts/been-seen-hero.php';
 include TRAVELSEEN_DIR . '/templates/single/parts/been-seen-intro.php';
+include TRAVELSEEN_DIR . '/templates/single/parts/been-seen-content.php';
