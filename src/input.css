@@ -269,8 +269,8 @@
   }
 
   /**
-   * As seen on social — Smash Balloon Instagram Feed.
-   * Flush 2 / 3 / 4-col grid (mobile / tablet / desktop), ~2px gutters.
+   * As seen on social — Smash Balloon owns columns, gaps, and breakpoints.
+   * Theme only fits the feed in the section and hides plugin chrome.
    */
   .ts-social #sb_instagram,
   .ts-social .sbi {
@@ -290,83 +290,108 @@
     display: none !important;
   }
 
-  .ts-social #sbi_images,
-  .ts-social .sbi_images {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .ts-social .sbi_item {
-    float: none !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    aspect-ratio: 1 / 1;
-  }
-
-  .ts-social .sbi_photo_wrap,
-  .ts-social .sbi_photo {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .ts-social .sbi_photo img,
-  .ts-social .sbi_imgLiquid_bgimg,
-  .ts-social .sbi_item img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-
-  @media (min-width: 768px) {
-    .ts-social #sbi_images,
-    .ts-social .sbi_images {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .ts-social #sbi_images,
-    .ts-social .sbi_images {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
   /**
    * Newsletter — desktop overlay card on photo; mobile/tablet stacked.
-   * Teal panel #3a6878 (Figma desktop card).
+   * Form via Fluent Forms shortcode (.ts-newsletter-fluent).
    */
   .ts-newsletter-media {
     @apply aspect-[390/520] w-full md:aspect-[16/10];
   }
 
-  .ts-newsletter-input {
-    @apply min-h-[42px] w-full border border-muted bg-white px-2 py-1 font-sans text-xs leading-normal text-primary outline-none placeholder:text-primary/60;
+  .ts-newsletter-fluent,
+  .ts-newsletter-fluent .fluentform,
+  .ts-newsletter-fluent .frm-fluent-form {
+    width: 100%;
   }
 
-  .ts-newsletter-input-inline {
-    @apply border-0 bg-transparent px-2 py-2 font-sans text-sm leading-normal text-primary outline-none placeholder:text-primary/60;
+  .ts-newsletter-fluent .ff-el-group {
+    margin-bottom: 1rem;
   }
 
-  .ts-newsletter-submit {
-    @apply inline-flex shrink-0 items-center justify-center gap-2.5 bg-primary px-4 py-2 font-sans text-sm leading-normal text-white transition hover:bg-primary/90;
+  .ts-newsletter-fluent .ff-el-input--label,
+  .ts-newsletter-fluent .ff-el-input--label label,
+  .ts-newsletter-fluent label {
+    margin: 0 0 0.25rem;
+    color: #fff;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
   }
 
-  .ts-newsletter-submit-ghost {
-    @apply inline-flex min-h-[44px] w-full items-center justify-center gap-1 border border-white bg-transparent px-1 py-1 font-sans text-xs leading-normal text-white transition hover:bg-white/10;
+  .ts-newsletter-fluent .ff-el-form-control,
+  .ts-newsletter-fluent input[type="text"],
+  .ts-newsletter-fluent input[type="email"],
+  .ts-newsletter-fluent input[type="tel"],
+  .ts-newsletter-fluent textarea,
+  .ts-newsletter-fluent select {
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    border: 1px solid #6c738b;
+    border-radius: 0;
+    background: #fff;
+    padding: 0.25rem 0.5rem;
+    color: #0c1535;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    box-shadow: none;
+  }
+
+  .ts-newsletter-fluent .ff-el-form-control:focus,
+  .ts-newsletter-fluent input:focus,
+  .ts-newsletter-fluent textarea:focus,
+  .ts-newsletter-fluent select:focus {
+    border-color: #fff;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .ts-newsletter-fluent .ff-btn-submit,
+  .ts-newsletter-fluent button[type="submit"],
+  .ts-newsletter-fluent .ff-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    border: 1px solid #fff;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.25rem;
+    color: #fff;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .ts-newsletter-fluent .ff-btn-submit:hover,
+  .ts-newsletter-fluent button[type="submit"]:hover,
+  .ts-newsletter-fluent .ff-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .ts-newsletter-fluent .ff-el-is-error .error,
+  .ts-newsletter-fluent .text-danger,
+  .ts-newsletter-fluent .error-text {
+    color: #fff;
+    font-size: 0.75rem;
+  }
+
+  .ts-newsletter-fluent .ff-message-success {
+    color: #fff;
+    font-size: 0.875rem;
   }
 
   @media (min-width: 1280px) {
     .ts-newsletter-shell {
-      height: 632px;
+      min-height: 632px;
     }
 
     .ts-newsletter-media {
@@ -378,6 +403,40 @@
 
     .ts-newsletter-card {
       min-height: 382px;
+    }
+
+    .ts-newsletter-fluent .ff-el-input--label,
+    .ts-newsletter-fluent .ff-el-input--label label,
+    .ts-newsletter-fluent label {
+      font-size: 0.875rem;
+    }
+
+    .ts-newsletter-fluent .ff-el-form-control,
+    .ts-newsletter-fluent input[type="text"],
+    .ts-newsletter-fluent input[type="email"],
+    .ts-newsletter-fluent input[type="tel"],
+    .ts-newsletter-fluent textarea,
+    .ts-newsletter-fluent select {
+      border-color: #fff;
+      font-size: 0.875rem;
+    }
+
+    .ts-newsletter-fluent .ff-btn-submit,
+    .ts-newsletter-fluent button[type="submit"],
+    .ts-newsletter-fluent .ff-btn {
+      width: auto;
+      min-height: 0;
+      border: 0;
+      background: #0c1535;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      gap: 0.625rem;
+    }
+
+    .ts-newsletter-fluent .ff-btn-submit:hover,
+    .ts-newsletter-fluent button[type="submit"]:hover,
+    .ts-newsletter-fluent .ff-btn:hover {
+      background: rgba(12, 21, 53, 0.9);
     }
   }
 }

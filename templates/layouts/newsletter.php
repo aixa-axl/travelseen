@@ -2,11 +2,12 @@
 /**
  * Layout: Newsletter signup (Weekly Travel Edit).
  *
- * Desktop: full-bleed image with teal card overlay (email + subscribe).
- * Mobile/tablet: stacked image + teal panel (name fields + ghost subscribe + social).
+ * Desktop: full-bleed image with teal card overlay.
+ * Mobile/tablet: stacked image + teal panel.
+ * Form: Fluent Forms shortcode.
  *
- * Fields: image, eyebrow, heading, heading_emphasis, text, form_action,
- * button_label, privacy_text, privacy_link, show_social.
+ * Fields: image, eyebrow, heading, heading_emphasis, text, shortcode,
+ * privacy_text, privacy_link, show_social.
  *
  * @package TravelSeen
  */
@@ -16,8 +17,7 @@ $eyebrow          = get_sub_field( 'eyebrow' );
 $heading          = get_sub_field( 'heading' );
 $heading_emphasis = get_sub_field( 'heading_emphasis' );
 $text             = get_sub_field( 'text' );
-$form_action      = get_sub_field( 'form_action' );
-$button_label     = get_sub_field( 'button_label' );
+$shortcode        = get_sub_field( 'shortcode' );
 $privacy_text     = get_sub_field( 'privacy_text' );
 $privacy_link     = get_sub_field( 'privacy_link' );
 $show_social      = get_sub_field( 'show_social' );
@@ -28,13 +28,7 @@ if ( ! $image_url ) {
 }
 
 $image_alt = travelseen_image_alt( $image );
-
-if ( ! is_string( $button_label ) || '' === $button_label ) {
-	$button_label = __( 'Subscribe', 'travelseen' );
-}
-
-$form_action = is_string( $form_action ) ? trim( $form_action ) : '';
-$mail_icon   = TRAVELSEEN_URI . '/assets/images/icons/mail.svg';
+$shortcode = is_string( $shortcode ) ? trim( $shortcode ) : '';
 
 $privacy_html = '';
 if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
@@ -58,8 +52,6 @@ if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
 		$privacy_html = esc_html( str_replace( '[privacy]', $privacy_label, $privacy_text ) );
 	}
 }
-
-$form_id = 'ts-newsletter-' . uniqid();
 ?>
 <section class="ts-newsletter bg-secondary text-white">
 	<div class="ts-newsletter-shell relative w-full overflow-hidden">
@@ -101,61 +93,12 @@ $form_id = 'ts-newsletter-' . uniqid();
 				<?php endif; ?>
 			</div>
 
-			<form
-				id="<?php echo esc_attr( $form_id ); ?>"
-				class="ts-newsletter-form flex w-full flex-col gap-4 px-4 pb-10 pt-4 xl:gap-4 xl:px-0 xl:pb-0 xl:pt-0"
-				method="post"
-				<?php echo $form_action ? ' action="' . esc_url( $form_action ) . '" target="_blank" rel="noopener noreferrer"' : ''; ?>
-			>
-				<label class="flex flex-col gap-1 font-sans text-xs leading-normal text-white xl:hidden">
-					<span><?php esc_html_e( 'First name', 'travelseen' ); ?></span>
-					<input
-						type="text"
-						name="FNAME"
-						autocomplete="given-name"
-						placeholder="<?php esc_attr_e( 'Your first name', 'travelseen' ); ?>"
-						class="ts-newsletter-input"
-					/>
-				</label>
-
-				<label class="flex flex-col gap-1 font-sans text-xs leading-normal text-white xl:hidden">
-					<span><?php esc_html_e( 'Last name', 'travelseen' ); ?></span>
-					<input
-						type="text"
-						name="LNAME"
-						autocomplete="family-name"
-						placeholder="<?php esc_attr_e( 'Your last name', 'travelseen' ); ?>"
-						class="ts-newsletter-input"
-					/>
-				</label>
-
-				<div class="flex flex-col gap-2 xl:gap-0.5">
-					<label class="font-sans text-xs leading-normal text-white xl:text-sm" for="<?php echo esc_attr( $form_id ); ?>-email">
-						<?php esc_html_e( 'Email address', 'travelseen' ); ?>
-					</label>
-
-					<div class="flex w-full flex-col gap-2 xl:flex-row xl:items-stretch xl:gap-0 xl:bg-white">
-						<input
-							id="<?php echo esc_attr( $form_id ); ?>-email"
-							type="email"
-							name="EMAIL"
-							autocomplete="email"
-							required
-							placeholder="<?php esc_attr_e( 'Your email address', 'travelseen' ); ?>"
-							class="ts-newsletter-input xl:min-h-0 xl:flex-1 xl:border-0 xl:bg-transparent xl:px-2 xl:py-2 xl:text-sm xl:placeholder:text-primary/60"
-						/>
-
-						<button type="submit" class="ts-newsletter-submit-ghost xl:hidden">
-							<img src="<?php echo esc_url( $mail_icon ); ?>" alt="" width="20" height="20" class="block size-5" />
-							<span><?php echo esc_html( $button_label ); ?></span>
-						</button>
-
-						<button type="submit" class="ts-newsletter-submit hidden xl:inline-flex">
-							<img src="<?php echo esc_url( $mail_icon ); ?>" alt="" width="20" height="20" class="block size-5" />
-							<span><?php echo esc_html( $button_label ); ?></span>
-						</button>
+			<div class="ts-newsletter-form flex w-full flex-col gap-4 px-4 pb-10 pt-4 xl:gap-4 xl:px-0 xl:pb-0 xl:pt-0">
+				<?php if ( $shortcode ) : ?>
+					<div class="ts-newsletter-fluent">
+						<?php echo do_shortcode( $shortcode ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fluent Forms shortcode HTML. ?>
 					</div>
-				</div>
+				<?php endif; ?>
 
 				<?php if ( $privacy_html ) : ?>
 					<p class="m-0 text-center font-sans text-xs leading-[1.2] text-white xl:text-justify">
@@ -171,7 +114,7 @@ $form_id = 'ts-newsletter-' . uniqid();
 						<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-2 p-0', 18 ); ?>
 					</div>
 				<?php endif; ?>
-			</form>
+			</div>
 		</div>
 	</div>
 </section>

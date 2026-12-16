@@ -29,7 +29,7 @@
                             "name": "slides",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Full-bleed image slides. Italic word sits between “The” and the rest of the line.",
+                            "instructions": "Full-bleed image slides. Italic word sits between \u201cThe\u201d and the rest of the line.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -70,7 +70,7 @@
                                     "name": "prefix",
                                     "aria-label": "",
                                     "type": "text",
-                                    "instructions": "Defaults to “The ”.",
+                                    "instructions": "Defaults to \u201cThe \u201d.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -277,7 +277,7 @@
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to auto-show the latest post in each category. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is…",
+                            "instructions": "Optional. Leave empty to auto-show the latest post in each category. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is\u2026",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -396,7 +396,7 @@
                             "name": "categories",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Only used when Pin a post is empty. e.g. select a “Been & Seen” category so only those posts rotate in.",
+                            "instructions": "Only used when Pin a post is empty. e.g. select a \u201cBeen & Seen\u201d category so only those posts rotate in.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -421,7 +421,7 @@
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Optional — otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
+                            "instructions": "Optional \u2014 otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -517,7 +517,7 @@
                             "name": "link",
                             "aria-label": "",
                             "type": "link",
-                            "instructions": "Leave blank to link to the connected post. Label defaults to “Read the travel diary →” if empty.",
+                            "instructions": "Leave blank to link to the connected post. Label defaults to \u201cRead the travel diary \u2192\u201d if empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -714,7 +714,7 @@
                             "name": "heading_suffix",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Shown after the italic word on mobile; large “Track” wordmark on desktop.",
+                            "instructions": "Shown after the italic word on mobile; large \u201cTrack\u201d wordmark on desktop.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -783,7 +783,7 @@
                             "default_value": "",
                             "maxlength": "",
                             "rows": 4,
-                            "placeholder": "Personal recommendations, industry insights and opinions from Jennifer Atkinson…",
+                            "placeholder": "Personal recommendations, industry insights and opinions from Jennifer Atkinson\u2026",
                             "new_lines": ""
                         },
                         {
@@ -792,7 +792,7 @@
                             "name": "link",
                             "aria-label": "",
                             "type": "link",
-                            "instructions": "Label defaults to “Explore the Jenside Track →” if empty.",
+                            "instructions": "Label defaults to \u201cExplore the Jenside Track \u2192\u201d if empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -959,7 +959,7 @@
                             "name": "shortcode",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Paste the Smash Balloon Instagram Feed shortcode from Instagram Feed → All Feeds (e.g. [instagram-feed feed=1]). Configure the feed for 12 posts and a 4-column grid; the theme styles the flush Instagram look.",
+                            "instructions": "Paste the Smash Balloon Instagram Feed shortcode from Instagram Feed \u2192 All Feeds (e.g. [instagram-feed feed=1]). Set columns, spacing, and mobile layout in the Smash Balloon feed settings \u2014 the theme does not override the grid.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1082,39 +1082,22 @@
                             "new_lines": ""
                         },
                         {
-                            "key": "field_ts_newsletter_form_action",
-                            "label": "Form action URL",
-                            "name": "form_action",
+                            "key": "field_ts_newsletter_shortcode",
+                            "label": "Fluent Forms shortcode",
+                            "name": "shortcode",
                             "aria-label": "",
-                            "type": "url",
-                            "instructions": "Mailchimp / ESP form action URL. Leave empty until the list is ready — the form still renders for layout. Field names: FNAME, LNAME, EMAIL.",
+                            "type": "text",
+                            "instructions": "Paste the Fluent Forms shortcode (e.g. [fluentform id=\"1\"]). Build the form with First name, Last name, Email, and a Subscribe button \u2014 the theme styles it to match the teal card.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "50",
+                                "width": "",
                                 "class": "",
                                 "id": ""
                             },
                             "default_value": "",
-                            "placeholder": "https://"
-                        },
-                        {
-                            "key": "field_ts_newsletter_button_label",
-                            "label": "Button label",
-                            "name": "button_label",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "50",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "Subscribe",
                             "maxlength": "",
-                            "placeholder": "Subscribe",
+                            "placeholder": "[fluentform id=\"1\"]",
                             "prepend": "",
                             "append": ""
                         },
@@ -1124,7 +1107,7 @@
                             "name": "privacy_text",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Use [privacy] where the Privacy Policy link should appear, e.g. Unsubscribe any time. Read our [privacy] here",
+                            "instructions": "Shown under the form. Use [privacy] where the Privacy Policy link should appear, e.g. Unsubscribe any time. Read our [privacy] here",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1144,7 +1127,7 @@
                             "name": "privacy_link",
                             "aria-label": "",
                             "type": "link",
-                            "instructions": "Linked from the [privacy] token in Privacy note. Label defaults to “Privacy Policy”.",
+                            "instructions": "Linked from the [privacy] token in Privacy note. Label defaults to \u201cPrivacy Policy\u201d.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1160,7 +1143,7 @@
                             "name": "show_social",
                             "aria-label": "",
                             "type": "true_false",
-                            "instructions": "“Follow us” row on mobile/tablet (uses Header & Footer → Social links). Hidden on desktop card.",
+                            "instructions": "\u201cFollow us\u201d row on mobile/tablet (uses Header & Footer \u2192 Social links). Hidden on desktop card.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1205,5 +1188,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765890000
+    "modified": 1797425824
 }
