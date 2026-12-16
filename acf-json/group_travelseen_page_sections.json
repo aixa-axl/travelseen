@@ -1105,6 +1105,246 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_season_edits": {
+                    "key": "layout_ts_season_edits",
+                    "name": "season_edits",
+                    "label": "Seasonal perspectives",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_season_edits_heading",
+                            "label": "Section heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Personal perspectives, season by season.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_season_edits_subtitle",
+                            "label": "Section subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "More from the Jenside Track",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_season_edits_edits",
+                            "label": "Edits",
+                            "name": "edits",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Each row is one season/city edit. Odd rows: text left, image right. Even rows: image left, text right. On mobile/tablet rows stack (image above).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_ts_season_edit_eyebrow",
+                            "button_label": "Add edit",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_season_edit_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                },
+                                {
+                                    "key": "field_ts_season_edit_eyebrow",
+                                    "label": "Eyebrow",
+                                    "name": "eyebrow",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Uppercase label (also shown on the image on mobile).",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "The late summer edit",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                },
+                                {
+                                    "key": "field_ts_season_edit_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Wrap italic words in *asterisks*, e.g. Chasing the *last of the sun*",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Chasing the *last of the sun*",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                },
+                                {
+                                    "key": "field_ts_season_edit_text",
+                                    "label": "Body text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "Blank line between paragraphs.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 4,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                },
+                                {
+                                    "key": "field_ts_season_edit_items",
+                                    "label": "List items",
+                                    "name": "items",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "Numbered automatically.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "layout": "table",
+                                    "pagination": 0,
+                                    "min": 0,
+                                    "max": 0,
+                                    "collapsed": "field_ts_season_edit_item_label",
+                                    "button_label": "Add item",
+                                    "rows_per_page": 20,
+                                    "parent_repeater": "field_ts_season_edits_edits",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_ts_season_edit_item_label",
+                                            "label": "Item",
+                                            "name": "label",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "maxlength": "",
+                                            "placeholder": "Where I travel in September",
+                                            "prepend": "",
+                                            "append": "",
+                                            "parent_repeater": "field_ts_season_edit_items"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "field_ts_season_edit_link",
+                                    "label": "CTA link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "e.g. Explore the Late Summer Edit \u2192",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                },
+                                {
+                                    "key": "field_ts_season_edit_overlay",
+                                    "label": "Image overlay title",
+                                    "name": "overlay",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "White wordmark on the photo. Use *asterisks* for italic, e.g. The *Jenside* Track",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "The *Jenside* Track",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_season_edits_edits"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_travel_truths": {
                     "key": "layout_ts_travel_truths",
                     "name": "travel_truths",
@@ -1625,5 +1865,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797434598
+    "modified": 1797434809
 }

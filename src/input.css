@@ -503,6 +503,26 @@
     margin-top: 1em;
   }
 
+  .ts-season-edit__text > p {
+    margin: 0;
+  }
+
+  .ts-season-edit__text > p + p {
+    margin-top: 1em;
+  }
+
+  .ts-season-edit__item {
+    border-bottom: 0.5px solid #6c738b;
+  }
+
+  .ts-season-edit__item:first-child {
+    border-top: 0.5px solid #6c738b;
+  }
+
+  .ts-season-edit__overlay em {
+    font-style: italic;
+  }
+
   @media (min-width: 768px) {
     .ts-meet-author__portrait {
       min-height: 100%;
