@@ -673,7 +673,7 @@
                 "layout_ts_been_seen": {
                     "key": "layout_ts_been_seen",
                     "name": "been_seen",
-                    "label": "Been & Seen",
+                    "label": "Been & Seen feature",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -682,7 +682,7 @@
                             "name": "post",
                             "aria-label": "",
                             "type": "post_object",
-                            "instructions": "Leave empty to always show the latest published post (auto-updates). Pick a post only if you want to pin a specific story.",
+                            "instructions": "Title, excerpt, author, permalink, and featured image come from this post. Leave empty to always show the latest published post.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -731,15 +731,33 @@
                         },
                         {
                             "key": "field_ts_been_seen_image",
-                            "label": "Background image override",
+                            "label": "Main image override",
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Optional \u2014 otherwise uses the post featured image. Full-bleed landscape with sky space for the logo/copy.",
+                            "instructions": "Large photo (left on desktop, top on mobile). Defaults to the post featured image.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_been_seen_secondary_image",
+                            "label": "Inset image override",
+                            "name": "secondary_image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Smaller photo in the copy column. Defaults to the first attached image on the post that is not the featured image.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -749,11 +767,11 @@
                         },
                         {
                             "key": "field_ts_been_seen_logo",
-                            "label": "Logo override",
+                            "label": "Logo overlay",
                             "name": "logo",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Optional. Defaults to the theme Been & Seen mark.",
+                            "instructions": "Navy Been & Seen mark over the main image. Theme SVG is used when empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -763,7 +781,8 @@
                             },
                             "return_format": "array",
                             "library": "all",
-                            "preview_size": "medium"
+                            "preview_size": "medium",
+                            "mime_types": "jpg,jpeg,png,svg,webp"
                         },
                         {
                             "key": "field_ts_been_seen_title",
@@ -771,7 +790,7 @@
                             "name": "title",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Leave blank to use the post title. Wrap italic words in *asterisks*, e.g. Three nights at Anassa, *Cyprus*",
+                            "instructions": "Leave blank to use the post title. Wrap italic words in *asterisks*, e.g. Three Nights at Anassa, *Cyprus*",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -781,7 +800,7 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "Three nights at Anassa, *Cyprus*",
+                            "placeholder": "Three Nights at Anassa, *Cyprus*",
                             "prepend": "",
                             "append": ""
                         },
@@ -831,7 +850,7 @@
                             "name": "link",
                             "aria-label": "",
                             "type": "link",
-                            "instructions": "Leave blank to link to the connected post. Label defaults to \u201cRead the travel diary \u2192\u201d if empty.",
+                            "instructions": "Leave blank to link images, title, and CTA to the connected post. Label defaults to \u201cRead the travel diary \u2192\u201d if empty.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1981,5 +2000,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797439200
+    "modified": 1797440400
 }

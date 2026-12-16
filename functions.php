@@ -875,3 +875,55 @@ function travelseen_been_seen_post( $pinned = null, $term_ids = array() ) {
 
 	return $query->posts[0];
 }
+
+/**
+ * First attached image for a post that is not the featured image.
+ *
+ * Used as the Been & Seen inset photo when no layout override is set.
+ *
+ * @param int $post_id Post ID.
+ * @return array{url:string,alt:string}|null
+ */
+function travelseen_been_seen_secondary_image( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return null;
+	}
+
+	$exclude = array();
+	$thumb   = (int) get_post_thumbnail_id( $post_id );
+	if ( $thumb > 0 ) {
+		$exclude[] = $thumb;
+	}
+
+	$attachments = get_attached_media( 'image', $post_id );
+	if ( empty( $attachments ) ) {
+		return null;
+	}
+
+	foreach ( $attachments as $attachment ) {
+		if ( ! ( $attachment instanceof WP_Post ) ) {
+			continue;
+		}
+		if ( in_array( (int) $attachment->ID, $exclude, true ) ) {
+			continue;
+		}
+
+		$url = wp_get_attachment_image_url( (int) $attachment->ID, 'full' );
+		if ( ! $url ) {
+			continue;
+		}
+
+		$alt = trim( (string) get_post_meta( (int) $attachment->ID, '_wp_attachment_image_alt', true ) );
+		if ( '' === $alt ) {
+			$alt = get_the_title( $attachment );
+		}
+
+		return array(
+			'url' => $url,
+			'alt' => $alt ? $alt : '',
+		);
+	}
+
+	return null;
+}

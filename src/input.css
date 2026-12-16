@@ -101,12 +101,128 @@
     @apply relative aspect-[4/5] w-full overflow-hidden bg-primary/10;
   }
 
-  .ts-been-seen {
-    @apply isolate;
+  /**
+   * Been & Seen featured diary — stacked mobile, split tablet/desktop.
+   */
+  .ts-been-seen__grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
   }
 
-  .ts-been-seen-meta {
-    @apply flex w-full max-w-[303px] flex-col gap-[18px] font-sans text-sm leading-normal text-primary;
+  .ts-been-seen__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 390 / 549;
+  }
+
+  .ts-been-seen__content {
+    gap: 1rem;
+    padding: 2.5rem 1rem;
+  }
+
+  .ts-been-seen__title {
+    max-width: 21.625rem; /* 346px */
+    font-size: 1.75rem; /* 28px */
+  }
+
+  .ts-been-seen__inset {
+    width: 12.5625rem; /* 201px */
+    height: 15.8125rem; /* 253px */
+    flex-shrink: 0;
+  }
+
+  .ts-been-seen__excerpt {
+    max-width: 21.625rem;
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+
+  .ts-been-seen__meta {
+    gap: 0.25rem;
+  }
+
+  .ts-been-seen__author {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .ts-been-seen__cta {
+    font-size: 0.75rem;
+    line-height: normal;
+  }
+
+  @media (min-width: 768px) {
+    .ts-been-seen__grid {
+      flex-direction: row;
+      align-items: stretch;
+      min-height: 560px;
+    }
+
+    .ts-been-seen__media {
+      width: 48%;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      min-height: 560px;
+    }
+
+    .ts-been-seen__content {
+      flex: 1 1 0;
+      gap: 1.5rem;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .ts-been-seen__title {
+      max-width: 22rem;
+      font-size: 2.25rem;
+    }
+
+    .ts-been-seen__excerpt {
+      max-width: 24rem;
+      font-size: 1.125rem;
+    }
+
+    .ts-been-seen__meta {
+      gap: 0.5rem;
+    }
+
+    .ts-been-seen__cta {
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-been-seen__grid {
+      min-height: 748px;
+    }
+
+    .ts-been-seen__media {
+      width: 619px;
+      min-height: 748px;
+    }
+
+    .ts-been-seen__content {
+      gap: 2.5rem; /* 40px */
+      padding: 2.5rem 1.5rem;
+    }
+
+    .ts-been-seen__title {
+      max-width: 26.3125rem; /* 421px */
+      font-size: 3rem; /* 48px */
+    }
+
+    .ts-been-seen__excerpt {
+      max-width: 29.0625rem; /* 465px */
+      font-size: 1.25rem; /* 20px */
+    }
+
+    .ts-been-seen__meta {
+      gap: 0.75rem; /* 12px */
+    }
+
+    .ts-been-seen__cta {
+      font-size: 0.875rem; /* 14px */
+    }
   }
 
   .ts-edit-featured-image {
