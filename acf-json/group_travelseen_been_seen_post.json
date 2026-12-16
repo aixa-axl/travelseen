@@ -48,7 +48,7 @@
             "name": "bs_sections",
             "aria-label": "",
             "type": "flexible_content",
-            "instructions": "Build the diary body in order: text blocks, single images, pairs, triples, and optional dividers. Matches the Figma article layout.",
+            "instructions": "Build the diary body in order: text blocks, single images, pairs, and triples. Matches the Figma article layout.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -239,7 +239,7 @@
                             "name": "image_1",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Three-up on desktop; horizontal scroll on mobile.",
+                            "instructions": "Three-up on tablet/desktop; swipe carousel with dots on mobile.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -286,32 +286,6 @@
                             "return_format": "array",
                             "library": "all",
                             "preview_size": "medium"
-                        }
-                    ],
-                    "min": "",
-                    "max": ""
-                },
-                "layout_ts_bs_divider": {
-                    "key": "layout_ts_bs_divider",
-                    "name": "divider",
-                    "label": "Divider (•••)",
-                    "display": "block",
-                    "sub_fields": [
-                        {
-                            "key": "field_ts_bs_divider_note",
-                            "label": "Note",
-                            "name": "note",
-                            "aria-label": "",
-                            "type": "message",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "message": "Renders three centered dots between sections (mobile Figma)."
                         }
                     ],
                     "min": "",

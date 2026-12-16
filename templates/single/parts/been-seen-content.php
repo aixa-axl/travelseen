@@ -2,7 +2,7 @@
 /**
  * Been & Seen single — article content (flexible ACF blocks).
  *
- * Layouts: text, image, images_2, images_3, divider.
+ * Layouts: text, image, images_2, images_3.
  *
  * @package TravelSeen
  */
@@ -124,25 +124,32 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 				continue;
 			}
 			?>
-			<div class="ts-bs-article__block ts-bs-article__triple" role="list">
-				<?php foreach ( $urls as $item ) : ?>
-					<div class="ts-bs-article__triple-item" role="listitem">
-						<img
-							src="<?php echo esc_url( $item['url'] ); ?>"
-							alt="<?php echo esc_attr( $item['alt'] ); ?>"
-							class="ts-bs-article__img"
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-				<?php endforeach; ?>
-			</div>
-			<?php
-
-		elseif ( 'divider' === $layout ) :
-			?>
-			<div class="ts-bs-article__block ts-bs-article__divider" aria-hidden="true">
-				<span></span><span></span><span></span>
+			<div class="ts-bs-article__block ts-bs-article__triple-wrap" data-bs-triple>
+				<div class="ts-bs-article__triple" data-bs-triple-track role="list">
+					<?php foreach ( $urls as $index => $item ) : ?>
+						<div class="ts-bs-article__triple-item" role="listitem">
+							<img
+								src="<?php echo esc_url( $item['url'] ); ?>"
+								alt="<?php echo esc_attr( $item['alt'] ); ?>"
+								class="ts-bs-article__img"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="ts-bs-article__triple-dots md:hidden" data-bs-triple-dots role="tablist" aria-label="<?php esc_attr_e( 'Gallery slides', 'travelseen' ); ?>">
+					<?php foreach ( $urls as $index => $item ) : ?>
+						<button
+							type="button"
+							class="ts-bs-article__triple-dot<?php echo 0 === (int) $index ? ' is-active' : ''; ?>"
+							data-bs-triple-dot
+							data-index="<?php echo esc_attr( (string) $index ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Go to image %d', 'travelseen' ), $index + 1 ) ); ?>"
+							aria-selected="<?php echo 0 === (int) $index ? 'true' : 'false'; ?>"
+						></button>
+					<?php endforeach; ?>
+				</div>
 			</div>
 			<?php
 		endif;
