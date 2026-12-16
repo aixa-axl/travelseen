@@ -225,6 +225,130 @@
     }
   }
 
+  /**
+   * Been & Seen feature homepage — full-bleed overlay.
+   * Mobile: logo top-center + white card over lower image.
+   * Desktop: copy top-left + logo top-right on the photo.
+   */
+  .ts-bs-home {
+    min-height: 39.4375rem; /* 631 */
+  }
+
+  .ts-bs-home__logo {
+    top: 5.375rem; /* 86 */
+    left: 50%;
+    width: 12.625rem; /* 202 */
+    transform: translateX(-50%);
+  }
+
+  .ts-bs-home__panel {
+    position: absolute;
+    left: 1.0625rem; /* 17 */
+    right: 1.0625rem;
+    bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: #fff;
+  }
+
+  .ts-bs-home__title {
+    font-size: 1.6875rem; /* 27 */
+    line-height: 1.15;
+  }
+
+  .ts-bs-home__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    width: 100%;
+  }
+
+  .ts-bs-home__author,
+  .ts-bs-home__excerpt,
+  .ts-bs-home__cta {
+    font-size: 0.75rem; /* 12 */
+    line-height: 1.35;
+  }
+
+  .ts-bs-home__cta {
+    width: 100%;
+    text-align: right;
+  }
+
+  @media (min-width: 768px) {
+    .ts-bs-home {
+      min-height: 36rem;
+    }
+
+    .ts-bs-home__logo {
+      top: 2rem;
+      left: auto;
+      right: 2.5rem;
+      width: 16rem;
+      transform: none;
+    }
+
+    .ts-bs-home__panel {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      right: auto;
+      bottom: auto;
+      width: min(22rem, 42%);
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: transparent;
+    }
+
+    .ts-bs-home__title {
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .ts-bs-home__summary {
+      gap: 1.125rem; /* 18 */
+      max-width: 18.9375rem; /* 303 */
+    }
+
+    .ts-bs-home__author,
+    .ts-bs-home__excerpt,
+    .ts-bs-home__cta {
+      font-size: 0.875rem; /* 14 */
+      line-height: 1.35;
+    }
+
+    .ts-bs-home__cta {
+      text-align: right;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-bs-home {
+      min-height: 41.1875rem; /* 659 */
+    }
+
+    .ts-bs-home__logo {
+      top: 2rem;
+      right: 2.5rem;
+      width: 26.1875rem; /* ~419 */
+    }
+
+    .ts-bs-home__panel {
+      top: 0.5rem;
+      left: 0.75rem;
+      width: auto;
+      max-width: 28rem;
+      padding: 0.75rem;
+    }
+
+    .ts-bs-home__title {
+      font-size: 2rem; /* 32 */
+    }
+  }
+
   .ts-edit-featured-image {
     @apply relative aspect-[16/11] w-full overflow-hidden bg-primary/10 md:aspect-[16/10] xl:aspect-auto xl:h-[533px];
   }
