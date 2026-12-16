@@ -46,7 +46,7 @@ $cols       = min( 4, max( 1, $card_count ) );
 $fill_width = (bool) $fill_width;
 
 $section_been_seen = travelseen_categories_include_been_seen( $categories );
-$been_seen_logo    = TRAVELSEEN_URI . '/assets/images/logo-been-seen.svg';
+$been_seen_logo    = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 
 $track_class = 'ts-trending-track w-full';
 if ( $fill_width ) {

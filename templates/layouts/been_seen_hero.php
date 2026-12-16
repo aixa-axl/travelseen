@@ -26,7 +26,7 @@ if ( ! $logo_url ) {
 $logo_mobile_url = travelseen_image_url( $logo_mobile, 'full' );
 $logo_mobile_alt = travelseen_image_alt( $logo_mobile );
 if ( ! $logo_mobile_url ) {
-	$logo_mobile_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.svg';
+	$logo_mobile_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 	$logo_mobile_alt = __( 'Been & Seen', 'travelseen' );
 } elseif ( '' === $logo_mobile_alt || $logo_mobile_alt === get_bloginfo( 'name' ) ) {
 	$logo_mobile_alt = __( 'Been & Seen', 'travelseen' );

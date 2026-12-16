@@ -90,7 +90,7 @@ if ( ! $image_url && ! $title && ! $excerpt ) {
 
 $logo_url = travelseen_image_url( $logo, 'full' );
 if ( ! $logo_url ) {
-	$logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.svg';
+	$logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 }
 
 $link_attrs = '';
