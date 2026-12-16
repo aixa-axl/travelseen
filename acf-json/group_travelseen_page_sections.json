@@ -1687,6 +1687,43 @@
                             "rows": 5,
                             "placeholder": "With years of experience in luxury travel\u2026",
                             "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_meet_author_link_label",
+                            "label": "Link label",
+                            "name": "link_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional. Leave blank for no link. Arrow is added automatically.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "More from Rosie",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_meet_author_link_url",
+                            "label": "Link URL",
+                            "name": "link_url",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "Required with a label to show the link. Leave blank for no link.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "https://"
                         }
                     ],
                     "min": "",
