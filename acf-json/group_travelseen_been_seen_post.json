@@ -68,8 +68,8 @@
                             "label": "Section heading",
                             "name": "heading",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "Optional. Centered IvyOra line above the body. Wrap italic words in *asterisks*, e.g. Pure *inspiration*. Leave empty for body-only.",
+                            "type": "textarea",
+                            "instructions": "Optional. Centered IvyOra above the body. Press Enter for a new line. Wrap italic words in *asterisks*.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -79,9 +79,9 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "Pure *inspiration*",
-                            "prepend": "",
-                            "append": ""
+                            "rows": 2,
+                            "placeholder": "Checking in\nBy arrival and after",
+                            "new_lines": ""
                         },
                         {
                             "key": "field_ts_bs_text_body",

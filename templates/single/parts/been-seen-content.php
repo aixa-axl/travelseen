@@ -30,7 +30,7 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 				<div class="ts-bs-article__text-inner">
 					<?php if ( '' !== $heading ) : ?>
 						<h2 class="ts-bs-article__heading">
-							<span><?php echo travelseen_format_title( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></span>
+							<?php echo nl2br( travelseen_format_title( $heading ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 						</h2>
 					<?php endif; ?>
 					<?php if ( '' !== $body ) : ?>
