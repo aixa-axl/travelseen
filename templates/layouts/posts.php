@@ -55,8 +55,9 @@ if ( $fill_width ) {
 }
 
 $heading_align  = ( 'left' === $heading_align ) ? 'left' : 'center';
+// Left only on desktop (xl); mobile/tablet stay centered like existing layouts.
 $header_classes = ( 'left' === $heading_align )
-	? 'flex flex-col items-start gap-1 text-left text-primary'
+	? 'flex flex-col items-center gap-1 text-center text-primary xl:items-start xl:text-left'
 	: 'flex flex-col items-center gap-1 text-center text-primary';
 ?>
 <section class="bg-white text-primary">
