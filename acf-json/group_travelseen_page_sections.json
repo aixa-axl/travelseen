@@ -555,7 +555,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "70",
                                 "class": "",
                                 "id": ""
                             },
@@ -564,6 +564,32 @@
                             "placeholder": "The latest from TravelSeen",
                             "prepend": "",
                             "append": ""
+                        },
+                        {
+                            "key": "field_ts_trending_heading_align",
+                            "label": "Title alignment",
+                            "name": "heading_align",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Existing sections stay centered. Choose Left for layouts like “More worth discovering”.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "30",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "center": "Center",
+                                "left": "Left"
+                            },
+                            "default_value": "center",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": ""
                         },
                         {
                             "key": "field_ts_trending_posts",

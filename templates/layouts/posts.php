@@ -2,8 +2,8 @@
 /**
  * Layout: Posts (card grid / carousel).
  *
- * Fields: heading, heading_emphasis, subtitle, posts, posts_count,
- * categories, fill_width.
+ * Fields: heading, heading_emphasis, subtitle, heading_align, posts,
+ * posts_count, categories, fill_width.
  *
  * @package TravelSeen
  */
@@ -11,6 +11,7 @@
 $heading          = get_sub_field( 'heading' );
 $heading_emphasis = get_sub_field( 'heading_emphasis' );
 $subtitle         = get_sub_field( 'subtitle' );
+$heading_align    = get_sub_field( 'heading_align' );
 $selected         = get_sub_field( 'posts' );
 $posts_count      = get_sub_field( 'posts_count' );
 $categories       = get_sub_field( 'categories' );
@@ -52,11 +53,16 @@ $track_class = 'ts-trending-track w-full';
 if ( $fill_width ) {
 	$track_class .= ' ts-trending-track--fill';
 }
+
+$heading_align  = ( 'left' === $heading_align ) ? 'left' : 'center';
+$header_classes = ( 'left' === $heading_align )
+	? 'flex flex-col items-start gap-1 text-left text-primary'
+	: 'flex flex-col items-center gap-1 text-center text-primary';
 ?>
 <section class="bg-white text-primary">
 	<div class="ts-section gap-10">
 		<?php if ( $heading || $heading_emphasis || $subtitle ) : ?>
-			<header class="flex flex-col items-center gap-1 text-center text-primary">
+			<header class="<?php echo esc_attr( $header_classes ); ?>">
 				<?php if ( $heading || $heading_emphasis ) : ?>
 					<h2 class="m-0 font-display text-[22px] leading-none xl:text-[32px]">
 						<?php if ( $heading ) : ?>
