@@ -124,8 +124,8 @@
   });
 
   /**
-   * Jenside wordmarks — scale type to the full section width on desktop
-   * (edge to edge, ignoring content max-width / side padding).
+   * Jenside wordmarks — scale type so the glyphs span the full section
+   * width on desktop (measure inner .ts-jenside-wordmark-fit, not the 100% box).
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -143,7 +143,6 @@
         return;
       }
       el.style.fontSize = '';
-      el.style.transform = '';
     };
 
     if (!desktop) {
@@ -159,11 +158,16 @@
       if (!el) {
         return 0;
       }
+
+      const inner = el.querySelector('.ts-jenside-wordmark-fit');
+      if (!inner) {
+        return 0;
+      }
+
       el.style.fontSize = '';
-      el.style.transform = '';
 
       const target = section.clientWidth;
-      const textWidth = el.scrollWidth;
+      const textWidth = inner.getBoundingClientRect().width;
       if (!target || !textWidth) {
         return el.offsetHeight || 0;
       }
@@ -178,13 +182,20 @@
     fit(bottom);
 
     if (shell && topHeight) {
-      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 16) + 'px';
+      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 20) + 'px';
     }
   };
 
-  fitJensideWordmarks();
-  window.addEventListener('resize', fitJensideWordmarks);
+  const scheduleJensideFit = function () {
+    window.requestAnimationFrame(function () {
+      fitJensideWordmarks();
+    });
+  };
+
+  scheduleJensideFit();
+  window.addEventListener('load', scheduleJensideFit);
+  window.addEventListener('resize', scheduleJensideFit);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitJensideWordmarks);
+    document.fonts.ready.then(scheduleJensideFit);
   }
 })();

@@ -159,13 +159,13 @@
     }
 
     /*
-     * Full section width; JS scales font-size so the glyphs span
-     * 100% edge-to-edge (no side inset). Base size is a pre-JS fallback.
+     * Full section width. JS measures .ts-jenside-wordmark-fit and
+     * sets font-size so glyphs span 100% edge-to-edge.
      */
-    .ts-jenside-wordmark-top {
+    .ts-jenside-wordmark-top,
+    .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      top: 0;
       left: 0;
       right: 0;
       z-index: 0;
@@ -175,7 +175,6 @@
       max-width: none;
       box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 20cqi;
       font-weight: 400;
       font-style: normal;
       line-height: 0.78;
@@ -185,37 +184,27 @@
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
+    }
+
+    .ts-jenside-wordmark-top {
+      top: 0;
+      font-size: 20cqi;
+    }
+
+    .ts-jenside-wordmark-bottom {
+      bottom: 0;
+      font-size: 26cqi;
+    }
+
+    .ts-jenside-wordmark-fit {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     .ts-jenside-wordmark-top em {
       font-family: "IvyOra Display", Georgia, serif;
       font-style: italic;
       font-weight: 400;
-    }
-
-    .ts-jenside-wordmark-bottom {
-      display: block;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 0;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: none;
-      box-sizing: border-box;
-      font-family: "IvyOra Display", Georgia, serif;
-      font-size: 26cqi;
-      font-weight: 400;
-      font-style: normal;
-      line-height: 0.78;
-      letter-spacing: -0.04em;
-      color: #f1fafd;
-      text-align: left;
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
     }
 
     .ts-jenside-shell {
