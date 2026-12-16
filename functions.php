@@ -120,6 +120,8 @@ add_action( 'acf/init', 'travelseen_register_acf_options_page' );
 /**
  * Include post categories in the Insert/edit link picker (ACF link fields, editor).
  *
+ * Uses negative IDs so term IDs never collide with post IDs in the link UI.
+ *
  * @param array $results Existing link results.
  * @param array $query   Search args (s, page, etc.).
  * @return array
@@ -131,7 +133,7 @@ function travelseen_link_query_include_categories( $results, $query ) {
 		array(
 			'taxonomy'   => 'category',
 			'hide_empty' => false,
-			'number'     => 50,
+			'number'     => 0,
 			'orderby'    => 'name',
 			'order'      => 'ASC',
 		)
@@ -147,6 +149,9 @@ function travelseen_link_query_include_categories( $results, $query ) {
 			array_filter(
 				$terms,
 				static function ( $term ) use ( $needle ) {
+					if ( ! ( $term instanceof WP_Term ) ) {
+						return false;
+					}
 					return false !== strpos( strtolower( $term->name ), $needle )
 						|| false !== strpos( strtolower( $term->slug ), $needle );
 				}
@@ -154,14 +159,25 @@ function travelseen_link_query_include_categories( $results, $query ) {
 		);
 	}
 
-	$terms = array_slice( $terms, 0, 20 );
+	// Drop any category rows already present (avoids duplicates if filter runs twice).
+	$results = array_values(
+		array_filter(
+			(array) $results,
+			static function ( $row ) {
+				$info = isset( $row['info'] ) ? (string) $row['info'] : '';
+				return 0 !== strcasecmp( $info, 'Category' );
+			}
+		)
+	);
 
-	$seen = array();
-	foreach ( (array) $results as $row ) {
+	$seen_urls = array();
+	foreach ( $results as $row ) {
 		if ( ! empty( $row['permalink'] ) ) {
-			$seen[ $row['permalink'] ] = true;
+			$seen_urls[ untrailingslashit( (string) $row['permalink'] ) ] = true;
 		}
 	}
+
+	$category_rows = array();
 
 	foreach ( $terms as $term ) {
 		if ( ! ( $term instanceof WP_Term ) || 1 === (int) $term->term_id ) {
@@ -169,20 +185,35 @@ function travelseen_link_query_include_categories( $results, $query ) {
 		}
 
 		$permalink = get_term_link( $term );
-		if ( is_wp_error( $permalink ) || isset( $seen[ $permalink ] ) ) {
+		if ( is_wp_error( $permalink ) ) {
 			continue;
 		}
 
-		$results[] = array(
-			'ID'        => (int) $term->term_id,
+		$url_key = untrailingslashit( (string) $permalink );
+		if ( isset( $seen_urls[ $url_key ] ) ) {
+			continue;
+		}
+
+		$category_rows[] = array(
+			// Negative ID avoids collisions with post IDs in the link picker UI.
+			'ID'        => -1 * (int) $term->term_id,
 			'title'     => html_entity_decode( $term->name, ENT_QUOTES, get_bloginfo( 'charset' ) ),
 			'permalink' => $permalink,
 			'info'      => __( 'Category', 'travelseen' ),
 		);
-		$seen[ $permalink ] = true;
+		$seen_urls[ $url_key ] = true;
 	}
 
-	return $results;
+	if ( ! $category_rows ) {
+		return $results;
+	}
+
+	// When searching, put matching categories first so e.g. Trending is easy to pick.
+	if ( '' !== $search ) {
+		return array_merge( $category_rows, $results );
+	}
+
+	return array_merge( $results, $category_rows );
 }
 add_filter( 'wp_link_query', 'travelseen_link_query_include_categories', 10, 2 );
 
