@@ -122,6 +122,81 @@
   }
 
   /**
+   * Been & Seen page hero — navy wordmark band + intro.
+   * Header overlays this band on all breakpoints.
+   */
+  .ts-been-seen-hero__band {
+    min-height: 300px;
+    padding: 5.5rem 1.5rem 2.75rem;
+  }
+
+  .ts-been-seen-hero__logo {
+    max-width: 262px;
+  }
+
+  .ts-been-seen-intro__inner {
+    gap: 1rem;
+    max-width: 22.375rem; /* 358px */
+  }
+
+  .ts-been-seen-intro__heading {
+    font-size: 1.75rem; /* 28px */
+  }
+
+  .ts-been-seen-intro__text {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1;
+  }
+
+  @media (min-width: 768px) {
+    .ts-been-seen-hero__band {
+      min-height: 400px;
+      padding: 7rem 2rem 3.5rem;
+    }
+
+    .ts-been-seen-hero__logo {
+      max-width: 440px;
+    }
+
+    .ts-been-seen-intro__inner {
+      gap: 2rem;
+      max-width: 32rem;
+    }
+
+    .ts-been-seen-intro__heading {
+      font-size: 2.75rem; /* 44px */
+    }
+
+    .ts-been-seen-intro__text {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-been-seen-hero__band {
+      min-height: 454px;
+      padding: 11.125rem 2.5rem 4rem; /* clears overlay header */
+    }
+
+    .ts-been-seen-hero__logo {
+      max-width: 596px;
+    }
+
+    .ts-been-seen-intro__inner {
+      gap: 2.5rem; /* 40px */
+      max-width: 504px;
+    }
+
+    .ts-been-seen-intro__heading {
+      font-size: 4rem; /* 64px */
+    }
+
+    .ts-been-seen-intro__text {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  /**
    * Jenside Track editorial hero — full-bleed image.
    * Mobile: title + edition upper-left under header.
    * Tablet/desktop: title bottom-left, edition bottom-right.
@@ -818,6 +893,28 @@
 .ts-newsletter-embed button[type="submit"]:hover,
 .ts-newsletter-embed input[type="submit"]:hover {
   opacity: 0.85;
+}
+
+/* First + Last side by side (visual only; values sync into cm-name) */
+.ts-newsletter-embed .ts-cm-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ts-newsletter-embed .ts-cm-name-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .ts-newsletter-embed .ts-cm-name-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Email + Subscribe as one row (JS moves the button into this wrap) */

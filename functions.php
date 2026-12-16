@@ -488,7 +488,7 @@ function travelseen_header_overlays_hero() {
 
 	$layout = $sections[0]['acf_fc_layout'];
 
-	return in_array( $layout, array( 'hero', 'jenside_hero' ), true );
+	return in_array( $layout, array( 'hero', 'jenside_hero', 'been_seen_hero' ), true );
 }
 
 /**

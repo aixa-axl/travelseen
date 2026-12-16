@@ -155,6 +155,56 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_been_seen_hero": {
+                    "key": "layout_ts_been_seen_hero",
+                    "name": "been_seen_hero",
+                    "label": "Been & Seen hero",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_been_seen_hero_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Intro headline under the wordmark. Wrap italic words in *asterisks*, e.g. First-hand *experiences*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "First-hand *experiences*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_been_seen_hero_text",
+                            "label": "Body text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Centered lines under the heading. Use a line break between sentences if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 3,
+                            "placeholder": "Personal perspectives.\nPlaces worth sharing.",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_hero": {
                     "key": "layout_ts_jenside_hero",
                     "name": "jenside_hero",
@@ -1865,5 +1915,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797434809
+    "modified": 1797436800
 }

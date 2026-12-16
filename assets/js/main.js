@@ -208,8 +208,9 @@
   }
 
   /**
-   * Newsletter CreateSend embed — move Submit next to the email field
-   * so desktop matches Figma (input + Subscribe chip in one row).
+   * Newsletter CreateSend embed —
+   * 1) First + Last UI fields sync into the single cm-name CreateSend field
+   * 2) Move Submit next to email so desktop matches Figma
    */
   const enhanceNewsletterCreateSend = function () {
     document.querySelectorAll('.ts-newsletter-embed .js-cm-form').forEach(function (form) {
@@ -217,14 +218,36 @@
         return;
       }
 
+      const first = form.querySelector('[data-ts-cm-first]');
+      const last = form.querySelector('[data-ts-cm-last]');
+      const name = form.querySelector('input[name="cm-name"]');
+
+      if (first && last && name) {
+        const syncName = function () {
+          name.value = [first.value, last.value]
+            .map(function (part) {
+              return String(part || '').trim();
+            })
+            .filter(Boolean)
+            .join(' ');
+        };
+
+        first.addEventListener('input', syncName);
+        last.addEventListener('input', syncName);
+        form.addEventListener('submit', syncName);
+        syncName();
+      }
+
       const email = form.querySelector('input[type="email"]');
       const button = form.querySelector('button[type="submit"]');
       if (!email || !button) {
+        form.setAttribute('data-ts-cm-enhanced', '1');
         return;
       }
 
       const emailBlock = email.parentElement;
       if (!emailBlock || emailBlock.contains(button)) {
+        form.setAttribute('data-ts-cm-enhanced', '1');
         return;
       }
 
