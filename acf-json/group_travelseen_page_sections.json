@@ -197,14 +197,24 @@
                             "return_format": "array",
                             "library": "all",
                             "preview_size": "medium"
-                        },
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_ts_been_seen_intro": {
+                    "key": "layout_ts_been_seen_intro",
+                    "name": "been_seen_intro",
+                    "label": "Been & Seen intro",
+                    "display": "block",
+                    "sub_fields": [
                         {
-                            "key": "field_ts_been_seen_hero_heading",
+                            "key": "field_ts_been_seen_intro_heading",
                             "label": "Heading",
                             "name": "heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Intro headline under the wordmark. Wrap italic words in *asterisks*, e.g. First-hand *experiences*",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. First-hand *experiences*",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -219,7 +229,7 @@
                             "append": ""
                         },
                         {
-                            "key": "field_ts_been_seen_hero_text",
+                            "key": "field_ts_been_seen_intro_text",
                             "label": "Body text",
                             "name": "text",
                             "aria-label": "",
@@ -1952,5 +1962,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797438000
+    "modified": 1797438600
 }
