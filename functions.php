@@ -472,12 +472,23 @@ function travelseen_trust_logo_url( $image, $fallback ) {
 }
 
 /**
- * True when the first page section is a hero the header should overlay.
+ * True when the header should sit over a dark/photo hero.
+ *
+ * Pages: first flexible section is hero / jenside_hero.
+ * Posts: Been & Seen diary singles use a full-bleed photo hero.
  *
  * @return bool
  */
 function travelseen_header_overlays_hero() {
-	if ( ! function_exists( 'get_field' ) || ! is_singular() ) {
+	if ( ! is_singular() ) {
+		return false;
+	}
+
+	if ( is_singular( 'post' ) && travelseen_post_has_been_seen( get_queried_object_id() ) ) {
+		return (bool) has_post_thumbnail( get_queried_object_id() );
+	}
+
+	if ( ! function_exists( 'get_field' ) ) {
 		return false;
 	}
 

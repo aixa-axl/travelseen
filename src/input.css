@@ -238,6 +238,26 @@
   }
 
   /**
+   * Been & Seen single post — full-bleed photo hero (header overlays).
+   * Mobile ~592px, tablet mid, desktop ~501px (Figma Anassa diary).
+   */
+  .ts-bs-post-hero__frame {
+    height: 592px;
+  }
+
+  @media (min-width: 768px) {
+    .ts-bs-post-hero__frame {
+      height: 540px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-bs-post-hero__frame {
+      height: 501px;
+    }
+  }
+
+  /**
    * Been & Seen page hero.
    * Mobile: white band + dark logo. Desktop/tablet: navy + light logo.
    * (Not a header-overlay hero — solid header sits above so mobile stays readable.)
