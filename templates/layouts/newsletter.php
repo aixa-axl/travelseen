@@ -23,12 +23,11 @@ $privacy_link     = get_sub_field( 'privacy_link' );
 $show_social      = get_sub_field( 'show_social' );
 
 $image_url = travelseen_image_url( $image, 'full' );
-if ( ! $image_url ) {
-	return;
-}
-
 $image_alt = travelseen_image_alt( $image );
 $shortcode = is_string( $shortcode ) ? trim( $shortcode ) : '';
+
+// Allow the section to render without an image so the card/form still show while editing.
+$has_image = (bool) $image_url;
 
 $privacy_html = '';
 if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
@@ -52,22 +51,26 @@ if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
 		$privacy_html = esc_html( str_replace( '[privacy]', $privacy_label, $privacy_text ) );
 	}
 }
+
+if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text && ! $shortcode && ! $privacy_html ) {
+	return;
+}
 ?>
 <section class="ts-newsletter bg-secondary text-white">
-	<div class="ts-newsletter-shell relative w-full overflow-hidden">
-		<div class="ts-newsletter-media relative w-full overflow-hidden">
+	<div class="ts-newsletter-shell relative w-full overflow-hidden xl:min-h-[632px]">
+		<?php if ( $has_image ) : ?>
 			<img
 				src="<?php echo esc_url( $image_url ); ?>"
 				alt="<?php echo esc_attr( $image_alt ); ?>"
-				class="absolute inset-0 size-full object-cover"
+				class="ts-newsletter-bg"
 				width="1280"
 				height="632"
 				loading="lazy"
 				decoding="async"
 			/>
-		</div>
+		<?php endif; ?>
 
-		<div class="ts-newsletter-card relative z-10 flex w-full flex-col bg-[#3a6878] text-white xl:absolute xl:right-[30px] xl:top-[27px] xl:w-[338px] xl:justify-between xl:px-6 xl:py-3">
+		<div class="ts-newsletter-card relative z-10 flex w-full flex-col bg-[#3a6878] text-white xl:absolute xl:right-[30px] xl:top-[27px] xl:w-[338px] xl:min-h-[382px] xl:justify-between xl:px-6 xl:py-3">
 			<div class="flex w-full flex-col gap-1 px-4 pt-10 text-center xl:gap-4 xl:px-0 xl:pt-0">
 				<?php if ( $eyebrow ) : ?>
 					<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-white xl:text-sm">

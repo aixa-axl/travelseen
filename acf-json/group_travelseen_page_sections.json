@@ -1087,7 +1087,7 @@
                             "name": "shortcode",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Paste the Fluent Forms shortcode (e.g. [fluentform id=\"1\"]). Build the form with First name, Last name, Email, and a Subscribe button \u2014 the theme styles it to match the teal card.",
+                            "instructions": "Required for the form to appear. Paste from Fluent Forms \u2192 All Forms \u2192 Shortcode (e.g. [fluentform id=\"1\"]). Include First name, Last name, Email, and Subscribe.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
