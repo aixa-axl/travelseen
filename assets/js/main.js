@@ -122,4 +122,69 @@
 
     start();
   });
+
+  /**
+   * Jenside wordmarks — scale type to the full section width on desktop
+   * (edge to edge, ignoring content max-width / side padding).
+   */
+  const fitJensideWordmarks = function () {
+    const section = document.querySelector('.ts-jenside');
+    if (!section) {
+      return;
+    }
+
+    const desktop = window.matchMedia('(min-width: 1280px)').matches;
+    const top = section.querySelector('.ts-jenside-wordmark-top');
+    const bottom = section.querySelector('.ts-jenside-wordmark-bottom');
+    const shell = section.querySelector('.ts-jenside-shell');
+
+    const reset = function (el) {
+      if (!el) {
+        return;
+      }
+      el.style.fontSize = '';
+      el.style.transform = '';
+    };
+
+    if (!desktop) {
+      reset(top);
+      reset(bottom);
+      if (shell) {
+        shell.style.paddingTop = '';
+      }
+      return;
+    }
+
+    const fit = function (el) {
+      if (!el) {
+        return 0;
+      }
+      el.style.fontSize = '';
+      el.style.transform = '';
+
+      const target = section.clientWidth;
+      const textWidth = el.scrollWidth;
+      if (!target || !textWidth) {
+        return el.offsetHeight || 0;
+      }
+
+      const computed = window.getComputedStyle(el);
+      const base = parseFloat(computed.fontSize) || 16;
+      el.style.fontSize = base * (target / textWidth) + 'px';
+      return el.offsetHeight || 0;
+    };
+
+    const topHeight = fit(top);
+    fit(bottom);
+
+    if (shell && topHeight) {
+      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 16) + 'px';
+    }
+  };
+
+  fitJensideWordmarks();
+  window.addEventListener('resize', fitJensideWordmarks);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitJensideWordmarks);
+  }
 })();

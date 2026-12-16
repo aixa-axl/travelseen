@@ -159,8 +159,8 @@
     }
 
     /*
-     * Full section width (not max-w-site). Font size is tuned so
-     * “The Jenside” spans edge-to-edge of the section (~100cqi / 5.4).
+     * Full section width; JS scales font-size so the glyphs span
+     * 100% edge-to-edge (no side inset). Base size is a pre-JS fallback.
      */
     .ts-jenside-wordmark-top {
       display: block;
@@ -175,10 +175,10 @@
       max-width: none;
       box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 18.5cqi;
+      font-size: 20cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.8;
+      line-height: 0.78;
       letter-spacing: -0.04em;
       color: #f1fafd;
       text-align: left;
@@ -206,17 +206,16 @@
       max-width: none;
       box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 24cqi;
+      font-size: 26cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.8;
+      line-height: 0.78;
       letter-spacing: -0.04em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
-      transform: translateY(0.12em);
     }
 
     .ts-jenside-shell {
