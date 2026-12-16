@@ -98,12 +98,13 @@
   }
 
   /**
-   * Jenside Track — desktop matches Figma 1280×1027 content,
-   * with full-bleed wordmarks clipped by the section edges.
+   * Jenside Track — content stays max-w-site; wordmarks span the
+   * full section width (100%, no side inset from max-w-site).
    */
   .ts-jenside {
     position: relative;
     isolation: isolate;
+    container-type: inline-size;
   }
 
   .ts-jenside-wordmark-top,
@@ -154,34 +155,31 @@
 
   @media (min-width: 1280px) {
     .ts-jenside-frame {
-      isolation: isolate;
-      container-type: inline-size;
       min-height: 1027px;
-      overflow: hidden;
     }
 
     /*
-     * “The Jenside” — left-flush to the frame, sized to span the
-     * frame width (Figma ~1280). Keep height under shell padding
-     * (282px) so content never covers the wordmark.
+     * Full section width (not max-w-site). Font size is tuned so
+     * “The Jenside” spans edge-to-edge of the section (~100cqi / 5.4).
      */
     .ts-jenside-wordmark-top {
       display: block;
       position: absolute;
-      top: -0.04em;
+      top: 0;
       left: 0;
+      right: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
       width: 100%;
       max-width: none;
-      overflow: hidden;
+      box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 24cqi;
+      font-size: 18.5cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.78;
-      letter-spacing: -0.035em;
+      line-height: 0.8;
+      letter-spacing: -0.04em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
@@ -195,29 +193,30 @@
       font-weight: 400;
     }
 
-    /* “Track” — left flush, clipped lightly on bottom / right */
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      bottom: -0.16em;
+      bottom: 0;
       left: 0;
+      right: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
       width: 100%;
       max-width: none;
-      overflow: hidden;
+      box-sizing: border-box;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 30cqi;
+      font-size: 24cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.78;
-      letter-spacing: -0.035em;
+      line-height: 0.8;
+      letter-spacing: -0.04em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
+      transform: translateY(0.12em);
     }
 
     .ts-jenside-shell {
