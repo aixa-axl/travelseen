@@ -495,6 +495,20 @@
     }
   }
 
+  .ts-meet-author__bio > p {
+    margin: 0;
+  }
+
+  .ts-meet-author__bio > p + p {
+    margin-top: 1em;
+  }
+
+  @media (min-width: 768px) {
+    .ts-meet-author__portrait {
+      min-height: 100%;
+    }
+  }
+
   /**
    * Newsletter — desktop overlay card on photo; mobile/tablet stacked.
    * Form via Reach CRM embed (.ts-newsletter-embed).

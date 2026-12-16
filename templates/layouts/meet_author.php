@@ -1,0 +1,98 @@
+<?php
+/**
+ * Layout: Meet the Author.
+ *
+ * Full-bleed background with a centered white author panel.
+ * Mobile: stacked portrait above copy. Tablet/desktop: side-by-side.
+ *
+ * Fields: background, portrait, eyebrow, name, role, bio.
+ *
+ * @package TravelSeen
+ */
+
+$background = get_sub_field( 'background' );
+$portrait   = get_sub_field( 'portrait' );
+$eyebrow    = get_sub_field( 'eyebrow' );
+$name       = get_sub_field( 'name' );
+$role       = get_sub_field( 'role' );
+$bio        = get_sub_field( 'bio' );
+
+$bg_url       = travelseen_image_url( $background, 'full' );
+$bg_alt       = travelseen_image_alt( $background );
+$portrait_url = travelseen_image_url( $portrait, 'large' );
+$portrait_alt = travelseen_image_alt( $portrait );
+
+$eyebrow = is_string( $eyebrow ) ? trim( $eyebrow ) : '';
+$name    = is_string( $name ) ? trim( $name ) : '';
+$role    = is_string( $role ) ? trim( $role ) : '';
+$bio     = is_string( $bio ) ? trim( $bio ) : '';
+
+if ( ! $bg_url ) {
+	return;
+}
+
+if ( '' === $portrait_alt && '' !== $name ) {
+	$portrait_alt = $name;
+}
+
+$has_copy = ( '' !== $eyebrow || '' !== $name || '' !== $role || '' !== $bio );
+?>
+<section
+	class="ts-meet-author relative w-full overflow-hidden bg-primary text-primary"
+	aria-label="<?php esc_attr_e( 'Meet the author', 'travelseen' ); ?>"
+>
+	<img
+		src="<?php echo esc_url( $bg_url ); ?>"
+		alt="<?php echo esc_attr( $bg_alt ); ?>"
+		class="absolute inset-0 size-full object-cover"
+	/>
+
+	<div class="relative z-10 flex items-center justify-center px-6 py-20 md:px-10 md:py-24 xl:px-[120px] xl:py-[120px]">
+		<div class="flex w-[260px] flex-col gap-4 bg-white p-4 md:w-auto md:max-w-[640px] md:flex-row md:items-stretch md:gap-5 md:p-5 xl:max-w-none xl:gap-6 xl:p-6">
+			<?php if ( $portrait_url ) : ?>
+				<div class="ts-meet-author__portrait relative aspect-[228/269] w-full shrink-0 overflow-hidden md:aspect-auto md:w-[200px] xl:w-[238px]">
+					<img
+						src="<?php echo esc_url( $portrait_url ); ?>"
+						alt="<?php echo esc_attr( $portrait_alt ); ?>"
+						class="absolute inset-0 size-full object-cover"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $has_copy ) : ?>
+				<div class="flex w-full flex-col gap-4 text-primary md:min-w-0 md:flex-1 xl:w-[356px] xl:flex-none xl:justify-between">
+					<div class="flex flex-col gap-1 md:gap-2">
+						<?php if ( '' !== $eyebrow ) : ?>
+							<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-primary xl:text-sm">
+								<?php echo esc_html( $eyebrow ); ?>
+							</p>
+						<?php endif; ?>
+
+						<?php if ( '' !== $name || '' !== $role ) : ?>
+							<div class="flex flex-col gap-1 md:gap-2">
+								<?php if ( '' !== $name ) : ?>
+									<p class="m-0 font-display text-[22px] font-normal leading-none text-primary md:text-[28px] xl:text-[32px]">
+										<?php echo esc_html( $name ); ?>
+									</p>
+								<?php endif; ?>
+								<?php if ( '' !== $role ) : ?>
+									<p class="m-0 font-sans text-xs leading-normal text-primary xl:text-sm">
+										<?php echo esc_html( $role ); ?>
+									</p>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+					</div>
+
+					<?php if ( '' !== $bio ) : ?>
+						<div class="ts-meet-author__bio font-sans text-xs leading-normal text-primary xl:text-sm">
+							<?php echo wp_kses_post( wpautop( $bio ) ); ?>
+						</div>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</div>
+</section>

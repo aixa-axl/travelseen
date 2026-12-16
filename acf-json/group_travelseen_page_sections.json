@@ -1191,6 +1191,132 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_meet_author": {
+                    "key": "layout_ts_meet_author",
+                    "name": "meet_author",
+                    "label": "Meet the Author",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_meet_author_background",
+                            "label": "Background image",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Full-bleed photo behind the author panel.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_meet_author_portrait",
+                            "label": "Portrait",
+                            "name": "portrait",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Author headshot (B&W works well).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_meet_author_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Uppercase label above the name.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Meet the Author",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_meet_author_name",
+                            "label": "Name",
+                            "name": "name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Jen Atkinson",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_meet_author_role",
+                            "label": "Role",
+                            "name": "role",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Founder of Travel Seen",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_meet_author_bio",
+                            "label": "Bio",
+                            "name": "bio",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Blank line between paragraphs.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 5,
+                            "placeholder": "With years of experience in luxury travel\u2026",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_social": {
                     "key": "layout_ts_social",
                     "name": "social",
@@ -1472,5 +1598,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797433009
+    "modified": 1797434106
 }
