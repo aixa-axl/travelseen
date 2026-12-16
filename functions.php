@@ -757,11 +757,14 @@ function travelseen_is_been_seen_term( $term ) {
 	}
 
 	$haystack = strtolower( trim( $slug . ' ' . $name ) );
+	$haystack = html_entity_decode( $haystack, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$haystack = str_replace( array( '＆', '﹠', '+' ), array( '&', '&', 'and' ), $haystack );
 	if ( '' === $haystack ) {
 		return false;
 	}
 
-	return (bool) preg_match( '/been[\s_\-&]*seen/', $haystack );
+	// Matches been-seen, been_seen, been-and-seen, "Been & Seen", etc.
+	return (bool) preg_match( '/been[\s_\-]*(?:and|&)?[\s_\-]*seen/', $haystack );
 }
 
 /**

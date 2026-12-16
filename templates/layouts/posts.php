@@ -98,8 +98,11 @@ if ( $fill_width ) {
 				}
 
 				$show_been_seen_logo = $section_been_seen || travelseen_post_has_been_seen( $post_id );
+				if ( ! $show_been_seen_logo && $cat_label && preg_match( '/been[\s_\-]*(?:and|&)?[\s_\-]*seen/i', $cat_label ) ) {
+					$show_been_seen_logo = true;
+				}
 				?>
-				<article class="ts-trending-card" role="listitem">
+				<article class="ts-trending-card<?php echo $show_been_seen_logo ? ' ts-trending-card--been-seen' : ''; ?>" role="listitem">
 					<a class="group flex h-full flex-col gap-3.5 text-inherit no-underline" href="<?php echo esc_url( $permalink ); ?>">
 						<div class="ts-trending-image">
 							<?php if ( $thumb_url ) : ?>
@@ -125,7 +128,7 @@ if ( $fill_width ) {
 							</h3>
 
 							<?php if ( $byline || $date || $show_been_seen_logo ) : ?>
-								<div class="ts-trending-meta mt-0 flex items-start gap-3">
+								<div class="ts-trending-meta mt-1 flex items-start justify-between gap-3">
 									<div class="min-w-0 flex-1 font-sans text-xs leading-[1.2] text-muted xl:text-sm">
 										<?php if ( $byline ) : ?>
 											<p class="m-0"><?php echo esc_html( $byline ); ?></p>
@@ -140,7 +143,7 @@ if ( $fill_width ) {
 									</div>
 									<?php if ( $show_been_seen_logo ) : ?>
 										<img
-											class="ts-trending-been-seen-logo mt-0.5 h-auto w-[72px] shrink-0 xl:w-[102px]"
+											class="ts-trending-been-seen-logo h-auto w-[102px] shrink-0"
 											src="<?php echo esc_url( $been_seen_logo ); ?>"
 											alt="<?php echo esc_attr__( 'Been & Seen', 'travelseen' ); ?>"
 											width="102"
