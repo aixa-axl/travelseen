@@ -69,6 +69,30 @@
     display: none;
   }
 
+  /**
+   * Posts layout — fill container: equal columns from --ts-posts-cols
+   * (e.g. 3 posts → 3 equal columns across the full width).
+   */
+  .ts-trending-track--fill {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .ts-trending-track--fill .ts-trending-card {
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  @media (min-width: 768px) {
+    .ts-trending-track--fill {
+      grid-template-columns: repeat(var(--ts-posts-cols, 3), minmax(0, 1fr));
+    }
+  }
+
   .ts-trending-card {
     @apply flex w-[min(300px,85vw)] shrink-0 flex-col gap-3.5 xl:w-auto xl:min-w-0;
   }

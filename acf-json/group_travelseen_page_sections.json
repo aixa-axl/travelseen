@@ -386,7 +386,7 @@
                 "layout_ts_trending": {
                     "key": "layout_ts_trending",
                     "name": "trending",
-                    "label": "Trending Now",
+                    "label": "Posts layout",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -403,7 +403,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "Trending ",
+                            "default_value": "",
                             "maxlength": "",
                             "placeholder": "Trending ",
                             "prepend": "",
@@ -423,7 +423,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "now",
+                            "default_value": "",
                             "maxlength": "",
                             "placeholder": "now",
                             "prepend": "",
@@ -443,9 +443,9 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "The latest from TravelSeen",
+                            "default_value": "",
                             "maxlength": "",
-                            "placeholder": "",
+                            "placeholder": "The latest from TravelSeen",
                             "prepend": "",
                             "append": ""
                         },
@@ -489,7 +489,7 @@
                             "name": "posts_count",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many category cards to show (default 4). One latest post per category.",
+                            "instructions": "How many cards to show (default 4). With Fill container width on, e.g. 3 posts share the full row equally.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -506,6 +506,26 @@
                             "append": ""
                         },
                         {
+                            "key": "field_ts_trending_fill_width",
+                            "label": "Fill container width",
+                            "name": "fill_width",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "When on, cards share the full container equally (3 posts = 3 equal columns on tablet/desktop; stacked full-width on mobile). When off, desktop stays a 4-column grid with horizontal scroll on smaller screens.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "On",
+                            "ui_off_text": "Off"
+                        },
+                        {
                             "key": "field_ts_trending_categories",
                             "label": "Categories",
                             "name": "categories",
@@ -515,7 +535,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "50",
+                                "width": "",
                                 "class": "",
                                 "id": ""
                             },
@@ -1366,5 +1386,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797432238
+    "modified": 1797432719
 }
