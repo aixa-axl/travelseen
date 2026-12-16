@@ -134,8 +134,12 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 
 			<?php if ( $posts ) : ?>
 				<?php
-				foreach ( $posts as $index => $post ) :
-					$post_id       = $post->ID;
+				// Do not use $post — that overwrites the global page and breaks layouts below.
+				foreach ( $posts as $index => $card_post ) :
+					if ( ! ( $card_post instanceof WP_Post ) ) {
+						continue;
+					}
+					$post_id       = $card_post->ID;
 					$permalink     = get_permalink( $post_id );
 					$title         = get_the_title( $post_id );
 					$byline        = travelseen_post_byline( $post_id );
@@ -194,6 +198,6 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 				?>
 			<?php endif; ?>
 		</div>
-	</div>
+		</div>
 	</div>
 </section>

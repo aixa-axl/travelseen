@@ -150,6 +150,8 @@
 
   @media (min-width: 1280px) {
     .ts-jenside-frame {
+      /* Keep wordmark z-index from covering sections below (social, newsletter). */
+      isolation: isolate;
       container-type: inline-size;
       min-height: 1027px;
       overflow: hidden;

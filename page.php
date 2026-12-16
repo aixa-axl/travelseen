@@ -23,6 +23,8 @@ if ( have_posts() ) :
 
 				if ( $layout && file_exists( $layout_file ) ) {
 					include $layout_file;
+					// Layouts that loop posts must not leave the global $post as a card.
+					wp_reset_postdata();
 				}
 			endwhile;
 		endif;
