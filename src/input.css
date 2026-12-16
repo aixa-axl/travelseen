@@ -161,26 +161,27 @@
     }
 
     /*
-     * “The Jenside” — left edge flush (Figma), sized so the line
-     * fills/overflows the frame and clips on the right + top.
-     * cqi scales with the max-w-site frame at every desktop width.
+     * “The Jenside” — left-flush to the frame, sized to span the
+     * frame width (Figma ~1280). Keep height under shell padding
+     * (282px) so content never covers the wordmark.
      */
     .ts-jenside-wordmark-top {
       display: block;
       position: absolute;
-      top: -0.06em;
+      top: -0.04em;
       left: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
-      width: max-content;
+      width: 100%;
       max-width: none;
+      overflow: hidden;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 32cqi;
+      font-size: 24cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.72;
-      letter-spacing: -0.045em;
+      line-height: 0.78;
+      letter-spacing: -0.035em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
@@ -194,23 +195,24 @@
       font-weight: 400;
     }
 
-    /* “Track” — left flush, oversized, clipped on bottom / right */
+    /* “Track” — left flush, clipped lightly on bottom / right */
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      bottom: -0.2em;
+      bottom: -0.16em;
       left: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
-      width: max-content;
+      width: 100%;
       max-width: none;
+      overflow: hidden;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 40cqi;
+      font-size: 30cqi;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.72;
-      letter-spacing: -0.045em;
+      line-height: 0.78;
+      letter-spacing: -0.035em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
