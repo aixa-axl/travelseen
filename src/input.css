@@ -154,33 +154,35 @@
 
   @media (min-width: 1280px) {
     .ts-jenside-frame {
+      isolation: isolate;
+      container-type: inline-size;
       min-height: 1027px;
+      overflow: hidden;
     }
 
     /*
-     * “The Jenside” — oversized, centered, clipped on top + both sides
-     * (Figma: The @ left -35 / top -26, Jenside @ left 505 / top -14).
-     * vw keeps the bleed correct at every desktop width.
+     * “The Jenside” — left edge flush (Figma), sized so the line
+     * fills/overflows the frame and clips on the right + top.
+     * cqi scales with the max-w-site frame at every desktop width.
      */
     .ts-jenside-wordmark-top {
       display: block;
       position: absolute;
-      top: 0;
-      left: 50%;
+      top: -0.06em;
+      left: 0;
       z-index: 0;
       margin: 0;
       padding: 0;
       width: max-content;
       max-width: none;
-      transform: translateX(-50%);
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 17.5vw;
+      font-size: 32cqi;
       font-weight: 400;
       font-style: normal;
       line-height: 0.72;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
       color: #f1fafd;
-      text-align: center;
+      text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
@@ -192,11 +194,11 @@
       font-weight: 400;
     }
 
-    /* “Track” — oversized, flush to bottom / left, clipped by section edges */
+    /* “Track” — left flush, oversized, clipped on bottom / right */
     .ts-jenside-wordmark-bottom {
       display: block;
       position: absolute;
-      bottom: 0;
+      bottom: -0.2em;
       left: 0;
       z-index: 0;
       margin: 0;
@@ -204,17 +206,16 @@
       width: max-content;
       max-width: none;
       font-family: "IvyOra Display", Georgia, serif;
-      font-size: 22vw;
+      font-size: 40cqi;
       font-weight: 400;
       font-style: normal;
       line-height: 0.72;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
       color: #f1fafd;
       text-align: left;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
-      transform: translateY(0.18em);
     }
 
     .ts-jenside-shell {

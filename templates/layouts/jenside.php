@@ -75,17 +75,17 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 }
 ?>
 <section class="ts-jenside overflow-hidden bg-primary text-secondary">
-	<?php // Desktop wordmarks sit on the full-bleed section so they clip to the viewport edges. ?>
-	<?php if ( $has_heading ) : ?>
-		<p class="ts-jenside-wordmark-top" aria-hidden="true">
-			<span><?php echo esc_html( $heading_prefix ); ?></span><em><?php echo esc_html( $heading_emphasis ); ?></em>
-		</p>
-		<p class="ts-jenside-wordmark-bottom" aria-hidden="true">
-			<?php echo esc_html( trim( $heading_suffix ) ); ?>
-		</p>
-	<?php endif; ?>
+	<div class="ts-jenside-frame relative mx-auto w-full max-w-site overflow-hidden">
+		<?php // Desktop wordmarks — left-aligned, oversized, clipped to the content frame (Figma). ?>
+		<?php if ( $has_heading ) : ?>
+			<p class="ts-jenside-wordmark-top" aria-hidden="true">
+				<span><?php echo esc_html( $heading_prefix ); ?></span><em><?php echo esc_html( $heading_emphasis ); ?></em>
+			</p>
+			<p class="ts-jenside-wordmark-bottom" aria-hidden="true">
+				<?php echo esc_html( trim( $heading_suffix ) ); ?>
+			</p>
+		<?php endif; ?>
 
-	<div class="ts-jenside-frame relative mx-auto w-full max-w-site">
 		<div class="ts-jenside-shell relative z-10">
 		<?php if ( $has_heading ) : ?>
 			<h2 class="m-0 font-display text-[42px] leading-none text-white xl:sr-only">
