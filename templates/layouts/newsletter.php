@@ -2,12 +2,12 @@
 /**
  * Layout: Newsletter signup (Weekly Travel Edit).
  *
- * Desktop: full-bleed image with teal card overlay.
- * Mobile/tablet: stacked image + teal panel.
+ * Desktop: full-bleed image with signup card overlay.
+ * Mobile/tablet: stacked image + panel.
  * Form: Reach CRM embed code (ACF).
  *
- * Fields: image, eyebrow, heading, heading_emphasis, text, crm_embed,
- * privacy_text, privacy_link, show_social.
+ * Fields: image, eyebrow, heading, heading_emphasis, text, panel_color,
+ * crm_embed, privacy_text, privacy_link, show_social.
  *
  * @package TravelSeen
  */
@@ -17,6 +17,7 @@ $eyebrow          = get_sub_field( 'eyebrow' );
 $heading          = get_sub_field( 'heading' );
 $heading_emphasis = get_sub_field( 'heading_emphasis' );
 $text             = get_sub_field( 'text' );
+$panel_color      = get_sub_field( 'panel_color' );
 $crm_embed        = get_sub_field( 'crm_embed' );
 $privacy_text     = get_sub_field( 'privacy_text' );
 $privacy_link     = get_sub_field( 'privacy_link' );
@@ -27,6 +28,11 @@ $image_alt = travelseen_image_alt( $image );
 $crm_embed = is_string( $crm_embed ) ? trim( $crm_embed ) : '';
 
 $has_image = (bool) $image_url;
+
+$allowed_panels = array( 'teal', 'secondary', 'primary' );
+if ( ! is_string( $panel_color ) || ! in_array( $panel_color, $allowed_panels, true ) ) {
+	$panel_color = 'secondary';
+}
 
 $privacy_html = '';
 if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
@@ -54,8 +60,10 @@ if ( is_string( $privacy_text ) && '' !== $privacy_text ) {
 if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text && ! $crm_embed && ! $privacy_html ) {
 	return;
 }
+
+$card_class = 'ts-newsletter-card ts-newsletter-card--' . $panel_color;
 ?>
-<section class="ts-newsletter bg-secondary text-white">
+<section class="ts-newsletter bg-secondary">
 	<div class="ts-newsletter-shell relative w-full overflow-hidden xl:min-h-[632px]">
 		<?php if ( $has_image ) : ?>
 			<img
@@ -69,16 +77,16 @@ if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text 
 			/>
 		<?php endif; ?>
 
-		<div class="ts-newsletter-card relative z-10 flex w-full flex-col bg-[#3a6878] text-white xl:absolute xl:right-[30px] xl:top-[27px] xl:w-[338px] xl:min-h-[382px] xl:justify-between xl:px-6 xl:py-3">
-			<div class="flex w-full flex-col gap-1 px-4 pt-10 text-center xl:gap-4 xl:px-0 xl:pt-0">
+		<div class="<?php echo esc_attr( $card_class ); ?> relative z-10 flex w-full flex-col xl:absolute xl:right-5 xl:top-8 xl:w-[338px] xl:min-h-[580px] xl:justify-between xl:px-6 xl:py-3">
+			<div class="ts-newsletter-copy flex w-full flex-col gap-1 px-4 pt-10 text-center xl:gap-3 xl:px-0 xl:pt-0">
 				<?php if ( $eyebrow ) : ?>
-					<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-white xl:text-sm">
+					<p class="ts-newsletter-fg m-0 font-sans text-xs font-semibold uppercase leading-normal xl:text-sm">
 						<?php echo esc_html( $eyebrow ); ?>
 					</p>
 				<?php endif; ?>
 
 				<?php if ( $heading || $heading_emphasis ) : ?>
-					<h2 class="m-0 font-display text-[23px] leading-none text-white xl:text-[36px]">
+					<h2 class="ts-newsletter-fg m-0 font-display text-[23px] leading-none xl:text-[36px]">
 						<?php if ( $heading ) : ?>
 							<span class="block"><?php echo esc_html( $heading ); ?></span>
 						<?php endif; ?>
@@ -89,31 +97,33 @@ if ( ! $has_image && ! $eyebrow && ! $heading && ! $heading_emphasis && ! $text 
 				<?php endif; ?>
 
 				<?php if ( $text ) : ?>
-					<p class="m-0 font-sans text-xs leading-[1.2] text-white xl:text-sm">
+					<p class="ts-newsletter-fg m-0 font-sans text-xs leading-[1.2] xl:text-sm">
 						<?php echo esc_html( $text ); ?>
 					</p>
 				<?php endif; ?>
 			</div>
 
-			<div class="ts-newsletter-form flex w-full flex-col gap-4 px-4 pb-10 pt-4 xl:gap-4 xl:px-0 xl:pb-0 xl:pt-0">
-				<?php if ( $crm_embed ) : ?>
-					<div class="ts-newsletter-embed">
-						<?php echo $crm_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reach CRM embed HTML/script from ACF (editors only). ?>
-					</div>
-				<?php endif; ?>
+			<div class="ts-newsletter-form flex w-full flex-col gap-6 px-4 pb-10 pt-4 xl:gap-6 xl:px-0 xl:pb-0 xl:pt-0">
+				<div class="flex w-full flex-col gap-3">
+					<?php if ( $crm_embed ) : ?>
+						<div class="ts-newsletter-embed">
+							<?php echo $crm_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reach CRM embed HTML/script from ACF (editors only). ?>
+						</div>
+					<?php endif; ?>
 
-				<?php if ( $privacy_html ) : ?>
-					<p class="m-0 text-center font-sans text-xs leading-[1.2] text-white xl:text-justify">
-						<?php echo $privacy_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_html / esc_url above. ?>
-					</p>
-				<?php endif; ?>
+					<?php if ( $privacy_html ) : ?>
+						<p class="ts-newsletter-fg m-0 text-left font-sans text-xs leading-[1.2] xl:text-justify">
+							<?php echo $privacy_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_html / esc_url above. ?>
+						</p>
+					<?php endif; ?>
+				</div>
 
 				<?php if ( $show_social ) : ?>
-					<div class="flex items-start justify-center gap-2 pt-4 xl:hidden">
-						<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-white">
+					<div class="ts-newsletter-social flex items-start justify-center gap-6 xl:justify-start">
+						<p class="ts-newsletter-fg m-0 font-sans text-sm font-semibold uppercase leading-normal">
 							<?php esc_html_e( 'Follow us', 'travelseen' ); ?>
 						</p>
-						<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-2 p-0', 18 ); ?>
+						<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-6 p-0', 18 ); ?>
 					</div>
 				<?php endif; ?>
 			</div>

@@ -512,7 +512,57 @@
   /**
    * Newsletter — desktop overlay card on photo; mobile/tablet stacked.
    * Form via Reach CRM embed (.ts-newsletter-embed).
+   * Panel colours: teal (#3A6878), secondary/ice (#F1FAFD), primary/navy (#0C1535).
    */
+  .ts-newsletter-card {
+    --ts-nl-bg: #3a6878;
+    --ts-nl-fg: #ffffff;
+    --ts-nl-input-bg: #ffffff;
+    --ts-nl-input-fg: #0c1535;
+    --ts-nl-input-border: #6c738b;
+    --ts-nl-focus-border: #ffffff;
+    --ts-nl-btn-bg: transparent;
+    --ts-nl-btn-fg: #ffffff;
+    --ts-nl-btn-border: #ffffff;
+    background-color: var(--ts-nl-bg);
+    color: var(--ts-nl-fg);
+  }
+
+  .ts-newsletter-card--teal {
+    --ts-nl-bg: #3a6878;
+    --ts-nl-fg: #ffffff;
+    --ts-nl-focus-border: #ffffff;
+    --ts-nl-btn-bg: transparent;
+    --ts-nl-btn-fg: #ffffff;
+    --ts-nl-btn-border: #ffffff;
+  }
+
+  .ts-newsletter-card--secondary {
+    --ts-nl-bg: #f1fafd;
+    --ts-nl-fg: #0c1535;
+    --ts-nl-focus-border: #0c1535;
+    --ts-nl-btn-bg: #f1fafd;
+    --ts-nl-btn-fg: #0c1535;
+    --ts-nl-btn-border: transparent;
+  }
+
+  .ts-newsletter-card--primary {
+    --ts-nl-bg: #0c1535;
+    --ts-nl-fg: #ffffff;
+    --ts-nl-focus-border: #f1fafd;
+    --ts-nl-btn-bg: #f1fafd;
+    --ts-nl-btn-fg: #0c1535;
+    --ts-nl-btn-border: transparent;
+  }
+
+  .ts-newsletter-fg {
+    color: var(--ts-nl-fg);
+  }
+
+  .ts-newsletter-card--secondary .ts-newsletter-social img {
+    filter: brightness(0);
+  }
+
   .ts-newsletter-bg {
     @apply relative z-0 block h-auto w-full object-cover;
     aspect-ratio: 390 / 520;
@@ -540,16 +590,23 @@
     width: 100%;
   }
 
-  .ts-newsletter-embed form,
+  .ts-newsletter-embed form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
   .ts-newsletter-embed .ff-el-group,
-  .ts-newsletter-embed .form-group {
-    margin-bottom: 1rem;
+  .ts-newsletter-embed .form-group,
+  .ts-newsletter-embed p {
+    margin: 0;
   }
 
   .ts-newsletter-embed label {
     display: block;
-    margin: 0 0 0.25rem;
-    color: #fff;
+    margin: 0 0 0.5rem;
+    color: var(--ts-nl-fg);
     font-family: Inter, system-ui, sans-serif;
     font-size: 0.75rem;
     font-weight: 400;
@@ -565,22 +622,28 @@
     width: 100%;
     min-height: 42px;
     margin: 0;
-    border: 1px solid #6c738b;
+    border: 1px solid var(--ts-nl-input-border);
     border-radius: 0;
-    background: #fff;
-    padding: 0.25rem 0.5rem;
-    color: #0c1535;
+    background: var(--ts-nl-input-bg);
+    padding: 0.5rem;
+    color: var(--ts-nl-input-fg);
     font-family: Inter, system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     box-shadow: none;
     box-sizing: border-box;
   }
 
+  .ts-newsletter-embed input::placeholder,
+  .ts-newsletter-embed textarea::placeholder {
+    color: var(--ts-nl-input-fg);
+    opacity: 0.7;
+  }
+
   .ts-newsletter-embed input:focus,
   .ts-newsletter-embed textarea:focus,
   .ts-newsletter-embed select:focus {
-    border-color: #fff;
+    border-color: var(--ts-nl-focus-border);
     outline: none;
     box-shadow: none;
   }
@@ -592,59 +655,47 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.5rem;
     width: 100%;
     min-height: 44px;
     margin: 0;
-    border: 1px solid #fff;
+    border: 1px solid var(--ts-nl-btn-border);
     border-radius: 0;
-    background: transparent;
-    padding: 0.25rem;
-    color: #fff;
+    background: var(--ts-nl-btn-bg);
+    padding: 0.5rem 0.75rem;
+    color: var(--ts-nl-btn-fg);
     font-family: Inter, system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.5;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: opacity 0.15s ease;
   }
 
   .ts-newsletter-embed button[type="submit"]:hover,
   .ts-newsletter-embed input[type="submit"]:hover {
-    background: rgba(255, 255, 255, 0.1);
+    opacity: 0.85;
   }
 
+  /* Ice panel desktop: attach Subscribe to the email row when structure allows. */
   @media (min-width: 1280px) {
-    .ts-newsletter-embed label {
-      font-size: 0.875rem;
-    }
-
-    .ts-newsletter-embed input[type="text"],
-    .ts-newsletter-embed input[type="email"],
-    .ts-newsletter-embed input[type="tel"],
-    .ts-newsletter-embed input[type="number"],
-    .ts-newsletter-embed textarea,
-    .ts-newsletter-embed select {
-      border-color: #fff;
-      font-size: 0.875rem;
-    }
-
-    .ts-newsletter-embed button[type="submit"],
-    .ts-newsletter-embed input[type="submit"],
-    .ts-newsletter-embed .ff-btn-submit,
-    .ts-newsletter-embed .ff-btn {
+    .ts-newsletter-card--secondary .ts-newsletter-embed button[type="submit"],
+    .ts-newsletter-card--secondary .ts-newsletter-embed input[type="submit"],
+    .ts-newsletter-card--primary .ts-newsletter-embed button[type="submit"],
+    .ts-newsletter-card--primary .ts-newsletter-embed input[type="submit"] {
       width: auto;
-      min-height: 0;
-      border: 0;
-      background: #0c1535;
-      padding: 0.5rem 1rem;
-      font-size: 0.875rem;
-      gap: 0.625rem;
+      min-height: 42px;
+      align-self: flex-end;
     }
 
-    .ts-newsletter-embed button[type="submit"]:hover,
-    .ts-newsletter-embed input[type="submit"]:hover {
-      background: rgba(12, 21, 53, 0.9);
+    .ts-newsletter-card--teal .ts-newsletter-embed button[type="submit"],
+    .ts-newsletter-card--teal .ts-newsletter-embed input[type="submit"] {
+      width: auto;
+      min-height: 42px;
+      align-self: flex-end;
+      background: #0c1535;
+      border-color: transparent;
+      color: #fff;
     }
   }
 }

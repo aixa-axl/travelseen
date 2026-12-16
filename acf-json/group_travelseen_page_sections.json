@@ -1492,12 +1492,39 @@
                             "new_lines": ""
                         },
                         {
+                            "key": "field_ts_newsletter_panel_color",
+                            "label": "Form panel colour",
+                            "name": "panel_color",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Background of the signup card. Ice matches the corrected desktop Figma; Teal is the previous panel; Navy is dark.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "teal": "Teal (#3A6878)",
+                                "secondary": "Ice (#F1FAFD)",
+                                "primary": "Navy (#0C1535)"
+                            },
+                            "default_value": "secondary",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
                             "key": "field_ts_newsletter_crm_embed",
                             "label": "Reach CRM embed code",
                             "name": "crm_embed",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paste the Reach CRM form embed HTML/script when ready. It renders in the teal card form area; leave blank until you have the code. Theme styles common inputs/buttons to match the layout.",
+                            "instructions": "Paste the Reach CRM form embed HTML/script. Theme styles inputs/labels/buttons to match the panel colour. Leave blank until you have the code.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1553,7 +1580,7 @@
                             "name": "show_social",
                             "aria-label": "",
                             "type": "true_false",
-                            "instructions": "\u201cFollow us\u201d row on mobile/tablet (uses Header & Footer \u2192 Social links). Hidden on desktop card.",
+                            "instructions": "\u201cFollow us\u201d row under the form (uses Header & Footer \u2192 Social links).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1598,5 +1625,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797434106
+    "modified": 1797434598
 }
