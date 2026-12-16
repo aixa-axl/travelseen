@@ -206,4 +206,50 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(scheduleJensideFit);
   }
+
+  /**
+   * Newsletter CreateSend embed — move Submit next to the email field
+   * so desktop matches Figma (input + Subscribe chip in one row).
+   */
+  const enhanceNewsletterCreateSend = function () {
+    document.querySelectorAll('.ts-newsletter-embed .js-cm-form').forEach(function (form) {
+      if (form.getAttribute('data-ts-cm-enhanced') === '1') {
+        return;
+      }
+
+      const email = form.querySelector('input[type="email"]');
+      const button = form.querySelector('button[type="submit"]');
+      if (!email || !button) {
+        return;
+      }
+
+      const emailBlock = email.parentElement;
+      if (!emailBlock || emailBlock.contains(button)) {
+        return;
+      }
+
+      const label = emailBlock.querySelector('label');
+      const row = document.createElement('div');
+      row.className = 'ts-cm-email-row';
+
+      const fields = document.createElement('div');
+      fields.className = 'ts-cm-email-row__fields';
+
+      emailBlock.parentNode.insertBefore(row, emailBlock);
+
+      if (label) {
+        row.appendChild(label);
+      }
+
+      fields.appendChild(email);
+      fields.appendChild(button);
+      row.appendChild(fields);
+      emailBlock.remove();
+
+      form.setAttribute('data-ts-cm-enhanced', '1');
+    });
+  };
+
+  enhanceNewsletterCreateSend();
+  window.addEventListener('load', enhanceNewsletterCreateSend);
 })();

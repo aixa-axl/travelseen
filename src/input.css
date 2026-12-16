@@ -656,10 +656,34 @@
   width: 100%;
 }
 
-.ts-newsletter-embed form {
+.ts-newsletter-embed > div {
+  width: 100%;
+}
+
+/* CreateSend / Campaign Monitor (.js-cm-form) + generic CRM embeds */
+.ts-newsletter-embed form,
+.ts-newsletter-embed .js-cm-form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin: 0;
+  width: 100%;
+}
+
+.ts-newsletter-embed .js-cm-form > div,
+.ts-newsletter-embed .js-cm-form > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+}
+
+.ts-newsletter-embed .js-cm-form > div > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
   margin: 0;
 }
 
@@ -698,12 +722,14 @@
   line-height: 1.5;
   box-shadow: none;
   box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .ts-newsletter-embed input::placeholder,
 .ts-newsletter-embed textarea::placeholder {
   color: var(--ts-nl-input-fg);
-  opacity: 0.7;
+  opacity: 0.55;
 }
 
 .ts-newsletter-embed input:focus,
@@ -712,6 +738,44 @@
   border-color: var(--ts-nl-focus-border);
   outline: none;
   box-shadow: none;
+}
+
+/* Privacy consent row */
+.ts-newsletter-embed input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  margin: 0.15rem 0.5rem 0 0;
+  padding: 0;
+  border: 1px solid var(--ts-nl-input-border);
+  border-radius: 0;
+  background: var(--ts-nl-input-bg);
+  accent-color: #0c1535;
+  flex-shrink: 0;
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
+.ts-newsletter-embed #cm-privacy-consent,
+.ts-newsletter-embed input[name="cm-privacy-consent"] {
+  display: inline-block;
+}
+
+.ts-newsletter-embed label[for="cm-privacy-consent"] {
+  display: inline;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.ts-newsletter-embed div:has(> #cm-privacy-consent),
+.ts-newsletter-embed div:has(> input[name="cm-privacy-consent"]) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .ts-newsletter-embed button[type="submit"],
@@ -738,28 +802,80 @@
   transition: opacity 0.15s ease;
 }
 
+/* Mail icon before Subscribe (Ice / Navy panels) */
+.ts-newsletter-card--secondary .ts-newsletter-embed button[type="submit"]::before,
+.ts-newsletter-card--primary .ts-newsletter-embed button[type="submit"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M2.003 5.884L10 9.882l7.997-3.999A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z' fill='black'/%3E%3Cpath d='M18 8.118L10 12.118 2 8.118V14a2 2 0 002 2h12a2 2 0 002-2V8.118z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M2.003 5.884L10 9.882l7.997-3.999A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z' fill='black'/%3E%3Cpath d='M18 8.118L10 12.118 2 8.118V14a2 2 0 002 2h12a2 2 0 002-2V8.118z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .ts-newsletter-embed button[type="submit"]:hover,
 .ts-newsletter-embed input[type="submit"]:hover {
   opacity: 0.85;
 }
 
-@media (min-width: 1280px) {
-  .ts-newsletter-card--secondary .ts-newsletter-embed button[type="submit"],
-  .ts-newsletter-card--secondary .ts-newsletter-embed input[type="submit"],
-  .ts-newsletter-card--primary .ts-newsletter-embed button[type="submit"],
-  .ts-newsletter-card--primary .ts-newsletter-embed input[type="submit"] {
-    width: auto;
-    min-height: 42px;
-    align-self: flex-end;
+/* Email + Subscribe as one row (JS moves the button into this wrap) */
+.ts-newsletter-embed .ts-cm-email-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ts-newsletter-embed .ts-cm-email-row__fields {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  border: 1px solid var(--ts-nl-input-border);
+  background: var(--ts-nl-input-bg);
+}
+
+.ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  min-height: 42px;
+}
+
+.ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 42px;
+  border: 0;
+  border-left: 1px solid var(--ts-nl-input-border);
+  background: var(--ts-nl-btn-bg);
+  color: var(--ts-nl-btn-fg);
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+
+.ts-newsletter-card--teal .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+  background: #0c1535;
+  color: #fff;
+  border-left-color: #0c1535;
+}
+
+@media (max-width: 1279px) {
+  .ts-newsletter-embed .ts-cm-email-row__fields {
+    flex-direction: column;
+    border: 0;
+    background: transparent;
+    gap: 0.75rem;
   }
 
-  .ts-newsletter-card--teal .ts-newsletter-embed button[type="submit"],
-  .ts-newsletter-card--teal .ts-newsletter-embed input[type="submit"] {
-    width: auto;
-    min-height: 42px;
-    align-self: flex-end;
-    background: #0c1535;
-    border-color: transparent;
-    color: #fff;
+  .ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
+    border: 1px solid var(--ts-nl-input-border);
+  }
+
+  .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+    width: 100%;
+    border: 1px solid var(--ts-nl-btn-border);
+    border-left-width: 1px;
   }
 }
