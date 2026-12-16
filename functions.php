@@ -118,6 +118,75 @@ function travelseen_register_acf_options_page() {
 add_action( 'acf/init', 'travelseen_register_acf_options_page' );
 
 /**
+ * Include post categories in the Insert/edit link picker (ACF link fields, editor).
+ *
+ * @param array $results Existing link results.
+ * @param array $query   Search args (s, page, etc.).
+ * @return array
+ */
+function travelseen_link_query_include_categories( $results, $query ) {
+	$search = isset( $query['s'] ) ? trim( (string) $query['s'] ) : '';
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => false,
+			'number'     => 50,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return $results;
+	}
+
+	if ( '' !== $search ) {
+		$needle = strtolower( $search );
+		$terms  = array_values(
+			array_filter(
+				$terms,
+				static function ( $term ) use ( $needle ) {
+					return false !== strpos( strtolower( $term->name ), $needle )
+						|| false !== strpos( strtolower( $term->slug ), $needle );
+				}
+			)
+		);
+	}
+
+	$terms = array_slice( $terms, 0, 20 );
+
+	$seen = array();
+	foreach ( (array) $results as $row ) {
+		if ( ! empty( $row['permalink'] ) ) {
+			$seen[ $row['permalink'] ] = true;
+		}
+	}
+
+	foreach ( $terms as $term ) {
+		if ( ! ( $term instanceof WP_Term ) || 1 === (int) $term->term_id ) {
+			continue; // Skip Uncategorized.
+		}
+
+		$permalink = get_term_link( $term );
+		if ( is_wp_error( $permalink ) || isset( $seen[ $permalink ] ) ) {
+			continue;
+		}
+
+		$results[] = array(
+			'ID'        => (int) $term->term_id,
+			'title'     => html_entity_decode( $term->name, ENT_QUOTES, get_bloginfo( 'charset' ) ),
+			'permalink' => $permalink,
+			'info'      => __( 'Category', 'travelseen' ),
+		);
+		$seen[ $permalink ] = true;
+	}
+
+	return $results;
+}
+add_filter( 'wp_link_query', 'travelseen_link_query_include_categories', 10, 2 );
+
+/**
  * URL for an ACF image field.
  *
  * @param int|array|false $image Image field value.
