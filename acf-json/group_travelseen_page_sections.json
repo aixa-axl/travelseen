@@ -8,7 +8,7 @@
             "name": "page_sections",
             "aria-label": "",
             "type": "flexible_content",
-            "instructions": "Add and reorder page layouts. The Hero layout sits under a transparent header when first.",
+            "instructions": "Add and reorder page layouts. Hero and Jenside Track hero sit under a transparent header when first.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -150,6 +150,114 @@
                             "step": 500,
                             "prepend": "",
                             "append": "ms"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_ts_jenside_hero": {
+                    "key": "layout_ts_jenside_hero",
+                    "name": "jenside_hero",
+                    "label": "Jenside Track hero",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_jenside_hero_image",
+                            "label": "Background image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Full-bleed editorial photo. Cover-cropped on all breakpoints.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_jenside_hero_heading_prefix",
+                            "label": "Heading before italic",
+                            "name": "heading_prefix",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The ",
+                            "maxlength": "",
+                            "placeholder": "The ",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_jenside_hero_heading_emphasis",
+                            "label": "Heading italic",
+                            "name": "heading_emphasis",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Jenside",
+                            "maxlength": "",
+                            "placeholder": "Jenside",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_jenside_hero_heading_suffix",
+                            "label": "Heading after italic",
+                            "name": "heading_suffix",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown on its own line under the italic word (e.g. Track).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Track",
+                            "maxlength": "",
+                            "placeholder": "Track",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_jenside_hero_edition",
+                            "label": "Edition label",
+                            "name": "edition",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Italic line under the title on mobile; bottom-right on tablet/desktop.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "December Edition",
+                            "prepend": "",
+                            "append": ""
                         }
                     ],
                     "min": "",
@@ -1188,5 +1296,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797426991
+    "modified": 1797431370
 }

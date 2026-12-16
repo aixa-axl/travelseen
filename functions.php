@@ -486,7 +486,9 @@ function travelseen_header_overlays_hero() {
 		return false;
 	}
 
-	return 'hero' === $sections[0]['acf_fc_layout'];
+	$layout = $sections[0]['acf_fc_layout'];
+
+	return in_array( $layout, array( 'hero', 'jenside_hero' ), true );
 }
 
 /**
