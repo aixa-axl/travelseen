@@ -31,9 +31,9 @@ if ( '' === $shortcode ) {
 $has_copy = ( '' !== $heading || '' !== $text || ( $cta_url && '' !== $cta_label ) );
 ?>
 <section class="bg-secondary text-primary">
-	<div class="ts-travel-truths mx-auto flex w-full max-w-site flex-col gap-4 px-6 py-10 md:gap-6 md:px-5 xl:flex-row xl:items-stretch xl:justify-between xl:gap-10 xl:px-10 xl:py-10">
+	<div class="ts-travel-truths mx-auto flex w-full max-w-site flex-col gap-4 px-6 py-10 md:gap-6 md:px-5 xl:flex-row xl:items-stretch xl:justify-between xl:gap-14 xl:px-10 xl:py-10">
 		<?php if ( $has_copy ) : ?>
-			<div class="ts-travel-truths__copy flex w-full flex-col items-center gap-1.5 text-center text-primary xl:w-[337px] xl:shrink-0 xl:items-start xl:gap-5 xl:self-stretch xl:py-10 xl:text-left">
+			<div class="ts-travel-truths__copy flex w-full flex-col items-center gap-1.5 text-center text-primary xl:w-[min(337px,30%)] xl:shrink-0 xl:items-start xl:gap-5 xl:self-stretch xl:py-10 xl:text-left">
 				<?php if ( '' !== $heading ) : ?>
 					<h2 class="m-0 font-display text-[23px] font-normal leading-none xl:text-[36px]">
 						<?php echo esc_html( $heading ); ?>

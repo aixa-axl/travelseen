@@ -383,9 +383,93 @@
     display: none !important;
   }
 
+  /**
+   * Jen's Travel Truths — force selected posts to fill the feed
+   * column (3 equal tiles on desktop/tablet, full-width on mobile).
+   */
+  .ts-travel-truths__feed #sb_instagram,
+  .ts-travel-truths__feed .sbi {
+    height: 100%;
+  }
+
+  .ts-travel-truths__feed #sbi_images,
+  .ts-travel-truths__feed .sbi_images,
+  .ts-travel-truths__feed #sb_instagram .sbi-owl-stage,
+  .ts-travel-truths__feed #sb_instagram .sbi_items_wrap {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ts-travel-truths__feed #sb_instagram .sbi_item,
+  .ts-travel-truths__feed .sbi_item,
+  .ts-travel-truths__feed #sb_instagram .sbi-owl-item {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
   .ts-travel-truths__feed #sb_instagram .sbi_photo,
-  .ts-travel-truths__feed .sbi_photo {
+  .ts-travel-truths__feed .sbi_photo,
+  .ts-travel-truths__feed #sb_instagram .sbi_item a,
+  .ts-travel-truths__feed .sbi_item a {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: transparent !important;
+  }
+
+  .ts-travel-truths__feed #sb_instagram .sbi_photo img,
+  .ts-travel-truths__feed .sbi_photo img,
+  .ts-travel-truths__feed #sb_instagram img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .ts-travel-truths__feed #sb_instagram .sbi_item {
+    aspect-ratio: 342 / 516;
+  }
+
+  @media (min-width: 768px) {
+    .ts-travel-truths__feed #sbi_images,
+    .ts-travel-truths__feed .sbi_images,
+    .ts-travel-truths__feed #sb_instagram .sbi_items_wrap {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .ts-travel-truths__feed #sb_instagram .sbi_item {
+      aspect-ratio: 269 / 367;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-travel-truths__feed {
+      align-self: stretch;
+      min-height: 367px;
+    }
+
+    .ts-travel-truths__feed #sbi_images,
+    .ts-travel-truths__feed .sbi_images,
+    .ts-travel-truths__feed #sb_instagram .sbi_items_wrap {
+      min-height: 367px;
+    }
+
+    .ts-travel-truths__feed #sb_instagram .sbi_item {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 367px;
+    }
   }
 
   /**
