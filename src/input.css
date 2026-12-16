@@ -361,7 +361,8 @@
   }
 
   /**
-   * As seen on social — Smash Balloon owns columns, gaps, and breakpoints.
+   * As seen on social / Jen's Travel Truths —
+   * Smash Balloon owns columns, gaps, and breakpoints.
    * Theme only fits the feed in the section and hides plugin chrome.
    */
   .ts-social #sb_instagram,
@@ -380,6 +381,11 @@
   .ts-social .sbi_footer,
   .ts-social #sbi_load {
     display: none !important;
+  }
+
+  .ts-travel-truths__feed #sb_instagram .sbi_photo,
+  .ts-travel-truths__feed .sbi_photo {
+    background: transparent !important;
   }
 
   /**

@@ -1105,6 +1105,92 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_travel_truths": {
+                    "key": "layout_ts_travel_truths",
+                    "name": "travel_truths",
+                    "label": "Jen's Travel Truths",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_travel_truths_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Jen's Travel Truths",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_travel_truths_text",
+                            "label": "Body text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 3,
+                            "placeholder": "More insights, opinions and conversations on Instagram.",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_travel_truths_link",
+                            "label": "CTA link",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "e.g. Watch more \u2192 linking to Instagram. Leave empty to hide.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_ts_travel_truths_shortcode",
+                            "label": "Smash Balloon shortcode",
+                            "name": "shortcode",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Paste a Smash Balloon Pro feed shortcode with your selected posts. Set columns in the feed settings (e.g. 3 desktop / 1 mobile) \u2014 the theme does not override the grid.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "[instagram-feed feed=2]",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_social": {
                     "key": "layout_ts_social",
                     "name": "social",
@@ -1386,5 +1472,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797432719
+    "modified": 1797433009
 }
