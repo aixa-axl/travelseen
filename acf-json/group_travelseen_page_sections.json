@@ -1710,11 +1710,11 @@
                         },
                         {
                             "key": "field_ts_meet_author_link_url",
-                            "label": "Link URL",
+                            "label": "Link to page",
                             "name": "link_url",
                             "aria-label": "",
-                            "type": "url",
-                            "instructions": "Required with a label to show the link. Leave blank for no link.",
+                            "type": "page_link",
+                            "instructions": "Pick a site page (e.g. Meet the author). Required with a label to show the link. Leave blank for no link.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1722,8 +1722,16 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "placeholder": "https://"
+                            "post_type": [
+                                "page"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "allow_archives": 0,
+                            "multiple": 0,
+                            "allow_null": 1
                         }
                     ],
                     "min": "",

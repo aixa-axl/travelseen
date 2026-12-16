@@ -16,8 +16,8 @@ $eyebrow     = get_sub_field( 'eyebrow' );
 $name        = get_sub_field( 'name' );
 $role        = get_sub_field( 'role' );
 $bio         = get_sub_field( 'bio' );
-$link_label  = get_sub_field( 'link_label' );
-$link_url    = get_sub_field( 'link_url' );
+$link_label = get_sub_field( 'link_label' );
+$link_url   = get_sub_field( 'link_url' );
 
 $bg_url       = travelseen_image_url( $background, 'full' );
 $bg_alt       = travelseen_image_alt( $background );
