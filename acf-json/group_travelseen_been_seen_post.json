@@ -1,0 +1,66 @@
+{
+    "key": "group_travelseen_been_seen_post",
+    "title": "Been & Seen diary",
+    "fields": [
+        {
+            "key": "field_ts_bs_standfirst",
+            "label": "Standfirst",
+            "name": "bs_standfirst",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Italic intro under the title. Leave empty to use the post excerpt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "Travel Seen's Poppy and Rosie check into…",
+            "new_lines": ""
+        },
+        {
+            "key": "field_ts_bs_author",
+            "label": "Author override",
+            "name": "bs_author",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Leave blank to use the post author (or co-authors).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Rosie Relton",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Used on Been & Seen diary singles (posts in that category). Standfirst + optional author override.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1797442000
+}

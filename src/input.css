@@ -258,6 +258,46 @@
   }
 
   /**
+   * Been & Seen single — intro title card.
+   */
+  .ts-bs-post-intro__inner {
+    gap: 0;
+  }
+
+  .ts-bs-post-intro__title {
+    font-size: 2.048rem; /* ~32.8px mobile Figma */
+  }
+
+  @media (min-width: 768px) {
+    .ts-bs-post-intro__inner {
+      gap: 1.5rem;
+    }
+
+    .ts-bs-post-intro__title {
+      font-size: 3rem;
+    }
+
+    .ts-bs-post-intro__title,
+    .ts-bs-post-intro__standfirst {
+      margin-top: 0;
+    }
+
+    .ts-bs-post-intro__meta {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-bs-post-intro__inner {
+      gap: 1.5rem;
+    }
+
+    .ts-bs-post-intro__title {
+      font-size: 4rem; /* 64px */
+    }
+  }
+
+  /**
    * Been & Seen page hero.
    * Mobile: white band + dark logo. Desktop/tablet: navy + light logo.
    * (Not a header-overlay hero — solid header sits above so mobile stays readable.)
