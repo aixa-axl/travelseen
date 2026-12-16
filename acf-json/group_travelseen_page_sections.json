@@ -976,6 +976,207 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_newsletter": {
+                    "key": "layout_ts_newsletter",
+                    "name": "newsletter",
+                    "label": "Newsletter",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_newsletter_image",
+                            "label": "Background image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Full-bleed lifestyle photo. Desktop overlays the signup card on the right; mobile/tablet stack the image above the form.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_newsletter_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The weekly travel edit",
+                            "maxlength": "",
+                            "placeholder": "The weekly travel edit",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Regular part before the italic line. Include trailing space if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "A little escapism ",
+                            "maxlength": "",
+                            "placeholder": "A little escapism ",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_heading_emphasis",
+                            "label": "Heading italic",
+                            "name": "heading_emphasis",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown on its own line in IvyOra italic.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "to your inbox",
+                            "maxlength": "",
+                            "placeholder": "to your inbox",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_text",
+                            "label": "Body text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Sign up for a little escapism with our Travel Edit sent right to your inbox every week.",
+                            "maxlength": "",
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_form_action",
+                            "label": "Form action URL",
+                            "name": "form_action",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "Mailchimp / ESP form action URL. Leave empty until the list is ready — the form still renders for layout. Field names: FNAME, LNAME, EMAIL.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "https://"
+                        },
+                        {
+                            "key": "field_ts_newsletter_button_label",
+                            "label": "Button label",
+                            "name": "button_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Subscribe",
+                            "maxlength": "",
+                            "placeholder": "Subscribe",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_privacy_text",
+                            "label": "Privacy note",
+                            "name": "privacy_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Use [privacy] where the Privacy Policy link should appear, e.g. Unsubscribe any time. Read our [privacy] here",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Unsubscribe any time. Read our [privacy] here",
+                            "maxlength": "",
+                            "placeholder": "Unsubscribe any time. Read our [privacy] here",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_newsletter_privacy_link",
+                            "label": "Privacy Policy link",
+                            "name": "privacy_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Linked from the [privacy] token in Privacy note. Label defaults to “Privacy Policy”.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_ts_newsletter_show_social",
+                            "label": "Show social icons",
+                            "name": "show_social",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "“Follow us” row on mobile/tablet (uses Header & Footer → Social links). Hidden on desktop card.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "Show",
+                            "ui_off_text": "Hide"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -1004,5 +1205,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765888800
+    "modified": 1765890000
 }

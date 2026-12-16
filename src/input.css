@@ -339,4 +339,45 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+
+  /**
+   * Newsletter — desktop overlay card on photo; mobile/tablet stacked.
+   * Teal panel #3a6878 (Figma desktop card).
+   */
+  .ts-newsletter-media {
+    @apply aspect-[390/520] w-full md:aspect-[16/10];
+  }
+
+  .ts-newsletter-input {
+    @apply min-h-[42px] w-full border border-muted bg-white px-2 py-1 font-sans text-xs leading-normal text-primary outline-none placeholder:text-primary/60;
+  }
+
+  .ts-newsletter-input-inline {
+    @apply border-0 bg-transparent px-2 py-2 font-sans text-sm leading-normal text-primary outline-none placeholder:text-primary/60;
+  }
+
+  .ts-newsletter-submit {
+    @apply inline-flex shrink-0 items-center justify-center gap-2.5 bg-primary px-4 py-2 font-sans text-sm leading-normal text-white transition hover:bg-primary/90;
+  }
+
+  .ts-newsletter-submit-ghost {
+    @apply inline-flex min-h-[44px] w-full items-center justify-center gap-1 border border-white bg-transparent px-1 py-1 font-sans text-xs leading-normal text-white transition hover:bg-white/10;
+  }
+
+  @media (min-width: 1280px) {
+    .ts-newsletter-shell {
+      height: 632px;
+    }
+
+    .ts-newsletter-media {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .ts-newsletter-card {
+      min-height: 382px;
+    }
+  }
 }
