@@ -26,25 +26,61 @@ jobs:
       - name: Build Tailwind CSS
         run: npm run build
 
-      # WP Engine SSH Gateway can flake at "setup ssh path" (ssh-keyscan).
-      # Retry once before failing the job.
+      # Custom deploy: the official WPE action runs `ssh-keyscan -t rsa` with
+      # `set -e`. When the SSH Gateway returns Broken pipe / no RSA host key,
+      # deploy dies at "setup ssh path" with no useful error. Skip keyscan and
+      # use StrictHostKeyChecking=no (same effective trust model as the action).
       - name: Deploy to WP Engine
-        id: deploy
-        continue-on-error: true
-        uses: wpengine/github-action-wpe-site-deploy@v3
-        with:
+        env:
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
           WPE_ENV: travelseen1stg
-          SRC_PATH: '.'
-          REMOTE_PATH: 'wp-content/themes/travelseen'
-          FLAGS: '-azvr --delete --exclude-from=.deployignore'
+          REMOTE_PATH: wp-content/themes/travelseen
+        run: |
+          set -euo pipefail
 
-      - name: Retry deploy to WP Engine
-        if: steps.deploy.outcome == 'failure'
-        uses: wpengine/github-action-wpe-site-deploy@v3
-        with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: travelseen1stg
-          SRC_PATH: '.'
-          REMOTE_PATH: 'wp-content/themes/travelseen'
-          FLAGS: '-azvr --delete --exclude-from=.deployignore'
+          if [ -z "${WPE_SSHG_KEY_PRIVATE:-}" ]; then
+            echo "Missing secret WPE_SSHG_KEY_PRIVATE"
+            exit 1
+          fi
+
+          SSH_DIR="${HOME}/.ssh"
+          KEY_PATH="${SSH_DIR}/wpe_id_rsa"
+          CTL_PATH="${SSH_DIR}/ctl"
+          mkdir -p "${CTL_PATH}"
+          chmod 700 "${SSH_DIR}"
+
+          # Preserve newlines in the private key (required for OpenSSH).
+          printf '%s\n' "${WPE_SSHG_KEY_PRIVATE}" > "${KEY_PATH}"
+          chmod 600 "${KEY_PATH}"
+
+          HOST="${WPE_ENV}.ssh.wpengine.net"
+          USER="wpe_gha+${WPE_ENV}@${HOST}"
+          DEST="${USER}:sites/${WPE_ENV}/${REMOTE_PATH}"
+          CONTROL="${CTL_PATH}/%C"
+
+          echo "Deploying to ${WPE_ENV} → ${REMOTE_PATH}"
+
+          ssh -nNf \
+            -i "${KEY_PATH}" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -o ControlMaster=yes \
+            -o ControlPath="${CONTROL}" \
+            "${USER}"
+
+          rsync -azvr --delete --exclude-from=.deployignore \
+            --chmod=D775,F664 \
+            -e "ssh -i ${KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlPath=${CONTROL}" \
+            ./ "${DEST}"
+
+          ssh -i "${KEY_PATH}" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -o ControlPath="${CONTROL}" \
+            "${USER}" \
+            "cd sites/${WPE_ENV} && wp --skip-plugins --skip-themes page-cache flush && wp --skip-plugins --skip-themes cdn-cache flush"
+
+          ssh -O exit -o ControlPath="${CONTROL}" "${USER}" || true
+          echo "Deploy complete."
