@@ -3212,9 +3212,10 @@
   --ts-nl-bg: #0c1535;
   --ts-nl-fg: #ffffff;
   --ts-nl-focus-border: #f1fafd;
-  --ts-nl-btn-bg: #f1fafd;
-  --ts-nl-btn-fg: #0c1535;
-  --ts-nl-btn-border: transparent;
+  /* Navy Subscribe: navy fill + white border + white label/icon */
+  --ts-nl-btn-bg: #0c1535;
+  --ts-nl-btn-fg: #ffffff;
+  --ts-nl-btn-border: #ffffff;
   background-color: #0c1535;
   color: #ffffff;
 }
@@ -3493,6 +3494,14 @@
   background: #0c1535;
   color: #fff;
   border-left-color: #0c1535;
+}
+
+/* Navy: keep outlined Subscribe when joined to the email field */
+.ts-newsletter-card--primary .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+  background: #0c1535;
+  color: #fff;
+  border: 1px solid #fff;
+  border-left: 1px solid #fff;
 }
 
 @media (max-width: 1279px) {
