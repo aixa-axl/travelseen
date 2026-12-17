@@ -287,27 +287,32 @@
       display: block;
       flex: 1 1 auto;
       min-width: 0;
-      max-width: 46rem;
-      min-height: 36rem;
+      max-width: 42rem;
+      /* Room for staggered stack: second image starts ~mid primary. */
+      aspect-ratio: 860 / 780;
+      min-height: 0;
     }
 
     .ts-wwu-intro__figure {
       position: absolute;
-      width: 48%;
-      max-width: 21rem;
+      width: 58%;
+      max-width: none;
+      aspect-ratio: 3 / 4;
     }
 
+    /* Top-left photo (terrace). */
     .ts-wwu-intro__figure--primary {
       top: 0;
       left: 0;
-      z-index: 2;
+      z-index: 1;
     }
 
+    /* Bottom-right photo overlaps on top (~25–30% width, ~20–25% height). */
     .ts-wwu-intro__figure--secondary {
-      top: 28%;
-      right: 0;
-      left: auto;
-      z-index: 1;
+      top: 32%;
+      left: 42%;
+      right: auto;
+      z-index: 2;
     }
   }
 
