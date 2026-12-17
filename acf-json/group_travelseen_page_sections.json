@@ -1184,6 +1184,199 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_contributors": {
+                    "key": "layout_ts_contributors",
+                    "name": "contributors",
+                    "label": "Meet our contributors",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_contributors_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Small uppercase label above the heading.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Meet our contributors",
+                            "maxlength": "",
+                            "placeholder": "Meet our contributors",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contributors_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "The people behind the stories",
+                            "maxlength": "",
+                            "placeholder": "The people behind the stories",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contributors_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Different perspectives. A shared love of travel.",
+                            "maxlength": "",
+                            "placeholder": "Different perspectives. A shared love of travel.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contributors_people",
+                            "label": "Contributors",
+                            "name": "contributors",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Add people in display order. Desktop shows up to three across; tablet two; mobile stacks.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_ts_contributor_name",
+                            "button_label": "Add contributor",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_contributor_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "Portrait photo. Desktop ~324\u00d7401; crops with object-fit cover.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_ts_contributors_people"
+                                },
+                                {
+                                    "key": "field_ts_contributor_name",
+                                    "label": "Name",
+                                    "name": "name",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Jen Atkinson",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_contributors_people"
+                                },
+                                {
+                                    "key": "field_ts_contributor_role",
+                                    "label": "Role",
+                                    "name": "role",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Founder of Travel Seen",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_contributors_people"
+                                },
+                                {
+                                    "key": "field_ts_contributor_bio",
+                                    "label": "Bio",
+                                    "name": "bio",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 3,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_ts_contributors_people"
+                                },
+                                {
+                                    "key": "field_ts_contributor_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "CTA under the bio, e.g. Visit the Jenside Track \u2192",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_ts_contributors_people"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -3059,5 +3252,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797528000
+    "modified": 1797529000
 }
