@@ -115,7 +115,7 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 					</div>
 					<div class="ts-category-posts__featured-copy">
 						<div class="ts-category-posts__featured-top">
-							<?php if ( $feat_cat ) : ?>
+							<?php if ( $feat_cat && ! $feat_been_seen_logo ) : ?>
 								<p class="ts-category-posts__label"><?php echo esc_html( $feat_cat ); ?></p>
 							<?php endif; ?>
 							<h3 class="ts-category-posts__featured-title">
@@ -188,7 +188,7 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 								<?php endif; ?>
 							</div>
 							<div class="ts-category-posts__card-copy">
-								<?php if ( $cat_label ) : ?>
+								<?php if ( $cat_label && ! $show_been_seen_logo ) : ?>
 									<p class="ts-category-posts__label"><?php echo esc_html( $cat_label ); ?></p>
 								<?php endif; ?>
 								<h3 class="ts-category-posts__card-title">
