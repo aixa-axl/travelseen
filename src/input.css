@@ -1686,7 +1686,6 @@
     .ts-contact__embed .frm-fluent-form,
     .ts-contact__embed .fluentform,
     .ts-contact__embed form {
-      align-items: flex-end; /* Figma items-end → submit hugs right */
       gap: 1.5rem; /* 24 between fields */
     }
 
@@ -1729,23 +1728,22 @@
       min-height: 2.25rem !important;
     }
 
+    /* Tablet: submit stays full width (matches mobile) */
     .ts-contact__embed .ff_submit_btn_wrapper,
     .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
     .ts-contact__embed .ff-form-buttons,
     .ts-contact__embed .ff-el-form-buttons {
       display: flex;
-      justify-content: flex-end;
-      width: auto;
-      align-self: flex-end;
+      justify-content: stretch;
+      width: 100%;
     }
 
     .ts-contact__embed .ff-btn-submit,
     .ts-contact__embed button[type="submit"],
     .ts-contact__embed input[type="submit"],
     .ts-contact__embed .ff-btn {
-      width: auto !important;
-      min-height: 0;
-      height: auto;
+      width: 100% !important;
+      min-height: 2.625rem; /* 42 */
       padding: 0.5rem 0.75rem !important; /* 8 / 12 */
       font-size: 0.875rem !important; /* 14 */
       font-weight: 400 !important;
@@ -1792,9 +1790,39 @@
       align-self: start;
     }
 
-    /* Collapse the 80px row-gap between conversation and specialists —
-       Figma uses 80px only between those two blocks inside the left column;
-       grid row-gap already provides that via the shared areas. */
+    .ts-contact__embed,
+    .ts-contact__embed .frm-fluent-form,
+    .ts-contact__embed .fluentform,
+    .ts-contact__embed form {
+      align-items: flex-end; /* Figma items-end → submit hugs right */
+    }
+
+    .ts-contact__embed .ff_submit_btn_wrapper,
+    .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
+    .ts-contact__embed .ff-form-buttons,
+    .ts-contact__embed .ff-el-form-buttons {
+      display: flex;
+      justify-content: flex-end;
+      width: auto;
+      align-self: flex-end;
+    }
+
+    /* Desktop Figma: Send enquiry → is exactly 129px, right-aligned */
+    .ts-contact__embed .ff-btn-submit,
+    .ts-contact__embed button[type="submit"],
+    .ts-contact__embed input[type="submit"],
+    .ts-contact__embed .ff-btn {
+      width: 8.0625rem !important; /* 129 */
+      min-width: 8.0625rem !important;
+      max-width: 8.0625rem !important;
+      min-height: 0;
+      height: auto;
+      padding: 0.5rem 0.75rem !important; /* 8 / 12 */
+      font-size: 0.875rem !important; /* 14 */
+      font-weight: 400 !important;
+      line-height: 1.5 !important;
+      text-transform: none !important;
+    }
   }
 
   .ts-nav-link {
