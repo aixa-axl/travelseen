@@ -277,6 +277,39 @@
   window.addEventListener('load', enhanceNewsletterCreateSend);
 
   /**
+   * TravelSeen Edit — topic filters swap the feed in-place.
+   * Click a topic to show its latest posts; click again to restore the default mix.
+   */
+  document.querySelectorAll('[data-edit-section]').forEach(function (section) {
+    const filters = Array.prototype.slice.call(section.querySelectorAll('[data-edit-filter]'));
+    const panels = Array.prototype.slice.call(section.querySelectorAll('[data-edit-panel]'));
+    if (!filters.length || !panels.length) {
+      return;
+    }
+
+    const showPanel = function (key) {
+      panels.forEach(function (panel) {
+        const active = panel.getAttribute('data-edit-panel') === key;
+        panel.hidden = !active;
+        panel.setAttribute('data-active', active ? 'true' : 'false');
+      });
+
+      filters.forEach(function (button) {
+        const pressed = button.getAttribute('data-edit-filter') === key;
+        button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
+    };
+
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const key = button.getAttribute('data-edit-filter') || '';
+        const isActive = button.getAttribute('aria-pressed') === 'true';
+        showPanel(isActive ? 'default' : key);
+      });
+    });
+  });
+
+  /**
    * Been & Seen article — three-image mobile carousel dots.
    */
   document.querySelectorAll('[data-bs-triple]').forEach(function (root) {
