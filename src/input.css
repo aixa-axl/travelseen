@@ -688,6 +688,12 @@
     @apply flex w-full flex-col;
   }
 
+  /* Flex utilities win over the HTML [hidden] attribute — force inactive panels off. */
+  .ts-edit-panel[hidden],
+  .ts-edit-panel[data-active="false"] {
+    display: none !important;
+  }
+
   .ts-edit-filter {
     background: none;
     border: 0;

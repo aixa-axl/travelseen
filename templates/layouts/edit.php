@@ -79,7 +79,7 @@ if ( ! $default_posts && ! $heading && ! $subtitle && ! $nav_terms ) {
 			<?php endif; ?>
 		</header>
 
-		<div class="ts-edit-panels flex w-full flex-col gap-7 xl:gap-20" data-edit-panels>
+		<div class="ts-edit-panels w-full" data-edit-panels>
 			<div
 				class="ts-edit-panel flex w-full flex-col gap-7 xl:gap-20"
 				data-edit-panel="default"
