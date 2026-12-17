@@ -21,3 +21,7 @@ Thumbs.db
 npm-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# Deploy artifacts
+.deploy-tmp/
+.ftp-deploy-sync-state.json

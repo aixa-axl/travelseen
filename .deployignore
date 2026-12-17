@@ -3,6 +3,8 @@
 .github/
 .gitignore
 .deployignore
+.deploy-tmp/
+.ftp-deploy-sync-state.json
 node_modules/
 package.json
 package-lock.json

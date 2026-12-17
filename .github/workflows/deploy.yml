@@ -6,6 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+# SFTP deploy (port 2222) — works while WP Engine SSH Gateway is offline.
+#
+# Create these repository secrets (Settings → Secrets → Actions):
+#   WPE_SFTP_USERNAME  — Users & SFTP → SFTP username
+#   WPE_SFTP_PASSWORD  — that user's password
+#
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -26,61 +32,31 @@ jobs:
       - name: Build Tailwind CSS
         run: npm run build
 
-      # Custom deploy: the official WPE action runs `ssh-keyscan -t rsa` with
-      # `set -e`. When the SSH Gateway returns Broken pipe / no RSA host key,
-      # deploy dies at "setup ssh path" with no useful error. Skip keyscan and
-      # use StrictHostKeyChecking=no (same effective trust model as the action).
-      - name: Deploy to WP Engine
-        env:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: travelseen1stg
-          REMOTE_PATH: wp-content/themes/travelseen
+      - name: Prepare deploy package
         run: |
           set -euo pipefail
+          rm -rf .deploy-tmp
+          mkdir -p .deploy-tmp
+          rsync -a \
+            --exclude-from=.deployignore \
+            --exclude '.deploy-tmp' \
+            --exclude '.ftp-deploy-sync-state.json' \
+            ./ .deploy-tmp/
 
-          if [ -z "${WPE_SSHG_KEY_PRIVATE:-}" ]; then
-            echo "Missing secret WPE_SSHG_KEY_PRIVATE"
-            exit 1
-          fi
-
-          SSH_DIR="${HOME}/.ssh"
-          KEY_PATH="${SSH_DIR}/wpe_id_rsa"
-          CTL_PATH="${SSH_DIR}/ctl"
-          mkdir -p "${CTL_PATH}"
-          chmod 700 "${SSH_DIR}"
-
-          # Preserve newlines in the private key (required for OpenSSH).
-          printf '%s\n' "${WPE_SSHG_KEY_PRIVATE}" > "${KEY_PATH}"
-          chmod 600 "${KEY_PATH}"
-
-          HOST="${WPE_ENV}.ssh.wpengine.net"
-          USER="wpe_gha+${WPE_ENV}@${HOST}"
-          DEST="${USER}:sites/${WPE_ENV}/${REMOTE_PATH}"
-          CONTROL="${CTL_PATH}/%C"
-
-          echo "Deploying to ${WPE_ENV} → ${REMOTE_PATH}"
-
-          ssh -nNf \
-            -i "${KEY_PATH}" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=no \
-            -o UserKnownHostsFile=/dev/null \
-            -o ControlMaster=yes \
-            -o ControlPath="${CONTROL}" \
-            "${USER}"
-
-          rsync -azvr --delete --exclude-from=.deployignore \
-            --chmod=D775,F664 \
-            -e "ssh -i ${KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlPath=${CONTROL}" \
-            ./ "${DEST}"
-
-          ssh -i "${KEY_PATH}" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=no \
-            -o UserKnownHostsFile=/dev/null \
-            -o ControlPath="${CONTROL}" \
-            "${USER}" \
-            "cd sites/${WPE_ENV} && wp --skip-plugins --skip-themes page-cache flush && wp --skip-plugins --skip-themes cdn-cache flush"
-
-          ssh -O exit -o ControlPath="${CONTROL}" "${USER}" || true
-          echo "Deploy complete."
+      - name: Deploy via SFTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: travelseen1stg.sftp.wpengine.com
+          username: ${{ secrets.WPE_SFTP_USERNAME }}
+          password: ${{ secrets.WPE_SFTP_PASSWORD }}
+          protocol: sftp
+          port: 2222
+          local-dir: ./.deploy-tmp/
+          server-dir: /wp-content/themes/travelseen/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.deploy-tmp/**
+            **/.ftp-deploy-sync-state.json
