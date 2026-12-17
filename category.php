@@ -11,5 +11,6 @@
 get_header();
 
 include TRAVELSEEN_DIR . '/templates/category/parts/category-hero.php';
+include TRAVELSEEN_DIR . '/templates/category/parts/category-posts.php';
 
 get_footer();

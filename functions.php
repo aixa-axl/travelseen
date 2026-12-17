@@ -1074,6 +1074,8 @@ function travelseen_prepare_category_hero_field( $field ) {
 }
 add_filter( 'acf/prepare_field/key=field_ts_cat_hero_title', 'travelseen_prepare_category_hero_field' );
 add_filter( 'acf/prepare_field/key=field_ts_cat_hero_subtitle', 'travelseen_prepare_category_hero_field' );
+add_filter( 'acf/prepare_field/key=field_ts_cat_posts_heading', 'travelseen_prepare_category_hero_field' );
+add_filter( 'acf/prepare_field/key=field_ts_cat_posts_per_page', 'travelseen_prepare_category_hero_field' );
 
 /**
  * Whether a list of categories (layout field or post terms) includes Been & Seen.

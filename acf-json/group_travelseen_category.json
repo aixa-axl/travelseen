@@ -1,6 +1,6 @@
 {
     "key": "group_travelseen_category",
-    "title": "Category hero",
+    "title": "Category",
     "fields": [
         {
             "key": "field_ts_cat_hero_title",
@@ -41,6 +41,48 @@
             "placeholder": "The places *worth* discovering",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_ts_cat_posts_heading",
+            "label": "Posts section heading",
+            "name": "cat_posts_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Centered above the article list. Wrap italic words in *asterisks*. Leave blank for “The *latest* in {category}”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "70",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "The *latest* in destinations",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_cat_posts_per_page",
+            "label": "Posts per page",
+            "name": "cat_posts_per_page",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "How many posts to show (first is featured). Default 10.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 10,
+            "min": 1,
+            "max": 48,
+            "placeholder": "10",
+            "step": 1,
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -59,8 +101,8 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Category-hero fields on Posts → Categories. Not used for Been & Seen (that landing is a Page).",
+    "description": "Category archive fields. Not used for Been & Seen (that landing is a Page).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765965600
+    "modified": 1765966500
 }
