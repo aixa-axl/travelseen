@@ -118,106 +118,6 @@ function travelseen_register_acf_options_page() {
 add_action( 'acf/init', 'travelseen_register_acf_options_page' );
 
 /**
- * Include post categories in the Insert/edit link picker (ACF link fields, editor).
- *
- * Uses negative IDs so term IDs never collide with post IDs in the link UI.
- *
- * @param array $results Existing link results.
- * @param array $query   Search args (s, page, etc.).
- * @return array
- */
-function travelseen_link_query_include_categories( $results, $query ) {
-	$search = isset( $query['s'] ) ? trim( (string) $query['s'] ) : '';
-
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'category',
-			'hide_empty' => false,
-			'number'     => 0,
-			'orderby'    => 'name',
-			'order'      => 'ASC',
-		)
-	);
-
-	if ( is_wp_error( $terms ) || empty( $terms ) ) {
-		return $results;
-	}
-
-	if ( '' !== $search ) {
-		$needle = strtolower( $search );
-		$terms  = array_values(
-			array_filter(
-				$terms,
-				static function ( $term ) use ( $needle ) {
-					if ( ! ( $term instanceof WP_Term ) ) {
-						return false;
-					}
-					return false !== strpos( strtolower( $term->name ), $needle )
-						|| false !== strpos( strtolower( $term->slug ), $needle );
-				}
-			)
-		);
-	}
-
-	// Drop any category rows already present (avoids duplicates if filter runs twice).
-	$results = array_values(
-		array_filter(
-			(array) $results,
-			static function ( $row ) {
-				$info = isset( $row['info'] ) ? (string) $row['info'] : '';
-				return 0 !== strcasecmp( $info, 'Category' );
-			}
-		)
-	);
-
-	$seen_urls = array();
-	foreach ( $results as $row ) {
-		if ( ! empty( $row['permalink'] ) ) {
-			$seen_urls[ untrailingslashit( (string) $row['permalink'] ) ] = true;
-		}
-	}
-
-	$category_rows = array();
-
-	foreach ( $terms as $term ) {
-		if ( ! ( $term instanceof WP_Term ) || 1 === (int) $term->term_id ) {
-			continue; // Skip Uncategorized.
-		}
-
-		$permalink = get_term_link( $term );
-		if ( is_wp_error( $permalink ) ) {
-			continue;
-		}
-
-		$url_key = untrailingslashit( (string) $permalink );
-		if ( isset( $seen_urls[ $url_key ] ) ) {
-			continue;
-		}
-
-		$category_rows[] = array(
-			// Negative ID avoids collisions with post IDs in the link picker UI.
-			'ID'        => -1 * (int) $term->term_id,
-			'title'     => html_entity_decode( $term->name, ENT_QUOTES, get_bloginfo( 'charset' ) ),
-			'permalink' => $permalink,
-			'info'      => __( 'Category', 'travelseen' ),
-		);
-		$seen_urls[ $url_key ] = true;
-	}
-
-	if ( ! $category_rows ) {
-		return $results;
-	}
-
-	// When searching, put matching categories first so e.g. Trending is easy to pick.
-	if ( '' !== $search ) {
-		return array_merge( $category_rows, $results );
-	}
-
-	return array_merge( $results, $category_rows );
-}
-add_filter( 'wp_link_query', 'travelseen_link_query_include_categories', 10, 2 );
-
-/**
  * URL for an ACF image field.
  *
  * @param int|array|false $image Image field value.
@@ -1424,6 +1324,33 @@ function travelseen_category_edit_view_link( $term, $taxonomy = 'category' ) {
 	<?php
 }
 add_action( 'category_pre_edit_form', 'travelseen_category_edit_view_link', 10, 2 );
+
+/**
+ * Hide the retired Category hero/posts ACF group.
+ *
+ * Landings (Destinations, Lifestyle, Trending, Hotels and stays, Been & Seen)
+ * are static pages now. The JSON file is gone; this strips a stale DB copy
+ * so the fields never show on category edit screens.
+ *
+ * @param array $groups Field groups.
+ * @return array
+ */
+function travelseen_hide_retired_category_field_group( $groups ) {
+	if ( empty( $groups ) || ! is_array( $groups ) ) {
+		return $groups;
+	}
+
+	return array_values(
+		array_filter(
+			$groups,
+			static function ( $group ) {
+				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
+				return 'group_travelseen_category' !== $key;
+			}
+		)
+	);
+}
+add_filter( 'acf/get_field_groups', 'travelseen_hide_retired_category_field_group', 20 );
 
 /**
  * Whether a list of categories (layout field or post terms) includes Been & Seen.
