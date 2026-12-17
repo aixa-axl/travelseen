@@ -3601,6 +3601,17 @@
     margin-top: 1em;
   }
 
+  /* Portrait drives card height on tablet/desktop; copy stretches beside it. */
+  @media (min-width: 768px) {
+    .ts-meet-author__portrait {
+      align-self: stretch;
+    }
+
+    .ts-meet-author__copy {
+      min-height: 100%;
+    }
+  }
+
   .ts-season-edit__text > p {
     margin: 0;
   }
@@ -3647,11 +3658,6 @@
     }
   }
 
-  @media (min-width: 768px) {
-    .ts-meet-author__portrait {
-      min-height: 100%;
-    }
-  }
 }
 
 /**

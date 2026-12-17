@@ -2986,7 +2986,7 @@
                             "name": "eyebrow",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Uppercase label above the name.",
+                            "instructions": "Uppercase label above the name. Use “Author profile” on author pages, or “Meet the Author” when linking out.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -2996,7 +2996,7 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "Meet the Author",
+                            "placeholder": "Author profile",
                             "prepend": "",
                             "append": ""
                         },
@@ -3066,7 +3066,7 @@
                             "name": "link_label",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Optional. Leave blank for no link. Arrow is added automatically.",
+                            "instructions": "Optional. Leave blank on author profile pages. On articles, e.g. More from Rosie — arrow is added automatically. Without a link, the bio sits at the bottom of the panel.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3086,7 +3086,7 @@
                             "name": "link_url",
                             "aria-label": "",
                             "type": "page_link",
-                            "instructions": "Pick a site page (e.g. Meet the author). Required with a label to show the link. Leave blank for no link.",
+                            "instructions": "Pick that author’s page. Required with a label to show the link. Leave blank on the author page itself.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
