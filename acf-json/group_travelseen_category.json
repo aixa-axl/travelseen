@@ -48,7 +48,7 @@
             "name": "cat_posts_heading",
             "aria-label": "",
             "type": "text",
-            "instructions": "Centered above the article list. Wrap italic words in *asterisks*. Leave blank for “The *latest* in {category}”.",
+            "instructions": "Centered above the article list. Wrap italic words in *asterisks*. Leave blank for \u201cThe *latest* in {category}\u201d.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -68,7 +68,7 @@
             "name": "cat_posts_per_page",
             "aria-label": "",
             "type": "number",
-            "instructions": "How many posts to show (first is featured). Default 10.",
+            "instructions": "How many posts to show (first is featured). Default 10. Enter 0 for no limit (all posts).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -77,8 +77,8 @@
                 "id": ""
             },
             "default_value": 10,
-            "min": 1,
-            "max": 48,
+            "min": 0,
+            "max": "",
             "placeholder": "10",
             "step": 1,
             "prepend": "",
@@ -104,5 +104,5 @@
     "description": "Category archive fields. Not used for Been & Seen (that landing is a Page).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765966500
+    "modified": 1765968000
 }

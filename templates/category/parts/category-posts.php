@@ -16,18 +16,24 @@ if ( ! ( $term instanceof WP_Term ) ) {
 $term_id = (int) $term->term_id;
 $acf_id  = 'category_' . $term_id;
 
-$heading   = '';
-$per_page  = 10;
+$heading  = '';
+$per_page = 10;
 
 if ( function_exists( 'get_field' ) ) {
 	$heading  = get_field( 'cat_posts_heading', $acf_id );
 	$per_page = get_field( 'cat_posts_per_page', $acf_id );
 }
 
-$heading  = is_string( $heading ) ? trim( $heading ) : '';
-$per_page = (int) $per_page;
-if ( $per_page < 1 ) {
+$heading = is_string( $heading ) ? trim( $heading ) : '';
+
+// Empty / 0 / -1 → all posts in this category (WP uses -1).
+if ( '' === $per_page || null === $per_page || false === $per_page ) {
 	$per_page = 10;
+} else {
+	$per_page = (int) $per_page;
+	if ( $per_page <= 0 ) {
+		$per_page = -1;
+	}
 }
 
 if ( '' === $heading ) {
