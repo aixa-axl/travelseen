@@ -453,12 +453,16 @@
   }
 
   @media (min-width: 1280px) {
+    .ts-wwu-intro {
+      overflow: hidden; /* keep stagger inside white section */
+    }
+
     .ts-wwu-intro__inner {
       flex-direction: row;
       align-items: flex-start;
       justify-content: space-between;
       gap: 4rem;
-      padding: 5rem 1.25rem;
+      padding: 5rem 1.25rem 5rem;
     }
 
     .ts-wwu-intro__copy {
@@ -495,9 +499,13 @@
       flex: 1 1 auto;
       min-width: 0;
       max-width: 42rem;
-      /* Room for staggered stack: second image starts ~mid primary. */
-      aspect-ratio: 860 / 780;
+      /*
+        Contain staggered 3:4 figures:
+        secondary top 28% + figure height (0.58w × 4/3) must fit in box.
+      */
+      aspect-ratio: 860 / 1000;
       min-height: 0;
+      overflow: hidden;
     }
 
     .ts-wwu-intro__figure {
@@ -514,9 +522,9 @@
       z-index: 2;
     }
 
-    /* Bottom-right photo sits behind (~25–30% width, ~20–25% height overlap). */
+    /* Bottom-right photo sits behind — kept fully inside media box. */
     .ts-wwu-intro__figure--secondary {
-      top: 32%;
+      top: 28%;
       left: 42%;
       right: auto;
       z-index: 1;
