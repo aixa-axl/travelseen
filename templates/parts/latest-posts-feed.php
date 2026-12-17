@@ -1,9 +1,10 @@
 <?php
 /**
- * Shared “latest articles” feed — featured story + card grid.
+ * Shared “latest articles” feed — optional featured story + card grid.
  *
  * Used by category archives and the Category Posts page layout.
- * Expects: $heading (string), $posts (WP_Post[]). First post is featured.
+ * Expects: $heading (string), $posts (WP_Post[]).
+ * Optional: $show_featured (bool, default true). When true, the first post is featured.
  *
  * @package TravelSeen
  */
@@ -25,10 +26,23 @@ if ( ! $feed_posts ) {
 	return;
 }
 
-$heading        = isset( $heading ) && is_string( $heading ) ? trim( $heading ) : '';
-$featured       = array_shift( $feed_posts );
+$heading = isset( $heading ) && is_string( $heading ) ? trim( $heading ) : '';
+
+// Default on for archives / callers that omit the flag.
+if ( ! isset( $show_featured ) || null === $show_featured || '' === $show_featured ) {
+	$show_featured = true;
+} else {
+	$show_featured = (bool) $show_featured;
+}
+
+$featured       = null;
 $rest           = $feed_posts;
 $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
+
+if ( $show_featured ) {
+	$featured = array_shift( $feed_posts );
+	$rest     = $feed_posts;
+}
 
 /**
  * Strip leading em-dash from category labels (mark is drawn in CSS).

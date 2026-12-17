@@ -2,11 +2,11 @@
 /**
  * Layout: Category Posts.
  *
- * Heading + featured story + card grid for a chosen category.
+ * Heading + optional featured story + card grid for a chosen category.
  * Mobile: featured copy above image; stacked cards with excerpts.
  * Desktop: featured side-by-side; 3-column square grid.
  *
- * Fields: heading, category, posts, posts_per_page.
+ * Fields: heading, category, posts, posts_per_page, show_featured.
  *
  * @package TravelSeen
  */
@@ -15,8 +15,16 @@ $heading        = get_sub_field( 'heading' );
 $category       = get_sub_field( 'category' );
 $selected       = get_sub_field( 'posts' );
 $posts_per_page = get_sub_field( 'posts_per_page' );
+$show_featured  = get_sub_field( 'show_featured' );
 
 $heading = is_string( $heading ) ? trim( $heading ) : '';
+
+// Default on so existing layouts (saved before this field) keep the featured story.
+if ( null === $show_featured || '' === $show_featured ) {
+	$show_featured = true;
+} else {
+	$show_featured = (bool) $show_featured;
+}
 
 $term = null;
 if ( $category instanceof WP_Term ) {

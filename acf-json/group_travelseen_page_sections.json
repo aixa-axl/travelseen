@@ -948,7 +948,7 @@
                             "name": "posts_per_page",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many posts to show including the featured story. Enter 0 for all.",
+                            "instructions": "How many posts to show (includes the featured story when it is enabled). Enter 0 for all.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -965,12 +965,32 @@
                             "append": ""
                         },
                         {
+                            "key": "field_ts_category_posts_show_featured",
+                            "label": "Show featured post",
+                            "name": "show_featured",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "On by default. Turn off for an even card grid only (e.g. author pages).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "Yes",
+                            "ui_off_text": "No"
+                        },
+                        {
                             "key": "field_ts_category_posts_posts",
                             "label": "Posts",
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to auto-show the latest from the selected category. First post is featured.",
+                            "instructions": "Optional. Leave empty to auto-show the latest from the selected category. When featured is on, the first post is featured.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
