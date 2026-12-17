@@ -32,7 +32,13 @@ $rest     = $feed_posts;
 	$feat_id    = $featured->ID;
 	$feat_url   = get_permalink( $feat_id );
 	$feat_title = get_the_title( $feat_id );
-	$feat_cat   = travelseen_post_category_label( $feat_id );
+	$feat_cat = travelseen_post_category_label( $feat_id );
+	// Title case for display (e.g. Destinations), not ALL CAPS.
+	if ( '' !== $feat_cat && function_exists( 'mb_convert_case' ) ) {
+		$feat_cat = mb_convert_case( $feat_cat, MB_CASE_TITLE, 'UTF-8' );
+	} elseif ( '' !== $feat_cat ) {
+		$feat_cat = ucwords( strtolower( $feat_cat ) );
+	}
 	$feat_by    = travelseen_post_byline( $feat_id );
 	$feat_date  = get_the_date( 'F j, Y', $feat_id );
 	$feat_thumb = get_post_thumbnail_id( $feat_id );
@@ -59,7 +65,7 @@ $rest     = $feed_posts;
 			<div class="flex w-full flex-col gap-2 xl:w-[34%] xl:justify-center">
 				<div class="flex flex-col gap-1 pb-1 text-primary xl:gap-2 xl:pb-2">
 					<?php if ( $feat_cat ) : ?>
-						<p class="m-0 font-sans text-xs font-bold uppercase leading-normal">
+						<p class="m-0 font-sans text-xs font-bold leading-normal text-primary">
 							<?php echo esc_html( $feat_cat ); ?>
 						</p>
 					<?php endif; ?>
