@@ -26,7 +26,21 @@ jobs:
       - name: Build Tailwind CSS
         run: npm run build
 
+      # WP Engine SSH Gateway can flake at "setup ssh path" (ssh-keyscan).
+      # Retry once before failing the job.
       - name: Deploy to WP Engine
+        id: deploy
+        continue-on-error: true
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: travelseen1stg
+          SRC_PATH: '.'
+          REMOTE_PATH: 'wp-content/themes/travelseen'
+          FLAGS: '-azvr --delete --exclude-from=.deployignore'
+
+      - name: Retry deploy to WP Engine
+        if: steps.deploy.outcome == 'failure'
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
