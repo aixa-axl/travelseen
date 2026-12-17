@@ -123,6 +123,92 @@
   }
 
   /**
+   * Work with us hero — navy band, centered title + subtitle.
+   * Header overlays when this is the first page section.
+   */
+  .ts-wwu-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 14.0625rem; /* ~225 mobile */
+    padding: 5rem 1.5rem 2.5rem; /* clears absolute header */
+  }
+
+  .ts-wwu-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    max-width: 56rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .ts-wwu-hero__title {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  .ts-wwu-hero__title em {
+    font-style: italic;
+  }
+
+  .ts-wwu-hero__subtitle {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .ts-wwu-hero__subtitle em {
+    font-style: italic;
+  }
+
+  @media (min-width: 768px) {
+    .ts-wwu-hero {
+      min-height: 18rem;
+      padding: 6.5rem 2.5rem 3rem;
+    }
+
+    .ts-wwu-hero__inner {
+      gap: 0.5rem;
+    }
+
+    .ts-wwu-hero__title {
+      font-size: 4rem;
+    }
+
+    .ts-wwu-hero__subtitle {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-wwu-hero {
+      min-height: 23.5625rem; /* match category hero band */
+      padding: 7.5rem 2.5rem 3.5rem;
+    }
+
+    .ts-wwu-hero__title {
+      font-size: 5.5rem; /* ~88 — Figma “Work with us” */
+    }
+
+    .ts-wwu-hero__subtitle {
+      font-size: 2rem;
+    }
+  }
+
+  /**
    * Category posts — “The latest in …” featured + grid.
    */
   .ts-category-posts__inner {

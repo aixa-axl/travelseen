@@ -379,6 +379,56 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_work_with_us_hero": {
+                    "key": "layout_ts_work_with_us_hero",
+                    "name": "work_with_us_hero",
+                    "label": "Hero layout regular page",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_wwu_hero_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Work with *us*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Work with *us*",
+                            "maxlength": "",
+                            "placeholder": "Work with *us*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_hero_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Let's create something *worth sharing.*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Let's create something *worth sharing.*",
+                            "maxlength": "",
+                            "placeholder": "Let's create something *worth sharing.*",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2261,5 +2311,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797495000
+    "modified": 1797503000
 }
