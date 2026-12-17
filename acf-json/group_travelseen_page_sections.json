@@ -1002,6 +1002,188 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_contact": {
+                    "key": "layout_ts_contact",
+                    "name": "contact",
+                    "label": "Contact",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_contact_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Large opening paragraph. Wrap italic words in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "For general enquiries, editorial suggestions, PR or partnership opportunities, leave us a message and we'll get back to you.",
+                            "maxlength": "",
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_contact_conversation_heading",
+                            "label": "Conversation heading",
+                            "name": "conversation_heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Let's start a conversation.",
+                            "maxlength": "",
+                            "placeholder": "Let's start a conversation.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contact_conversation_text",
+                            "label": "Conversation text",
+                            "name": "conversation_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "General enquiries, editorial suggestions, PR and commercial partnerships.",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contact_specialists_heading",
+                            "label": "Specialists heading",
+                            "name": "specialists_heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Planning your next escape?",
+                            "maxlength": "",
+                            "placeholder": "Planning your next escape?",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contact_specialists_text",
+                            "label": "Specialists text",
+                            "name": "specialists_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Our travel specialists are here to help.",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contact_specialists_hours",
+                            "label": "Specialists hours",
+                            "name": "specialists_hours",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Monday\u2013Friday, 9am\u20135pm",
+                            "maxlength": "",
+                            "placeholder": "Monday\u2013Friday, 9am\u20135pm",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_contact_whatsapp_link",
+                            "label": "WhatsApp link",
+                            "name": "whatsapp_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Button label e.g. Open WhatsApp. URL e.g. https://wa.me/44...",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_ts_contact_call_link",
+                            "label": "Call link",
+                            "name": "call_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Button label e.g. Call now. URL e.g. tel:+44...",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_ts_contact_form_shortcode",
+                            "label": "Form shortcode",
+                            "name": "form_shortcode",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Fluent Forms shortcode, e.g. [fluentform id=\"1\"]",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "[fluentform id=\"1\"]",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2877,5 +3059,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797520800
+    "modified": 1797528000
 }

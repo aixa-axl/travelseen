@@ -1311,6 +1311,364 @@
     }
   }
 
+  /**
+   * Contact — intro + conversation + Fluent Forms + specialists CTAs.
+   * Mobile: intro → conversation → form → specialists → buttons.
+   * Desktop: intro above; left copy + side-by-side CTAs; right form (355px).
+   */
+  .ts-contact {
+    width: 100%;
+    background: #fff;
+    color: #0c1535;
+  }
+
+  .ts-contact__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.625rem; /* 26 */
+    width: 100%;
+    max-width: 70rem; /* 1120 */
+    margin: 0 auto;
+    padding: 2.375rem 1.5rem 2.5rem; /* 38 / 24 / 40 */
+  }
+
+  .ts-contact__intro {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.375rem; /* 22 */
+    font-weight: 400;
+    line-height: 1.15;
+    color: #0c1535;
+  }
+
+  .ts-contact__intro em {
+    font-style: italic;
+  }
+
+  .ts-contact__conversation,
+  .ts-contact__specialists {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* 8 */
+    width: 100%;
+  }
+
+  .ts-contact__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1rem; /* 16 */
+    font-weight: 400;
+    line-height: 1;
+    color: #0c1535;
+  }
+
+  .ts-contact__heading em {
+    font-style: italic;
+  }
+
+  .ts-contact__text {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 400;
+    line-height: 1.5;
+    color: #0c1535;
+  }
+
+  .ts-contact__hours {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 400;
+    line-height: 1.5;
+    color: #6c738b;
+  }
+
+  .ts-contact__specialists .ts-contact__heading {
+    margin-bottom: 0.5rem; /* tighten to match mobile specialists gap */
+  }
+
+  .ts-contact__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; /* 4 */
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .ts-contact__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: 2.625rem; /* 42 */
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 2px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+  }
+
+  .ts-contact__btn:hover {
+    opacity: 0.9;
+  }
+
+  .ts-contact__btn--whatsapp {
+    background: #5fcd6e;
+    color: #fff;
+  }
+
+  .ts-contact__btn--call {
+    background: #0c1535;
+    color: #fff;
+  }
+
+  .ts-contact__wa-icon {
+    flex-shrink: 0;
+  }
+
+  .ts-contact__form {
+    width: 100%;
+  }
+
+  /* Fluent Forms embed — match Figma field chrome */
+  .ts-contact__embed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem; /* 18 */
+    width: 100%;
+  }
+
+  .ts-contact__embed .ff-el-group,
+  .ts-contact__embed .ff-el-form-group,
+  .ts-contact__embed .frm-fluent-form .ff-t-container {
+    margin: 0;
+  }
+
+  .ts-contact__embed label,
+  .ts-contact__embed .ff-el-input--label label {
+    display: block;
+    margin: 0 0 0.25rem;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: #0c1535;
+  }
+
+  .ts-contact__embed input[type="text"],
+  .ts-contact__embed input[type="email"],
+  .ts-contact__embed input[type="tel"],
+  .ts-contact__embed input[type="url"],
+  .ts-contact__embed input[type="number"],
+  .ts-contact__embed textarea,
+  .ts-contact__embed select,
+  .ts-contact__embed .ff-el-form-control {
+    width: 100%;
+    min-height: 2.75rem; /* 44 mobile */
+    margin: 0;
+    border: 0.5px solid #6c738b;
+    border-radius: 0;
+    background: #fff;
+    padding: 0.65rem 0.75rem;
+    color: #0c1535;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    box-shadow: none;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ts-contact__embed textarea,
+  .ts-contact__embed textarea.ff-el-form-control {
+    min-height: 6.125rem; /* 98 */
+    resize: vertical;
+  }
+
+  .ts-contact__embed select,
+  .ts-contact__embed select.ff-el-form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230c1535' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 0.75rem;
+    padding-right: 2.25rem;
+  }
+
+  .ts-contact__embed input:focus,
+  .ts-contact__embed textarea:focus,
+  .ts-contact__embed select:focus,
+  .ts-contact__embed .ff-el-form-control:focus {
+    border-color: #0c1535;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .ts-contact__embed .ff-btn-submit,
+  .ts-contact__embed button[type="submit"],
+  .ts-contact__embed input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.625rem; /* 42 */
+    margin: 0;
+    border: 0;
+    border-radius: 2px;
+    background: #0c1535;
+    padding: 0.5rem 0.75rem;
+    color: #fff;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .ts-contact__embed .ff-btn-submit:hover,
+  .ts-contact__embed button[type="submit"]:hover,
+  .ts-contact__embed input[type="submit"]:hover {
+    opacity: 0.9;
+  }
+
+  /* Tablet: still stacked, breathing room */
+  @media (min-width: 768px) {
+    .ts-contact__grid {
+      gap: 2rem;
+      padding: 3.5rem 2.5rem 3.5rem;
+    }
+
+    .ts-contact__intro {
+      font-size: 1.25rem; /* 20 */
+      line-height: 1;
+      max-width: 34.25rem; /* 548 */
+    }
+
+    .ts-contact__heading {
+      font-size: 1.25rem; /* 20 */
+    }
+
+    .ts-contact__text,
+    .ts-contact__hours {
+      font-size: 0.875rem; /* 14 */
+    }
+
+    .ts-contact__conversation,
+    .ts-contact__specialists {
+      gap: 1.5rem; /* 24 */
+    }
+
+    .ts-contact__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem; /* 8 */
+      width: auto;
+      margin-top: 0;
+    }
+
+    .ts-contact__btn {
+      width: auto;
+      min-width: 7.875rem; /* ~126 */
+      padding: 0.75rem 1.15rem;
+    }
+
+    .ts-contact__btn--whatsapp {
+      min-width: 10.6875rem; /* 171 */
+    }
+
+    .ts-contact__embed {
+      gap: 1.5rem; /* 24 */
+    }
+
+    .ts-contact__embed input[type="text"],
+    .ts-contact__embed input[type="email"],
+    .ts-contact__embed input[type="tel"],
+    .ts-contact__embed input[type="url"],
+    .ts-contact__embed input[type="number"],
+    .ts-contact__embed select,
+    .ts-contact__embed .ff-el-form-control {
+      min-height: 2.0625rem; /* 33 */
+      padding: 0.4rem 0.65rem;
+    }
+
+    .ts-contact__embed textarea,
+    .ts-contact__embed textarea.ff-el-form-control {
+      min-height: 2.0625rem;
+    }
+
+    .ts-contact__embed .ff-btn-submit,
+    .ts-contact__embed button[type="submit"],
+    .ts-contact__embed input[type="submit"] {
+      width: auto;
+      align-self: flex-end;
+      font-size: 0.875rem; /* 14 */
+      font-weight: 400;
+      text-transform: none;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
+    .ts-contact__embed .ff-form-buttons,
+    .ts-contact__embed .ff-el-form-buttons {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+
+  /* Desktop: intro above; copy left + form right */
+  @media (min-width: 1024px) {
+    .ts-contact__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 22.1875rem; /* 355 */
+      grid-template-areas:
+        "intro intro"
+        "conversation form"
+        "specialists form";
+      column-gap: 2.5rem; /* 40 */
+      row-gap: 5rem; /* 80 between intro and body / conversation–specialists */
+      align-items: start;
+      padding: 5rem; /* 80 */
+    }
+
+    .ts-contact__intro {
+      grid-area: intro;
+      max-width: 34.25rem; /* 548 */
+    }
+
+    .ts-contact__conversation {
+      grid-area: conversation;
+      align-self: start;
+    }
+
+    .ts-contact__specialists {
+      grid-area: specialists;
+      align-self: start;
+    }
+
+    .ts-contact__form {
+      grid-area: form;
+      width: 22.1875rem; /* 355 */
+      max-width: 100%;
+      align-self: start;
+    }
+
+    /* Collapse the 80px row-gap between conversation and specialists —
+       Figma uses 80px only between those two blocks inside the left column;
+       grid row-gap already provides that via the shared areas. */
+  }
+
   .ts-nav-link {
     @apply font-display text-base leading-none text-white no-underline;
   }
