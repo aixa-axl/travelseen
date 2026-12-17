@@ -470,6 +470,11 @@
                 "param": "post_type",
                 "operator": "==",
                 "value": "post"
+            },
+            {
+                "param": "travelseen_been_seen_post",
+                "operator": "==",
+                "value": "true"
             }
         ]
     ],
@@ -482,8 +487,8 @@
         "the_content"
     ],
     "active": true,
-    "description": "Been & Seen diary fields: standfirst, author, and flexible article content. Admin UI only shows when the post is in the Been & Seen category (theme filter).",
+    "description": "Been & Seen diary fields. Only on posts in Been & Seen (or a child category under it).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797496200
+    "modified": 1797496800
 }

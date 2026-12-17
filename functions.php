@@ -1209,7 +1209,7 @@ function travelseen_categories_include_been_seen( $categories ) {
 }
 
 /**
- * Whether a post belongs to the Been & Seen category.
+ * Whether a post belongs to Been & Seen (or a child category under it).
  *
  * @param int $post_id Post ID.
  * @return bool
@@ -1225,64 +1225,139 @@ function travelseen_post_has_been_seen( $post_id ) {
 		return false;
 	}
 
-	return travelseen_categories_include_been_seen( $terms );
+	if ( travelseen_categories_include_been_seen( $terms ) ) {
+		return true;
+	}
+
+	foreach ( $terms as $term ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+		$ancestors = get_ancestors( (int) $term->term_id, 'category' );
+		foreach ( $ancestors as $ancestor_id ) {
+			$ancestor = get_term( (int) $ancestor_id, 'category' );
+			if ( travelseen_is_been_seen_term( $ancestor ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
 }
 
 /**
- * Post ID when editing a post in wp-admin (post.php / post-new.php).
+ * ACF location: “Been & Seen related post” (works in block editor / REST).
+ *
+ * @param array $choices Rule type choices.
+ * @return array
+ */
+function travelseen_acf_location_rule_types( $choices ) {
+	$choices['TravelSeen']['travelseen_been_seen_post'] = __( 'Been & Seen related post', 'travelseen' );
+	return $choices;
+}
+add_filter( 'acf/location/rule_types', 'travelseen_acf_location_rule_types' );
+
+/**
+ * @param array $choices Rule values.
+ * @return array
+ */
+function travelseen_acf_location_rule_values_been_seen( $choices ) {
+	return array(
+		'true' => __( 'Yes', 'travelseen' ),
+	);
+}
+add_filter( 'acf/location/rule_values/travelseen_been_seen_post', 'travelseen_acf_location_rule_values_been_seen' );
+
+/**
+ * Match when the post is in Been & Seen (or a child of it).
+ *
+ * @param bool  $match   Current match.
+ * @param array $rule    Location rule.
+ * @param array $options Screen options (includes post_id).
+ * @return bool
+ */
+function travelseen_acf_location_rule_match_been_seen( $match, $rule, $options ) {
+	$post_id = 0;
+	if ( ! empty( $options['post_id'] ) ) {
+		$post_id = (int) $options['post_id'];
+	}
+
+	$is_related = $post_id > 0 && 'post' === get_post_type( $post_id ) && travelseen_post_has_been_seen( $post_id );
+
+	if ( isset( $rule['operator'] ) && '!=' === $rule['operator'] ) {
+		return ! $is_related;
+	}
+
+	return $is_related;
+}
+add_filter( 'acf/location/rule_match/travelseen_been_seen_post', 'travelseen_acf_location_rule_match_been_seen', 10, 3 );
+
+/**
+ * Ensure diary field group always uses the Been & Seen location rule
+ * (overrides a stale copy synced earlier in the database).
+ *
+ * @param array $group Field group.
+ * @return array
+ */
+function travelseen_load_been_seen_diary_field_group( $group ) {
+	if ( empty( $group['key'] ) || 'group_travelseen_been_seen_post' !== $group['key'] ) {
+		return $group;
+	}
+
+	$group['location'] = array(
+		array(
+			array(
+				'param'    => 'post_type',
+				'operator' => '==',
+				'value'    => 'post',
+			),
+			array(
+				'param'    => 'travelseen_been_seen_post',
+				'operator' => '==',
+				'value'    => 'true',
+			),
+		),
+	);
+
+	return $group;
+}
+add_filter( 'acf/load_field_group', 'travelseen_load_been_seen_diary_field_group' );
+
+/**
+ * Post ID for ACF admin / block-editor context.
  *
  * @return int
  */
-function travelseen_admin_editing_post_id() {
-	if ( ! is_admin() ) {
-		return 0;
+function travelseen_acf_context_post_id() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended,WordPress.Security.NonceVerification.Missing -- read-only context detection.
+	if ( ! empty( $_REQUEST['post_id'] ) ) {
+		return (int) $_REQUEST['post_id'];
 	}
-
-	// phpcs:disable WordPress.Security.NonceVerification.Recommended,WordPress.Security.NonceVerification.Missing -- read-only admin screen context.
-	$post_id = 0;
-	if ( isset( $_GET['post'] ) ) {
-		$post_id = (int) $_GET['post'];
-	} elseif ( isset( $_POST['post_ID'] ) ) {
-		$post_id = (int) $_POST['post_ID'];
+	if ( ! empty( $_GET['post'] ) ) {
+		return (int) $_GET['post'];
+	}
+	if ( ! empty( $_POST['post_ID'] ) ) {
+		return (int) $_POST['post_ID'];
 	}
 	// phpcs:enable
 
-	return $post_id > 0 ? $post_id : 0;
+	$post_id = get_the_ID();
+	return $post_id > 0 ? (int) $post_id : 0;
 }
 
 /**
- * Show Been & Seen diary ACF only on posts in that category.
- *
- * Keeps Destinations / Lifestyle / etc. editors from seeing diary fields.
- * Assign Been & Seen, save/reload to reveal the fields.
+ * Strip diary group when this post is not Been & Seen related.
  *
  * @param array $groups Field groups.
  * @return array
  */
-function travelseen_hide_been_seen_post_fields_unless_category( $groups ) {
-	if ( ! is_admin() || empty( $groups ) ) {
+function travelseen_filter_been_seen_diary_field_groups( $groups ) {
+	if ( empty( $groups ) || ! is_array( $groups ) ) {
 		return $groups;
 	}
 
-	$post_id = travelseen_admin_editing_post_id();
-	if ( $post_id <= 0 ) {
-		// New post / non-post screen: hide until the post exists and is categorised.
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $screen && 'post' === $screen->base && 'post' === $screen->post_type ) {
-			return array_values(
-				array_filter(
-					$groups,
-					static function ( $group ) {
-						$key = isset( $group['key'] ) ? (string) $group['key'] : '';
-						return 'group_travelseen_been_seen_post' !== $key;
-					}
-				)
-			);
-		}
-		return $groups;
-	}
-
-	if ( 'post' !== get_post_type( $post_id ) ) {
+	$post_id = travelseen_acf_context_post_id();
+	if ( $post_id <= 0 || 'post' !== get_post_type( $post_id ) ) {
 		return $groups;
 	}
 
@@ -1294,13 +1369,20 @@ function travelseen_hide_been_seen_post_fields_unless_category( $groups ) {
 		array_filter(
 			$groups,
 			static function ( $group ) {
-				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
-				return 'group_travelseen_been_seen_post' !== $key;
+				$key   = isset( $group['key'] ) ? (string) $group['key'] : '';
+				$title = isset( $group['title'] ) ? (string) $group['title'] : '';
+				if ( 'group_travelseen_been_seen_post' === $key ) {
+					return false;
+				}
+				if ( 'Been & Seen diary' === $title ) {
+					return false;
+				}
+				return true;
 			}
 		)
 	);
 }
-add_filter( 'acf/get_field_groups', 'travelseen_hide_been_seen_post_fields_unless_category' );
+add_filter( 'acf/get_field_groups', 'travelseen_filter_been_seen_diary_field_groups', 20 );
 
 /**
  * Normalise ACF taxonomy field values to term IDs.
