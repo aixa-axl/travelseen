@@ -234,6 +234,24 @@
     color: #6c738b;
   }
 
+  .ts-category-posts__meta--with-logo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ts-category-posts__meta-text {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .ts-category-posts__been-seen-logo {
+    width: 6.375rem; /* 102px — match Posts layout */
+    height: auto;
+    flex-shrink: 0;
+  }
+
   .ts-category-posts__grid {
     display: grid;
     grid-template-columns: 1fr;
