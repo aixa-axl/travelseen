@@ -300,12 +300,30 @@
       });
     };
 
+    const hasActiveFilter = function () {
+      return filters.some(function (button) {
+        return button.getAttribute('aria-pressed') === 'true';
+      });
+    };
+
     filters.forEach(function (button) {
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        event.stopPropagation();
         const key = button.getAttribute('data-edit-filter') || '';
         const isActive = button.getAttribute('aria-pressed') === 'true';
         showPanel(isActive ? 'default' : key);
       });
+    });
+
+    // Click white space / anywhere outside the topic buttons → reset to default mix.
+    document.addEventListener('click', function (event) {
+      if (!hasActiveFilter()) {
+        return;
+      }
+      if (event.target.closest('[data-edit-filter]')) {
+        return;
+      }
+      showPanel('default');
     });
   });
 
