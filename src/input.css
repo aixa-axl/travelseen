@@ -434,7 +434,7 @@
       line-height: 1.3;
     }
 
-    /* Continuous two-column body pinned to the bottom */
+    /* Two-column body pinned to the bottom — keep real paragraph breaks */
     .ts-why-ts__text {
       display: block;
       width: 100%;
@@ -447,14 +447,15 @@
     }
 
     .ts-why-ts__text > p {
-      display: inline;
-      margin: 0;
+      display: block;
+      margin: 0 0 1rem;
       font-size: 0.875rem;
       line-height: 1.55;
+      break-inside: avoid;
     }
 
-    .ts-why-ts__text > p + p::before {
-      content: " ";
+    .ts-why-ts__text > p:last-child {
+      margin-bottom: 0;
     }
   }
 

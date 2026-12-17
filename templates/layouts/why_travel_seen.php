@@ -25,7 +25,11 @@ $text     = is_string( $text ) ? trim( $text ) : '';
 
 $paragraphs = array();
 if ( '' !== $text ) {
-	$chunks = preg_split( '/\n\s*\n/', $text ) ?: array();
+	// Normalise ACF/Windows newlines and accidental <br> pairs into blank-line splits.
+	$normalized = str_replace( array( "\r\n", "\r" ), "\n", $text );
+	$normalized = preg_replace( '/<br\s*\/?>\s*<br\s*\/?>/i', "\n\n", $normalized );
+	$normalized = wp_strip_all_tags( $normalized );
+	$chunks     = preg_split( '/\n\s*\n+/', $normalized ) ?: array();
 	foreach ( $chunks as $chunk ) {
 		$chunk = trim( $chunk );
 		if ( '' !== $chunk ) {
