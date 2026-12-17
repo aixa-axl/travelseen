@@ -536,6 +536,178 @@
   }
 
   /**
+   * Start a conversation — full-bleed bg + centered navy card.
+   * Title/text top; eyebrow + link bottom. Desktop card: 524px.
+   */
+  .ts-wwu-cta {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #0c1535;
+    color: #fff;
+  }
+
+  .ts-wwu-cta__bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ts-wwu-cta__shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .ts-wwu-cta__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 22.5rem;
+    min-height: 28rem;
+    padding: 2rem 1.5rem;
+    background: #0c1535;
+    color: #fff;
+  }
+
+  .ts-wwu-cta__top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .ts-wwu-cta__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .ts-wwu-cta__heading em {
+    font-style: italic;
+  }
+
+  .ts-wwu-cta__text {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .ts-wwu-cta__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ts-wwu-cta__eyebrow {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .ts-wwu-cta__link {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .ts-wwu-cta__link:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    .ts-wwu-cta__shell {
+      padding: 2.5rem 2rem;
+    }
+
+    .ts-wwu-cta__card {
+      max-width: 28rem;
+      min-height: 32rem;
+      padding: 2.5rem 2.25rem;
+      gap: 3rem;
+    }
+
+    .ts-wwu-cta__heading {
+      font-size: 2.125rem;
+      line-height: 1.12;
+    }
+
+    .ts-wwu-cta__text {
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .ts-wwu-cta__eyebrow {
+      font-size: 0.75rem;
+    }
+
+    .ts-wwu-cta__link {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-wwu-cta__shell {
+      padding: 3.5rem 2.5rem;
+    }
+
+    .ts-wwu-cta__card {
+      width: 36rem;
+      max-width: 36rem;
+      height: 524px;
+      min-height: 524px;
+      max-height: 524px;
+      padding: 3rem 3.25rem;
+      gap: 0;
+    }
+
+    .ts-wwu-cta__heading {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .ts-wwu-cta__text {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-width: 28rem;
+    }
+
+    .ts-wwu-cta__eyebrow {
+      font-size: 0.75rem;
+    }
+
+    .ts-wwu-cta__link {
+      font-size: 1rem;
+    }
+  }
+
+  /**
    * Who we'd love to work with — heading + ruled list.
    * Mobile/tablet: stacked. Desktop: heading left, list right.
    */
