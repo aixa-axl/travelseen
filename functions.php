@@ -735,6 +735,78 @@ function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = fals
 }
 
 /**
+ * Apply an author filter to WP_Query args.
+ *
+ * Uses Co-Authors Plus author taxonomy when that plugin is active;
+ * otherwise filters by the standard post_author user ID.
+ *
+ * @param array $query_args Existing WP_Query args.
+ * @param int   $user_id    WordPress user ID.
+ * @return array
+ */
+function travelseen_query_args_for_author( $query_args, $user_id ) {
+	$query_args = is_array( $query_args ) ? $query_args : array();
+	$user_id    = (int) $user_id;
+
+	if ( $user_id <= 0 ) {
+		return $query_args;
+	}
+
+	$user = get_userdata( $user_id );
+	if ( ! $user ) {
+		return $query_args;
+	}
+
+	// Co-Authors Plus stores WP users under the `author` taxonomy (slug = nicename).
+	if ( taxonomy_exists( 'author' ) ) {
+		$tax_query = isset( $query_args['tax_query'] ) && is_array( $query_args['tax_query'] )
+			? $query_args['tax_query']
+			: array();
+
+		$tax_query[] = array(
+			'taxonomy' => 'author',
+			'field'    => 'slug',
+			'terms'    => $user->user_nicename,
+		);
+
+		$query_args['tax_query'] = $tax_query;
+		return $query_args;
+	}
+
+	$query_args['author'] = $user_id;
+	return $query_args;
+}
+
+/**
+ * First name for headings like “The *latest* from Poppy”.
+ *
+ * @param int|WP_User $user User ID or object.
+ * @return string
+ */
+function travelseen_author_first_name( $user ) {
+	if ( is_numeric( $user ) ) {
+		$user = get_userdata( (int) $user );
+	}
+
+	if ( ! ( $user instanceof WP_User ) ) {
+		return '';
+	}
+
+	$first = trim( (string) $user->first_name );
+	if ( '' !== $first ) {
+		return $first;
+	}
+
+	$display = trim( (string) $user->display_name );
+	if ( '' === $display ) {
+		return '';
+	}
+
+	$parts = preg_split( '/\s+/', $display );
+	return is_array( $parts ) && ! empty( $parts[0] ) ? $parts[0] : $display;
+}
+
+/**
  * Author byline for cards. Uses co-authors if that plugin is active.
  *
  * @param int $post_id Post ID.

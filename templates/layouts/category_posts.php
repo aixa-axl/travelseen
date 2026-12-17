@@ -2,17 +2,19 @@
 /**
  * Layout: Category Posts.
  *
- * Heading + optional featured story + card grid for a chosen category.
+ * Heading + optional featured story + card grid.
+ * Filter auto-loaded posts by category and/or author.
  * Mobile: featured copy above image; stacked cards with excerpts.
  * Desktop: featured side-by-side; 3-column square grid.
  *
- * Fields: heading, category, posts, posts_per_page, show_featured.
+ * Fields: heading, category, author, posts, posts_per_page, show_featured.
  *
  * @package TravelSeen
  */
 
 $heading        = get_sub_field( 'heading' );
 $category       = get_sub_field( 'category' );
+$author         = get_sub_field( 'author' );
 $selected       = get_sub_field( 'posts' );
 $posts_per_page = get_sub_field( 'posts_per_page' );
 $show_featured  = get_sub_field( 'show_featured' );
@@ -36,9 +38,37 @@ if ( $category instanceof WP_Term ) {
 	}
 }
 
-if ( '' === $heading && $term instanceof WP_Term ) {
-	/* translators: %s: category name */
-	$heading = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
+$author_user = null;
+if ( $author instanceof WP_User ) {
+	$author_user = $author;
+} elseif ( is_object( $author ) && isset( $author->ID ) ) {
+	$maybe_user = get_userdata( (int) $author->ID );
+	if ( $maybe_user instanceof WP_User ) {
+		$author_user = $maybe_user;
+	}
+} elseif ( is_array( $author ) && ! empty( $author['ID'] ) ) {
+	$maybe_user = get_userdata( (int) $author['ID'] );
+	if ( $maybe_user instanceof WP_User ) {
+		$author_user = $maybe_user;
+	}
+} elseif ( is_numeric( $author ) ) {
+	$maybe_user = get_userdata( (int) $author );
+	if ( $maybe_user instanceof WP_User ) {
+		$author_user = $maybe_user;
+	}
+}
+
+if ( '' === $heading ) {
+	if ( $author_user instanceof WP_User ) {
+		$first = travelseen_author_first_name( $author_user );
+		if ( '' !== $first ) {
+			/* translators: %s: author first name */
+			$heading = sprintf( __( 'The *latest* from %s', 'travelseen' ), $first );
+		}
+	} elseif ( $term instanceof WP_Term ) {
+		/* translators: %s: category name */
+		$heading = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
+	}
 }
 
 $posts = array();
@@ -57,7 +87,7 @@ if ( is_array( $selected ) && $selected ) {
 }
 
 if ( ! $posts ) {
-	// Empty / 0 / null → all posts in this category (WP uses -1).
+	// Empty / 0 / null → all matching posts (WP uses -1).
 	if ( '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
 		$per_page = -1;
 	} else {
@@ -79,6 +109,10 @@ if ( ! $posts ) {
 
 	if ( $term instanceof WP_Term ) {
 		$query_args['cat'] = (int) $term->term_id;
+	}
+
+	if ( $author_user instanceof WP_User ) {
+		$query_args = travelseen_query_args_for_author( $query_args, (int) $author_user->ID );
 	}
 
 	// Latest from Jen posts only appear on Jenside Track.

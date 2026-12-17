@@ -903,7 +903,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Wrap italic words in *asterisks*. Leave blank for \u201cThe *latest* in {category}\u201d.",
+                            "instructions": "Wrap italic words in *asterisks*. Leave blank for \u201cThe *latest* from {author}\u201d or \u201cThe *latest* in {category}\u201d.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -913,7 +913,7 @@
                             },
                             "default_value": "",
                             "maxlength": "",
-                            "placeholder": "The *latest* in destinations",
+                            "placeholder": "The *latest* from Poppy",
                             "prepend": "",
                             "append": ""
                         },
@@ -923,7 +923,7 @@
                             "name": "category",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Posts are pulled from this category when Posts is empty.",
+                            "instructions": "Optional. Filter auto-loaded posts to this category. Leave empty to use Author only (or all posts).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -940,6 +940,27 @@
                             "allow_null": 1,
                             "bidirectional": 0,
                             "multiple": 0,
+                            "bidirectional_target": []
+                        },
+                        {
+                            "key": "field_ts_category_posts_author",
+                            "label": "Author",
+                            "name": "author",
+                            "aria-label": "",
+                            "type": "user",
+                            "instructions": "Optional. Filter auto-loaded posts to this author (e.g. author profile pages). Works with Co-Authors Plus when active.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "role": "",
+                            "return_format": "object",
+                            "multiple": 0,
+                            "allow_null": 1,
+                            "bidirectional": 0,
                             "bidirectional_target": []
                         },
                         {
@@ -990,7 +1011,7 @@
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to auto-show the latest from the selected category. When featured is on, the first post is featured.",
+                            "instructions": "Optional. Leave empty to auto-load from Category and/or Author. When featured is on, the first post is featured.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
