@@ -4149,6 +4149,21 @@
   white-space: nowrap;
 }
 
+/* Stay inspired: exactly 8px between label and input */
+.ts-newsletter--stay-inspired .ts-newsletter-embed label {
+  margin: 0 0 8px;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-name-row > div,
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ff-el-group,
+.ts-newsletter--stay-inspired .ts-newsletter-embed .form-group {
+  gap: 0;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row {
+  gap: 0;
+}
+
 /* Stay inspired Subscribe always outlined white on navy */
 .ts-newsletter--stay-inspired .ts-newsletter-embed button[type="submit"],
 .ts-newsletter--stay-inspired .ts-newsletter-embed input[type="submit"],
