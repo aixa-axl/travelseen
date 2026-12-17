@@ -3186,13 +3186,39 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_ts_newsletter_variation",
+                            "label": "Layout variation",
+                            "name": "variation",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Weekly Travel Edit = card on the right (or stacked on mobile). Stay inspired = centred navy card over a full-bleed image.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "weekly": "Weekly Travel Edit",
+                                "stay_inspired": "Stay inspired"
+                            },
+                            "default_value": "weekly",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
                             "key": "field_ts_newsletter_image",
                             "label": "Background image",
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Full-bleed lifestyle photo. Desktop overlays the signup card on the right; mobile/tablet stack the image above the form.",
-                            "required": 1,
+                            "instructions": "Full-bleed lifestyle photo. Weekly: card overlays on the right (desktop). Stay inspired: centred navy card over the image.",
+                            "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
@@ -3211,7 +3237,15 @@
                             "type": "text",
                             "instructions": "",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ts_newsletter_variation",
+                                        "operator": "!=",
+                                        "value": "stay_inspired"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "",
                                 "class": "",
@@ -3229,7 +3263,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Regular part before the italic line. Include trailing space if needed.",
+                            "instructions": "Weekly: regular line before italic. Stay inspired: e.g. Stay (with trailing space) + italic Inspired.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3249,7 +3283,7 @@
                             "name": "heading_emphasis",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Shown on its own line in IvyOra italic.",
+                            "instructions": "Weekly: italic line under heading. Stay inspired: italic word inline after heading (e.g. inspired).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3269,7 +3303,7 @@
                             "name": "text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "",
+                            "instructions": "Stay inspired: separate paragraphs with a blank line.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3279,7 +3313,7 @@
                             },
                             "default_value": "Sign up for a little escapism with our Travel Edit sent right to your inbox every week.",
                             "maxlength": "",
-                            "rows": 3,
+                            "rows": 5,
                             "placeholder": "",
                             "new_lines": ""
                         },
@@ -3289,9 +3323,17 @@
                             "name": "panel_color",
                             "aria-label": "",
                             "type": "select",
-                            "instructions": "Background of the signup card. Ice matches the corrected desktop Figma; Teal is the previous panel; Navy is dark.",
+                            "instructions": "Weekly Travel Edit panel colour only. Stay inspired always uses navy.",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ts_newsletter_variation",
+                                        "operator": "!=",
+                                        "value": "stay_inspired"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
@@ -3424,5 +3466,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797530000
+    "modified": 1797531000
 }

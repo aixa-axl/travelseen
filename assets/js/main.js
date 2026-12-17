@@ -210,7 +210,8 @@
   /**
    * Newsletter CreateSend embed —
    * 1) First + Last UI fields sync into the single cm-name CreateSend field
-   * 2) Move Submit next to email so desktop matches Figma
+   * 2) Wrap First + Last into a two-up row when present
+   * 3) Move Submit next to email so desktop matches Figma
    */
   const enhanceNewsletterCreateSend = function () {
     document.querySelectorAll('.ts-newsletter-embed .js-cm-form').forEach(function (form) {
@@ -236,6 +237,25 @@
         last.addEventListener('input', syncName);
         form.addEventListener('submit', syncName);
         syncName();
+      }
+
+      // Side-by-side First / Last for Stay inspired + Weekly desktop.
+      if (first && last) {
+        const firstBlock = first.closest('.ff-el-group, .form-group') || first.parentElement;
+        const lastBlock = last.closest('.ff-el-group, .form-group') || last.parentElement;
+        if (
+          firstBlock &&
+          lastBlock &&
+          firstBlock !== lastBlock &&
+          firstBlock.parentElement &&
+          !firstBlock.parentElement.classList.contains('ts-cm-name-row')
+        ) {
+          const nameRow = document.createElement('div');
+          nameRow.className = 'ts-cm-name-row';
+          firstBlock.parentNode.insertBefore(nameRow, firstBlock);
+          nameRow.appendChild(firstBlock);
+          nameRow.appendChild(lastBlock);
+        }
       }
 
       const email = form.querySelector('input[type="email"]');
