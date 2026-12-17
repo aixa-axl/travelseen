@@ -1229,6 +1229,80 @@ function travelseen_post_has_been_seen( $post_id ) {
 }
 
 /**
+ * Post ID when editing a post in wp-admin (post.php / post-new.php).
+ *
+ * @return int
+ */
+function travelseen_admin_editing_post_id() {
+	if ( ! is_admin() ) {
+		return 0;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended,WordPress.Security.NonceVerification.Missing -- read-only admin screen context.
+	$post_id = 0;
+	if ( isset( $_GET['post'] ) ) {
+		$post_id = (int) $_GET['post'];
+	} elseif ( isset( $_POST['post_ID'] ) ) {
+		$post_id = (int) $_POST['post_ID'];
+	}
+	// phpcs:enable
+
+	return $post_id > 0 ? $post_id : 0;
+}
+
+/**
+ * Show Been & Seen diary ACF only on posts in that category.
+ *
+ * Keeps Destinations / Lifestyle / etc. editors from seeing diary fields.
+ * Assign Been & Seen, save/reload to reveal the fields.
+ *
+ * @param array $groups Field groups.
+ * @return array
+ */
+function travelseen_hide_been_seen_post_fields_unless_category( $groups ) {
+	if ( ! is_admin() || empty( $groups ) ) {
+		return $groups;
+	}
+
+	$post_id = travelseen_admin_editing_post_id();
+	if ( $post_id <= 0 ) {
+		// New post / non-post screen: hide until the post exists and is categorised.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'post' === $screen->base && 'post' === $screen->post_type ) {
+			return array_values(
+				array_filter(
+					$groups,
+					static function ( $group ) {
+						$key = isset( $group['key'] ) ? (string) $group['key'] : '';
+						return 'group_travelseen_been_seen_post' !== $key;
+					}
+				)
+			);
+		}
+		return $groups;
+	}
+
+	if ( 'post' !== get_post_type( $post_id ) ) {
+		return $groups;
+	}
+
+	if ( travelseen_post_has_been_seen( $post_id ) ) {
+		return $groups;
+	}
+
+	return array_values(
+		array_filter(
+			$groups,
+			static function ( $group ) {
+				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
+				return 'group_travelseen_been_seen_post' !== $key;
+			}
+		)
+	);
+}
+add_filter( 'acf/get_field_groups', 'travelseen_hide_been_seen_post_fields_unless_category' );
+
+/**
  * Normalise ACF taxonomy field values to term IDs.
  *
  * @param mixed $categories Term objects, IDs, or mixed.
