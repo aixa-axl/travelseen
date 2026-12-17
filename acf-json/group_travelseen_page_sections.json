@@ -624,6 +624,81 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_work_with_us_list": {
+                    "key": "layout_ts_work_with_us_list",
+                    "name": "work_with_us_list",
+                    "label": "Who we'd love to work with",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_wwu_list_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Who we'd love to *work with*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Who we'd love to *work with*",
+                            "maxlength": "",
+                            "placeholder": "Who we'd love to *work with*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_list_items",
+                            "label": "Items",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "One line per row. Dividers render between every item.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_ts_wwu_list_item_text",
+                            "button_label": "Add item",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_wwu_list_item_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Tourist boards & destinations",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_wwu_list_items"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2506,5 +2581,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797506000
+    "modified": 1797507000
 }
