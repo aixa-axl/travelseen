@@ -2,7 +2,8 @@
 /**
  * Category archive template.
  *
- * Sections are added as Figma layouts land. Starts with Category-hero.
+ * Been & Seen uses a dedicated Page (redirected in template_redirect).
+ * Other categories use Category-hero, then more sections as Figma lands.
  *
  * @package TravelSeen
  */

@@ -59,7 +59,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Category-hero fields on Posts → Categories.",
+    "description": "Category-hero fields on Posts → Categories. Not used for Been & Seen (that landing is a Page).",
     "show_in_rest": 0,
     "display_title": "",
     "modified": 1765965600

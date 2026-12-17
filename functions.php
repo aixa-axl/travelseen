@@ -581,8 +581,10 @@ function travelseen_trust_logo_url( $image, $fallback ) {
  * @return bool
  */
 function travelseen_header_overlays_hero() {
+	// Category-hero navy band — except Been & Seen (dedicated page).
 	if ( is_category() ) {
-		return true;
+		$term = get_queried_object();
+		return ! travelseen_is_been_seen_term( $term );
 	}
 
 	if ( ! is_singular() ) {
@@ -894,6 +896,124 @@ function travelseen_is_been_seen_term( $term ) {
 	// Matches been-seen, been_seen, been-and-seen, "Been & Seen", etc.
 	return (bool) preg_match( '/been[\s_\-]*(?:and|&)?[\s_\-]*seen/', $haystack );
 }
+
+/**
+ * Published Been & Seen landing page (bespoke page, not the category archive).
+ *
+ * @return WP_Post|null
+ */
+function travelseen_get_been_seen_page() {
+	$slugs = array( 'been-seen', 'been-and-seen', 'been_seen' );
+
+	foreach ( $slugs as $slug ) {
+		$query = new WP_Query(
+			array(
+				'post_type'              => 'page',
+				'post_status'            => 'publish',
+				'name'                   => $slug,
+				'posts_per_page'         => 1,
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+
+		if ( ! empty( $query->posts[0] ) && $query->posts[0] instanceof WP_Post ) {
+			return $query->posts[0];
+		}
+	}
+
+	// Fallback: first published page whose sections start with Been & Seen hero.
+	if ( ! function_exists( 'get_field' ) ) {
+		return null;
+	}
+
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'post_status'    => 'publish',
+			'posts_per_page' => 30,
+			'orderby'        => 'menu_order date',
+			'order'          => 'ASC',
+		)
+	);
+
+	foreach ( $pages as $page ) {
+		if ( ! ( $page instanceof WP_Post ) ) {
+			continue;
+		}
+		$sections = get_field( 'page_sections', $page->ID );
+		if ( empty( $sections[0]['acf_fc_layout'] ) ) {
+			continue;
+		}
+		if ( 'been_seen_hero' === $sections[0]['acf_fc_layout'] ) {
+			return $page;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Redirect Been & Seen category archive to its dedicated page.
+ */
+function travelseen_redirect_been_seen_category() {
+	if ( is_admin() || ! is_category() ) {
+		return;
+	}
+
+	$term = get_queried_object();
+	if ( ! travelseen_is_been_seen_term( $term ) ) {
+		return;
+	}
+
+	$page = travelseen_get_been_seen_page();
+	if ( ! ( $page instanceof WP_Post ) ) {
+		return;
+	}
+
+	$url = get_permalink( $page );
+	if ( ! $url ) {
+		return;
+	}
+
+	wp_safe_redirect( $url, 301 );
+	exit;
+}
+add_action( 'template_redirect', 'travelseen_redirect_been_seen_category' );
+
+/**
+ * Hide Category-hero ACF fields when editing the Been & Seen category.
+ *
+ * @param array $groups Field groups.
+ * @return array
+ */
+function travelseen_hide_category_hero_on_been_seen( $groups ) {
+	if ( ! is_admin() || empty( $groups ) || ! function_exists( 'get_current_screen' ) ) {
+		return $groups;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-category' !== $screen->id || empty( $_GET['tag_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+		return $groups;
+	}
+
+	$term = get_term( (int) $_GET['tag_ID'], 'category' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! travelseen_is_been_seen_term( $term ) ) {
+		return $groups;
+	}
+
+	return array_values(
+		array_filter(
+			$groups,
+			static function ( $group ) {
+				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
+				return 'group_travelseen_category' !== $key;
+			}
+		)
+	);
+}
+add_filter( 'acf/get_field_groups', 'travelseen_hide_category_hero_on_been_seen' );
 
 /**
  * Whether a list of categories (layout field or post terms) includes Been & Seen.
