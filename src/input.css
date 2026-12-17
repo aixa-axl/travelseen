@@ -1186,10 +1186,11 @@
     text-decoration: none;
   }
 
+  /* Figma card thumb: 400×500 — fluid width, locked 4:5 on all breakpoints */
   .ts-category-posts__card-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background: rgba(12, 21, 53, 0.08);
   }
