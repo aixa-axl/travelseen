@@ -1038,12 +1038,16 @@ function travelseen_category_row_view_action( $actions, $term ) {
 add_filter( 'category_row_actions', 'travelseen_category_row_view_action', 10, 2 );
 
 /**
- * “View category” button on the category edit screen.
+ * “View category” as a page-title-action next to “Edit Category” (top right).
  *
- * @param WP_Term $term Term being edited.
+ * Core outputs a plain <h1>; we promote it to wp-heading-inline so the
+ * action sits beside the title like View Post on the post editor.
+ *
+ * @param WP_Term $term     Term being edited.
+ * @param string  $taxonomy Taxonomy slug.
  */
-function travelseen_category_edit_view_link( $term ) {
-	if ( ! ( $term instanceof WP_Term ) || 'category' !== $term->taxonomy ) {
+function travelseen_category_edit_view_link( $term, $taxonomy = 'category' ) {
+	if ( 'category' !== $taxonomy || ! ( $term instanceof WP_Term ) ) {
 		return;
 	}
 
@@ -1056,17 +1060,30 @@ function travelseen_category_edit_view_link( $term ) {
 		? __( 'View Been & Seen page', 'travelseen' )
 		: __( 'View category', 'travelseen' );
 	?>
-	<div class="ts-category-view-link" style="margin:12px 0 16px;">
-		<a
-			class="button button-secondary"
-			href="<?php echo esc_url( $url ); ?>"
-			target="_blank"
-			rel="noopener noreferrer"
-		><?php echo esc_html( $label ); ?></a>
-	</div>
+	<a
+		id="ts-category-view-link"
+		class="page-title-action"
+		href="<?php echo esc_url( $url ); ?>"
+		target="_blank"
+		rel="noopener noreferrer"
+	><?php echo esc_html( $label ); ?></a>
+	<script>
+	(function () {
+		var h1 = document.querySelector('.wrap > h1');
+		var link = document.getElementById('ts-category-view-link');
+		if (!h1 || !link) {
+			return;
+		}
+		h1.classList.add('wp-heading-inline');
+		h1.insertAdjacentElement('afterend', link);
+		if (!document.querySelector('.wrap > .wp-header-end')) {
+			link.insertAdjacentHTML('afterend', '<hr class="wp-header-end">');
+		}
+	})();
+	</script>
 	<?php
 }
-add_action( 'category_edit_form_top', 'travelseen_category_edit_view_link' );
+add_action( 'category_pre_edit_form', 'travelseen_category_edit_view_link', 10, 2 );
 
 /**
  * Term ID when editing a category in wp-admin (term.php / edit-tags.php).
