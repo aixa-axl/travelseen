@@ -300,19 +300,19 @@
       aspect-ratio: 3 / 4;
     }
 
-    /* Top-left photo (terrace). */
+    /* Top-left photo sits above the stagger. */
     .ts-wwu-intro__figure--primary {
       top: 0;
       left: 0;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* Bottom-right photo overlaps on top (~25–30% width, ~20–25% height). */
+    /* Bottom-right photo sits behind (~25–30% width, ~20–25% height overlap). */
     .ts-wwu-intro__figure--secondary {
       top: 32%;
       left: 42%;
       right: auto;
-      z-index: 2;
+      z-index: 1;
     }
   }
 
