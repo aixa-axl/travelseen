@@ -123,6 +123,195 @@
   }
 
   /**
+   * Work with us intro — copy + dual images.
+   * Mobile/tablet: centered stack, images in a 2-col row.
+   * Desktop: copy left, staggered images right.
+   */
+  .ts-wwu-intro__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 80rem; /* 1280 */
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .ts-wwu-intro__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 34rem;
+    text-align: center;
+  }
+
+  .ts-wwu-intro__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.75rem; /* 28 */
+    font-weight: 400;
+    line-height: 1.15;
+    color: #0c1535;
+  }
+
+  .ts-wwu-intro__heading em {
+    font-style: italic;
+  }
+
+  .ts-wwu-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .ts-wwu-intro__text > p {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 400;
+    line-height: 1.45;
+    color: #0c1535;
+  }
+
+  .ts-wwu-intro__cta {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem; /* 14 */
+    font-weight: 400;
+    line-height: 1.4;
+    color: #0c1535;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .ts-wwu-intro__cta:hover {
+    opacity: 0.75;
+  }
+
+  .ts-wwu-intro__media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .ts-wwu-intro__figure {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: rgba(12, 21, 53, 0.06);
+  }
+
+  .ts-wwu-intro__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .ts-wwu-intro__inner {
+      gap: 3rem;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .ts-wwu-intro__copy {
+      max-width: 36rem;
+      gap: 1.75rem;
+    }
+
+    .ts-wwu-intro__heading {
+      font-size: 2.25rem; /* 36 */
+    }
+
+    .ts-wwu-intro__text > p {
+      font-size: 0.875rem; /* 14 */
+    }
+
+    .ts-wwu-intro__cta {
+      font-size: 1rem;
+    }
+
+    .ts-wwu-intro__media {
+      gap: 0.75rem;
+      max-width: 40rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-wwu-intro__inner {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4rem;
+      padding: 5rem 1.25rem;
+    }
+
+    .ts-wwu-intro__copy {
+      align-items: flex-start;
+      flex: 0 0 22.5rem; /* ~360 */
+      max-width: 22.5rem;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      text-align: left;
+    }
+
+    .ts-wwu-intro__heading {
+      font-size: 2.5rem; /* 40 */
+      line-height: 1.1;
+    }
+
+    .ts-wwu-intro__text {
+      gap: 1.25rem;
+    }
+
+    .ts-wwu-intro__text > p {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .ts-wwu-intro__cta {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .ts-wwu-intro__media {
+      position: relative;
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 46rem;
+      min-height: 36rem;
+    }
+
+    .ts-wwu-intro__figure {
+      position: absolute;
+      width: 48%;
+      max-width: 21rem;
+    }
+
+    .ts-wwu-intro__figure--primary {
+      top: 0;
+      left: 0;
+      z-index: 2;
+    }
+
+    .ts-wwu-intro__figure--secondary {
+      top: 28%;
+      right: 0;
+      left: auto;
+      z-index: 1;
+    }
+  }
+
+  /**
    * Work with us hero — navy band, centered title + subtitle.
    * Header overlays when this is the first page section.
    */

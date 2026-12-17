@@ -429,6 +429,108 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_work_with_us_intro": {
+                    "key": "layout_ts_work_with_us_intro",
+                    "name": "work_with_us_intro",
+                    "label": "Work with us intro",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_wwu_intro_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Travel, lifestyle and storytelling.",
+                            "maxlength": "",
+                            "placeholder": "Travel, lifestyle and storytelling.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_intro_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Separate paragraphs with a blank line.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Travel Seen brings together the worlds of travel, lifestyle and storytelling.\n\nWe work with like-minded brands, destinations and people to create inspiring content that feels authentic, relevant and worth discovering.\n\nFrom exceptional hotels and emerging destinations to lifestyle brands that complement the way we travel, we're interested in partnerships that bring something genuinely valuable to our audience.",
+                            "maxlength": "",
+                            "rows": 8,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_intro_link",
+                            "label": "Link",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "e.g. Get in touch \u2192",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_ts_wwu_intro_image_primary",
+                            "label": "Primary image",
+                            "name": "image_primary",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Left / front portrait image on desktop. Left tile on mobile.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_wwu_intro_image_secondary",
+                            "label": "Secondary image",
+                            "name": "image_secondary",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Right / rear staggered image on desktop. Right tile on mobile.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2311,5 +2413,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797505000
+    "modified": 1797504000
 }
