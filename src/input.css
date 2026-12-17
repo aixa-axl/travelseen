@@ -3676,7 +3676,8 @@
   --ts-nl-bg: #3a6878;
   --ts-nl-fg: #ffffff;
   --ts-nl-focus-border: #ffffff;
-  --ts-nl-btn-bg: transparent;
+  /* Teal Subscribe: panel fill + white outline + white label/icon */
+  --ts-nl-btn-bg: #3a6878;
   --ts-nl-btn-fg: #ffffff;
   --ts-nl-btn-border: #ffffff;
   background-color: #3a6878;
@@ -3901,9 +3902,10 @@
   transition: opacity 0.15s ease;
 }
 
-/* Mail icon before Subscribe (Ice / Navy panels) */
+/* Mail icon before Subscribe (Ice / Navy / Teal panels) */
 .ts-newsletter-card--secondary .ts-newsletter-embed button[type="submit"]::before,
-.ts-newsletter-card--primary .ts-newsletter-embed button[type="submit"]::before {
+.ts-newsletter-card--primary .ts-newsletter-embed button[type="submit"]::before,
+.ts-newsletter-card--teal .ts-newsletter-embed button[type="submit"]::before {
   content: "";
   display: inline-block;
   width: 1.25rem;
@@ -3976,10 +3978,12 @@
   white-space: nowrap;
 }
 
+/* Teal: outlined Subscribe (panel fill + white border) when joined to email */
 .ts-newsletter-card--teal .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
-  background: #0c1535;
+  background: #3a6878;
   color: #fff;
-  border-left-color: #0c1535;
+  border: 1px solid #fff;
+  border-left: 1px solid #fff;
 }
 
 /* Navy: keep outlined Subscribe when joined to the email field */
