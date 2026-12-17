@@ -56,7 +56,7 @@ function travelseen_enqueue_assets() {
 
 	wp_enqueue_style(
 		'travelseen-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap',
 		array(),
 		null
 	);
