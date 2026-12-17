@@ -983,22 +983,60 @@ function travelseen_redirect_been_seen_category() {
 add_action( 'template_redirect', 'travelseen_redirect_been_seen_category' );
 
 /**
+ * Term ID when editing a category in wp-admin (term.php / edit-tags.php).
+ *
+ * @return int
+ */
+function travelseen_admin_editing_category_term_id() {
+	if ( ! is_admin() ) {
+		return 0;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only admin screen context.
+	$taxonomy = isset( $_REQUEST['taxonomy'] ) ? sanitize_key( wp_unslash( (string) $_REQUEST['taxonomy'] ) ) : '';
+	$tag_id   = isset( $_REQUEST['tag_ID'] ) ? (int) $_REQUEST['tag_ID'] : 0;
+	// phpcs:enable
+
+	if ( $tag_id <= 0 ) {
+		return 0;
+	}
+
+	// Prefer explicit taxonomy=category; also allow when screen is the category term editor.
+	if ( '' !== $taxonomy && 'category' !== $taxonomy ) {
+		return 0;
+	}
+
+	if ( function_exists( 'get_current_screen' ) ) {
+		$screen = get_current_screen();
+		if ( $screen ) {
+			$is_category_screen = in_array( $screen->id, array( 'category', 'edit-category' ), true )
+				|| ( isset( $screen->taxonomy ) && 'category' === $screen->taxonomy );
+			if ( ! $is_category_screen && '' === $taxonomy ) {
+				return 0;
+			}
+		}
+	}
+
+	return $tag_id;
+}
+
+/**
  * Hide Category-hero ACF fields when editing the Been & Seen category.
  *
  * @param array $groups Field groups.
  * @return array
  */
 function travelseen_hide_category_hero_on_been_seen( $groups ) {
-	if ( ! is_admin() || empty( $groups ) || ! function_exists( 'get_current_screen' ) ) {
+	if ( ! is_admin() || empty( $groups ) ) {
 		return $groups;
 	}
 
-	$screen = get_current_screen();
-	if ( ! $screen || 'edit-category' !== $screen->id || empty( $_GET['tag_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+	$term_id = travelseen_admin_editing_category_term_id();
+	if ( $term_id <= 0 ) {
 		return $groups;
 	}
 
-	$term = get_term( (int) $_GET['tag_ID'], 'category' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$term = get_term( $term_id, 'category' );
 	if ( ! travelseen_is_been_seen_term( $term ) ) {
 		return $groups;
 	}
@@ -1014,6 +1052,28 @@ function travelseen_hide_category_hero_on_been_seen( $groups ) {
 	);
 }
 add_filter( 'acf/get_field_groups', 'travelseen_hide_category_hero_on_been_seen' );
+
+/**
+ * Belt-and-braces: hide individual Category-hero fields on Been & Seen.
+ *
+ * @param array|false $field Field config.
+ * @return array|false
+ */
+function travelseen_prepare_category_hero_field( $field ) {
+	$term_id = travelseen_admin_editing_category_term_id();
+	if ( $term_id <= 0 ) {
+		return $field;
+	}
+
+	$term = get_term( $term_id, 'category' );
+	if ( travelseen_is_been_seen_term( $term ) ) {
+		return false;
+	}
+
+	return $field;
+}
+add_filter( 'acf/prepare_field/key=field_ts_cat_hero_title', 'travelseen_prepare_category_hero_field' );
+add_filter( 'acf/prepare_field/key=field_ts_cat_hero_subtitle', 'travelseen_prepare_category_hero_field' );
 
 /**
  * Whether a list of categories (layout field or post terms) includes Been & Seen.
