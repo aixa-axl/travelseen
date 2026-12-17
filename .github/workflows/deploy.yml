@@ -67,7 +67,8 @@ jobs:
             set sftp:auto-confirm yes
             set net:max-retries 3
             set net:timeout 20
-            mirror --reverse --delete --verbose --parallel=4 .deploy-tmp ${REMOTE_DIR}
+            # WP Engine SFTP allows file transfer but not chmod — skip perms.
+            mirror --reverse --delete --verbose --parallel=4 --no-perms .deploy-tmp ${REMOTE_DIR}
             bye
           "
 
