@@ -123,6 +123,226 @@
   }
 
   /**
+   * Work with us editorial — navy band + phone mockup carousel.
+   * Mobile/tablet: centered title, horizontal scroll phones.
+   * Desktop: title left, phones right (left phone highest z-index).
+   */
+  .ts-wwu-editorial__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .ts-wwu-editorial__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: 40rem;
+    padding: 0 1.5rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .ts-wwu-editorial__eyebrow {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.625rem; /* 10 */
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .ts-wwu-editorial__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.5rem; /* 24 */
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .ts-wwu-editorial__heading em {
+    font-style: italic;
+  }
+
+  .ts-wwu-editorial__showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ts-wwu-editorial__track {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0 1.5rem 0.5rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ts-wwu-editorial__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ts-wwu-editorial__phone {
+    position: relative;
+    flex: 0 0 58%;
+    max-width: 14.5rem;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .ts-wwu-editorial__phone-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: top;
+  }
+
+  .ts-wwu-editorial__pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0 1.5rem;
+  }
+
+  .ts-wwu-editorial__dot {
+    display: block;
+    width: 1.25rem;
+    height: 0.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .ts-wwu-editorial__dot.is-active {
+    width: 2.75rem;
+    background: #fff;
+  }
+
+  @media (min-width: 768px) {
+    .ts-wwu-editorial__inner {
+      gap: 2.5rem;
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .ts-wwu-editorial__header {
+      gap: 0.5rem;
+    }
+
+    .ts-wwu-editorial__eyebrow {
+      font-size: 0.75rem;
+    }
+
+    .ts-wwu-editorial__heading {
+      font-size: 2rem;
+    }
+
+    .ts-wwu-editorial__track {
+      gap: 1rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      justify-content: flex-start;
+    }
+
+    .ts-wwu-editorial__phone {
+      flex-basis: 32%;
+      max-width: 16.5rem;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-wwu-editorial__inner {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: 4.5rem 1.25rem 3rem;
+    }
+
+    .ts-wwu-editorial__header {
+      align-items: flex-start;
+      flex: 0 0 18rem;
+      max-width: 18rem;
+      padding: 1.5rem 0 0;
+      text-align: left;
+    }
+
+    .ts-wwu-editorial__eyebrow {
+      font-size: 0.75rem;
+    }
+
+    .ts-wwu-editorial__heading {
+      font-size: 2.25rem; /* 36 */
+      line-height: 1.1;
+    }
+
+    .ts-wwu-editorial__showcase {
+      flex: 1 1 auto;
+      align-items: flex-end;
+      min-width: 0;
+      gap: 1.5rem;
+    }
+
+    .ts-wwu-editorial__track {
+      justify-content: flex-start;
+      gap: 0;
+      padding: 0.5rem 0 0.75rem;
+      /* Keep carousel so 6 examples can page past the first three. */
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .ts-wwu-editorial__phone {
+      flex: 0 0 15.25rem;
+      width: 15.25rem;
+      max-width: none;
+      margin-left: -2.25rem;
+      scroll-snap-align: start;
+      z-index: var(--ts-phone-z, 1);
+    }
+
+    .ts-wwu-editorial__phone:first-child {
+      margin-left: 0;
+    }
+
+    .ts-wwu-editorial__pager {
+      justify-content: flex-end;
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+
+  /**
    * Work with us intro — copy + dual images.
    * Mobile/tablet: centered stack, images in a 2-col row.
    * Desktop: copy left, staggered images right.

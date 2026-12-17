@@ -531,6 +531,99 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_work_with_us_editorial": {
+                    "key": "layout_ts_work_with_us_editorial",
+                    "name": "work_with_us_editorial",
+                    "label": "Work with us editorial",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_wwu_ed_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "How we can work together",
+                            "maxlength": "",
+                            "placeholder": "How we can work together",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_ed_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Editorial and storytelling",
+                            "maxlength": "",
+                            "placeholder": "Editorial and storytelling",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_wwu_ed_phones",
+                            "label": "Phone mockups",
+                            "name": "phones",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Upload phone-frame screenshots. Order left \u2192 right. On mobile/tablet they scroll; pagination matches the count.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_ts_wwu_ed_phone_image",
+                            "button_label": "Add phone",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_wwu_ed_phone_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "Full phone mockup image (include device chrome if needed).",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_ts_wwu_ed_phones"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2413,5 +2506,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797504000
+    "modified": 1797505000
 }

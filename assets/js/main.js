@@ -328,6 +328,60 @@
   });
 
   /**
+   * Work with us editorial — phone mockup carousel + segment pager.
+   */
+  document.querySelectorAll('[data-wwu-phones]').forEach(function (root) {
+    const track = root.querySelector('[data-wwu-phones-track]');
+    const dots = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-dot]'));
+    const items = track
+      ? Array.prototype.slice.call(track.querySelectorAll('.ts-wwu-editorial__phone'))
+      : [];
+
+    if (!track || dots.length < 2 || items.length < 2) {
+      return;
+    }
+
+    const setActive = function (index) {
+      dots.forEach(function (dot, i) {
+        const active = i === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+
+    const syncFromScroll = function () {
+      const scrollLeft = track.scrollLeft;
+      let nearest = 0;
+      let nearestDist = Infinity;
+
+      items.forEach(function (item, i) {
+        const dist = Math.abs(item.offsetLeft - scrollLeft);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearest = i;
+        }
+      });
+
+      setActive(nearest);
+    };
+
+    track.addEventListener('scroll', syncFromScroll, { passive: true });
+    window.addEventListener('resize', syncFromScroll);
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        const i = parseInt(dot.getAttribute('data-index') || '0', 10);
+        const target = items[i];
+        if (!target) {
+          return;
+        }
+        track.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+        setActive(i);
+      });
+    });
+  });
+
+  /**
    * Been & Seen article — three-image mobile carousel dots.
    */
   document.querySelectorAll('[data-bs-triple]').forEach(function (root) {
