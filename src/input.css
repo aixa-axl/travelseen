@@ -1794,17 +1794,19 @@
     .ts-contact__embed .frm-fluent-form,
     .ts-contact__embed .fluentform,
     .ts-contact__embed form {
-      align-items: flex-end; /* Figma items-end → submit hugs right */
+      align-items: stretch;
     }
 
     .ts-contact__embed .ff_submit_btn_wrapper,
     .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
+    .ts-contact__embed .ff-el-group:has(button[type="submit"]),
     .ts-contact__embed .ff-form-buttons,
     .ts-contact__embed .ff-el-form-buttons {
-      display: flex;
-      justify-content: flex-end;
-      width: auto;
-      align-self: flex-end;
+      display: flex !important;
+      justify-content: flex-end !important;
+      width: 100% !important;
+      align-self: stretch;
+      text-align: right;
     }
 
     /* Desktop Figma: Send enquiry → is exactly 129px, right-aligned */
@@ -1815,6 +1817,8 @@
       width: 8.0625rem !important; /* 129 */
       min-width: 8.0625rem !important;
       max-width: 8.0625rem !important;
+      margin-left: auto !important;
+      margin-right: 0 !important;
       min-height: 0;
       height: auto;
       padding: 0.5rem 0.75rem !important; /* 8 / 12 */
@@ -1822,6 +1826,7 @@
       font-weight: 400 !important;
       line-height: 1.5 !important;
       text-transform: none !important;
+      float: none !important;
     }
   }
 
