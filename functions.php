@@ -581,12 +581,7 @@ function travelseen_trust_logo_url( $image, $fallback ) {
  * @return bool
  */
 function travelseen_header_overlays_hero() {
-	// Category-hero navy band — except Been & Seen (dedicated page).
-	if ( is_category() ) {
-		$term = get_queried_object();
-		return ! travelseen_is_been_seen_term( $term );
-	}
-
+	// Category archives no longer use a navy hero (page-backed landings instead).
 	if ( ! is_singular() ) {
 		return false;
 	}
@@ -1106,28 +1101,131 @@ function travelseen_is_been_seen_term( $term ) {
 }
 
 /**
+ * Page slugs to try for a category landing (bespoke page, not the archive).
+ *
+ * @param WP_Term $term Category term.
+ * @return string[]
+ */
+function travelseen_category_landing_page_slugs( $term ) {
+	if ( ! ( $term instanceof WP_Term ) ) {
+		return array();
+	}
+
+	if ( travelseen_is_been_seen_term( $term ) ) {
+		return array( 'been-seen', 'been-and-seen', 'been_seen' );
+	}
+
+	$slug = sanitize_title( (string) $term->slug );
+	$name = sanitize_title( (string) $term->name );
+
+	$slugs = array_filter( array( $slug, $name ) );
+
+	// Known landings rebuilt as static pages (like Been & Seen).
+	$map = array(
+		'destinations'      => array( 'destinations' ),
+		'hotels-and-stays'  => array( 'hotels-and-stays', 'hotels-stays', 'hotels_and_stays' ),
+		'hotels_and_stays'  => array( 'hotels-and-stays', 'hotels-stays', 'hotels_and_stays' ),
+		'hotels-stays'      => array( 'hotels-and-stays', 'hotels-stays', 'hotels_and_stays' ),
+		'lifestyle'         => array( 'lifestyle' ),
+		'trending'          => array( 'trending' ),
+	);
+
+	foreach ( array( $slug, $name ) as $key ) {
+		if ( isset( $map[ $key ] ) ) {
+			$slugs = array_merge( $slugs, $map[ $key ] );
+		}
+	}
+
+	// Hotels and stays by loose name match.
+	$haystack = strtolower( trim( (string) $term->name . ' ' . (string) $term->slug ) );
+	if ( false !== strpos( $haystack, 'hotel' ) && false !== strpos( $haystack, 'stay' ) ) {
+		$slugs = array_merge( $slugs, array( 'hotels-and-stays', 'hotels-stays', 'hotels_and_stays' ) );
+	}
+
+	return array_values( array_unique( $slugs ) );
+}
+
+/**
+ * Whether this category is expected to use a dedicated landing page.
+ *
+ * @param WP_Term|object|string $term Term object, slug, or name.
+ * @return bool
+ */
+function travelseen_is_page_backed_category( $term ) {
+	if ( travelseen_is_been_seen_term( $term ) ) {
+		return true;
+	}
+
+	if ( is_string( $term ) ) {
+		$term = get_term_by( 'slug', $term, 'category' ) ?: get_term_by( 'name', $term, 'category' );
+	}
+	if ( ! ( $term instanceof WP_Term ) || is_wp_error( $term ) ) {
+		return false;
+	}
+
+	$slugs = travelseen_category_landing_page_slugs( $term );
+	$known = array( 'destinations', 'hotels-and-stays', 'hotels-stays', 'hotels_and_stays', 'lifestyle', 'trending' );
+
+	foreach ( $slugs as $slug ) {
+		if ( in_array( $slug, $known, true ) ) {
+			return true;
+		}
+	}
+
+	$haystack = strtolower( trim( (string) $term->name . ' ' . (string) $term->slug ) );
+	foreach ( array( 'destinations', 'lifestyle', 'trending' ) as $needle ) {
+		if ( false !== strpos( $haystack, $needle ) ) {
+			return true;
+		}
+	}
+	if ( false !== strpos( $haystack, 'hotel' ) && false !== strpos( $haystack, 'stay' ) ) {
+		return true;
+	}
+
+	return false;
+}
+
+/**
+ * Find a published page by slug.
+ *
+ * @param string $slug Page slug.
+ * @return WP_Post|null
+ */
+function travelseen_get_page_by_slug( $slug ) {
+	$slug = sanitize_title( (string) $slug );
+	if ( '' === $slug ) {
+		return null;
+	}
+
+	$query = new WP_Query(
+		array(
+			'post_type'              => 'page',
+			'post_status'            => 'publish',
+			'name'                   => $slug,
+			'posts_per_page'         => 1,
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	if ( ! empty( $query->posts[0] ) && $query->posts[0] instanceof WP_Post ) {
+		return $query->posts[0];
+	}
+
+	return null;
+}
+
+/**
  * Published Been & Seen landing page (bespoke page, not the category archive).
  *
  * @return WP_Post|null
  */
 function travelseen_get_been_seen_page() {
-	$slugs = array( 'been-seen', 'been-and-seen', 'been_seen' );
-
-	foreach ( $slugs as $slug ) {
-		$query = new WP_Query(
-			array(
-				'post_type'              => 'page',
-				'post_status'            => 'publish',
-				'name'                   => $slug,
-				'posts_per_page'         => 1,
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			)
-		);
-
-		if ( ! empty( $query->posts[0] ) && $query->posts[0] instanceof WP_Post ) {
-			return $query->posts[0];
+	foreach ( array( 'been-seen', 'been-and-seen', 'been_seen' ) as $slug ) {
+		$page = travelseen_get_page_by_slug( $slug );
+		if ( $page instanceof WP_Post ) {
+			return $page;
 		}
 	}
 
@@ -1163,7 +1261,39 @@ function travelseen_get_been_seen_page() {
 }
 
 /**
- * Public URL for a category landing (archive, or Been & Seen page).
+ * Dedicated landing page for a category (when rebuilt as a static page).
+ *
+ * @param WP_Term|int $term Term object or ID.
+ * @return WP_Post|null
+ */
+function travelseen_get_category_landing_page( $term ) {
+	if ( is_numeric( $term ) ) {
+		$term = get_term( (int) $term, 'category' );
+	}
+	if ( ! ( $term instanceof WP_Term ) || is_wp_error( $term ) ) {
+		return null;
+	}
+
+	if ( travelseen_is_been_seen_term( $term ) ) {
+		return travelseen_get_been_seen_page();
+	}
+
+	if ( ! travelseen_is_page_backed_category( $term ) ) {
+		return null;
+	}
+
+	foreach ( travelseen_category_landing_page_slugs( $term ) as $slug ) {
+		$page = travelseen_get_page_by_slug( $slug );
+		if ( $page instanceof WP_Post ) {
+			return $page;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Public URL for a category landing (dedicated page, or archive fallback).
  *
  * @param WP_Term|int $term Term object or ID.
  * @return string Empty when unavailable.
@@ -1176,12 +1306,14 @@ function travelseen_get_category_view_url( $term ) {
 		return '';
 	}
 
-	if ( travelseen_is_been_seen_term( $term ) ) {
-		$page = travelseen_get_been_seen_page();
-		if ( $page instanceof WP_Post ) {
-			$url = get_permalink( $page );
-			return $url ? (string) $url : '';
-		}
+	$page = travelseen_get_category_landing_page( $term );
+	if ( $page instanceof WP_Post ) {
+		$url = get_permalink( $page );
+		return $url ? (string) $url : '';
+	}
+
+	// Page-backed categories without a page yet have no public landing URL.
+	if ( travelseen_is_page_backed_category( $term ) ) {
 		return '';
 	}
 
@@ -1190,19 +1322,19 @@ function travelseen_get_category_view_url( $term ) {
 }
 
 /**
- * Redirect Been & Seen category archive to its dedicated page.
+ * Redirect page-backed category archives to their dedicated pages.
  */
-function travelseen_redirect_been_seen_category() {
+function travelseen_redirect_category_landing_pages() {
 	if ( is_admin() || ! is_category() ) {
 		return;
 	}
 
 	$term = get_queried_object();
-	if ( ! travelseen_is_been_seen_term( $term ) ) {
+	if ( ! ( $term instanceof WP_Term ) ) {
 		return;
 	}
 
-	$page = travelseen_get_been_seen_page();
+	$page = travelseen_get_category_landing_page( $term );
 	if ( ! ( $page instanceof WP_Post ) ) {
 		return;
 	}
@@ -1215,7 +1347,7 @@ function travelseen_redirect_been_seen_category() {
 	wp_safe_redirect( $url, 301 );
 	exit;
 }
-add_action( 'template_redirect', 'travelseen_redirect_been_seen_category' );
+add_action( 'template_redirect', 'travelseen_redirect_category_landing_pages' );
 
 /**
  * “View” row action on Categories list → live landing URL.
@@ -1264,8 +1396,8 @@ function travelseen_category_edit_view_link( $term, $taxonomy = 'category' ) {
 		return;
 	}
 
-	$label = travelseen_is_been_seen_term( $term )
-		? __( 'View Been & Seen page', 'travelseen' )
+	$label = travelseen_is_page_backed_category( $term )
+		? __( 'View page', 'travelseen' )
 		: __( 'View category', 'travelseen' );
 	?>
 	<a
@@ -1292,106 +1424,6 @@ function travelseen_category_edit_view_link( $term, $taxonomy = 'category' ) {
 	<?php
 }
 add_action( 'category_pre_edit_form', 'travelseen_category_edit_view_link', 10, 2 );
-
-/**
- * Term ID when editing a category in wp-admin (term.php / edit-tags.php).
- *
- * @return int
- */
-function travelseen_admin_editing_category_term_id() {
-	if ( ! is_admin() ) {
-		return 0;
-	}
-
-	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only admin screen context.
-	$taxonomy = isset( $_REQUEST['taxonomy'] ) ? sanitize_key( wp_unslash( (string) $_REQUEST['taxonomy'] ) ) : '';
-	$tag_id   = isset( $_REQUEST['tag_ID'] ) ? (int) $_REQUEST['tag_ID'] : 0;
-	// phpcs:enable
-
-	if ( $tag_id <= 0 ) {
-		return 0;
-	}
-
-	// Prefer explicit taxonomy=category; also allow when screen is the category term editor.
-	if ( '' !== $taxonomy && 'category' !== $taxonomy ) {
-		return 0;
-	}
-
-	if ( function_exists( 'get_current_screen' ) ) {
-		$screen = get_current_screen();
-		if ( $screen ) {
-			$is_category_screen = in_array( $screen->id, array( 'category', 'edit-category' ), true )
-				|| ( isset( $screen->taxonomy ) && 'category' === $screen->taxonomy );
-			if ( ! $is_category_screen && '' === $taxonomy ) {
-				return 0;
-			}
-		}
-	}
-
-	return $tag_id;
-}
-
-/**
- * Hide Category-hero + page_sections ACF when editing the Been & Seen category.
- *
- * @param array $groups Field groups.
- * @return array
- */
-function travelseen_hide_category_hero_on_been_seen( $groups ) {
-	if ( ! is_admin() || empty( $groups ) ) {
-		return $groups;
-	}
-
-	$term_id = travelseen_admin_editing_category_term_id();
-	if ( $term_id <= 0 ) {
-		return $groups;
-	}
-
-	$term = get_term( $term_id, 'category' );
-	if ( ! travelseen_is_been_seen_term( $term ) ) {
-		return $groups;
-	}
-
-	$hidden = array(
-		'group_travelseen_category',
-		'group_travelseen_page_sections',
-	);
-
-	return array_values(
-		array_filter(
-			$groups,
-			static function ( $group ) use ( $hidden ) {
-				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
-				return ! in_array( $key, $hidden, true );
-			}
-		)
-	);
-}
-add_filter( 'acf/get_field_groups', 'travelseen_hide_category_hero_on_been_seen' );
-
-/**
- * Belt-and-braces: hide individual Category-hero fields on Been & Seen.
- *
- * @param array|false $field Field config.
- * @return array|false
- */
-function travelseen_prepare_category_hero_field( $field ) {
-	$term_id = travelseen_admin_editing_category_term_id();
-	if ( $term_id <= 0 ) {
-		return $field;
-	}
-
-	$term = get_term( $term_id, 'category' );
-	if ( travelseen_is_been_seen_term( $term ) ) {
-		return false;
-	}
-
-	return $field;
-}
-add_filter( 'acf/prepare_field/key=field_ts_cat_hero_title', 'travelseen_prepare_category_hero_field' );
-add_filter( 'acf/prepare_field/key=field_ts_cat_hero_subtitle', 'travelseen_prepare_category_hero_field' );
-add_filter( 'acf/prepare_field/key=field_ts_cat_posts_heading', 'travelseen_prepare_category_hero_field' );
-add_filter( 'acf/prepare_field/key=field_ts_cat_posts_per_page', 'travelseen_prepare_category_hero_field' );
 
 /**
  * Whether a list of categories (layout field or post terms) includes Been & Seen.

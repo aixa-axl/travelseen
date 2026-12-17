@@ -2752,13 +2752,6 @@
                 "operator": "==",
                 "value": "post"
             }
-        ],
-        [
-            {
-                "param": "taxonomy",
-                "operator": "==",
-                "value": "category"
-            }
         ]
     ],
     "menu_order": 10,
@@ -2770,8 +2763,8 @@
         "the_content"
     ],
     "active": true,
-    "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
+    "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797513600
+    "modified": 1797517200
 }
