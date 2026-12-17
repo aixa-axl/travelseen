@@ -641,10 +641,11 @@ function travelseen_format_title( $title ) {
 /**
  * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
  *
- * @param int $post_id Post ID.
+ * @param int  $post_id            Post ID.
+ * @param bool $exclude_been_seen  When true, omit the Been & Seen term (logo covers it).
  * @return string
  */
-function travelseen_post_category_label( $post_id = 0 ) {
+function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = false ) {
 	$terms = get_the_category( $post_id );
 	if ( empty( $terms ) || is_wp_error( $terms ) ) {
 		return '';
@@ -652,7 +653,14 @@ function travelseen_post_category_label( $post_id = 0 ) {
 
 	$names = array();
 	foreach ( $terms as $term ) {
+		if ( $exclude_been_seen && travelseen_is_been_seen_term( $term ) ) {
+			continue;
+		}
 		$names[] = $term->name;
+	}
+
+	if ( ! $names ) {
+		return '';
 	}
 
 	return '— ' . implode( ', ', $names );

@@ -88,14 +88,14 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 			$feat_id             = $featured->ID;
 			$feat_url            = get_permalink( $feat_id );
 			$feat_title          = get_the_title( $feat_id );
-			$feat_cat            = travelseen_post_category_label( $feat_id );
+			$feat_been_seen_logo = travelseen_post_has_been_seen( $feat_id );
+			$feat_cat            = travelseen_post_category_label( $feat_id, $feat_been_seen_logo );
 			$feat_by             = travelseen_post_byline( $feat_id );
 			$feat_date           = get_the_date( 'F j, Y', $feat_id );
 			$feat_excerpt        = get_the_excerpt( $feat_id );
 			$feat_thumb          = get_post_thumbnail_id( $feat_id );
 			$feat_src            = $feat_thumb ? wp_get_attachment_image_url( $feat_thumb, 'large' ) : '';
 			$feat_alt            = $feat_thumb ? trim( (string) get_post_meta( $feat_thumb, '_wp_attachment_image_alt', true ) ) : '';
-			$feat_been_seen_logo = travelseen_post_has_been_seen( $feat_id );
 			if ( '' === $feat_alt ) {
 				$feat_alt = $feat_title;
 			}
@@ -115,7 +115,7 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 					</div>
 					<div class="ts-category-posts__featured-copy">
 						<div class="ts-category-posts__featured-top">
-							<?php if ( $feat_cat && ! $feat_been_seen_logo ) : ?>
+							<?php if ( $feat_cat ) : ?>
 								<p class="ts-category-posts__label"><?php echo esc_html( $feat_cat ); ?></p>
 							<?php endif; ?>
 							<h3 class="ts-category-posts__featured-title">
@@ -162,14 +162,14 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 					<?php
 					$post_id             = $post->ID;
 					$permalink           = get_permalink( $post_id );
-					$cat_label           = travelseen_post_category_label( $post_id );
+					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
+					$cat_label           = travelseen_post_category_label( $post_id, $show_been_seen_logo );
 					$byline              = travelseen_post_byline( $post_id );
 					$date                = get_the_date( 'F j, Y', $post_id );
 					$title               = get_the_title( $post_id );
 					$thumb_id            = get_post_thumbnail_id( $post_id );
 					$thumb_url           = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'travelseen-card' ) : '';
 					$thumb_alt           = $thumb_id ? trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ) : '';
-					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
 					if ( '' === $thumb_alt ) {
 						$thumb_alt = $title;
 					}
@@ -188,7 +188,7 @@ $been_seen_logo  = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 								<?php endif; ?>
 							</div>
 							<div class="ts-category-posts__card-copy">
-								<?php if ( $cat_label && ! $show_been_seen_logo ) : ?>
+								<?php if ( $cat_label ) : ?>
 									<p class="ts-category-posts__label"><?php echo esc_html( $cat_label ); ?></p>
 								<?php endif; ?>
 								<h3 class="ts-category-posts__card-title">
