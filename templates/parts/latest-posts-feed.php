@@ -2,7 +2,7 @@
 /**
  * Shared “latest articles” feed — featured story + card grid.
  *
- * Used by category archives and the Latest in… page layout.
+ * Used by category archives and the Category Posts page layout.
  * Expects: $heading (string), $posts (WP_Post[]). First post is featured.
  *
  * @package TravelSeen
@@ -29,6 +29,17 @@ $heading        = isset( $heading ) && is_string( $heading ) ? trim( $heading ) 
 $featured       = array_shift( $feed_posts );
 $rest           = $feed_posts;
 $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
+
+/**
+ * Strip leading em-dash from category labels (mark is drawn in CSS).
+ *
+ * @param string $label Label from travelseen_post_category_label().
+ * @return string
+ */
+$ts_cat_label_text = static function ( $label ) {
+	$label = is_string( $label ) ? trim( $label ) : '';
+	return preg_replace( '/^—\s*/u', '', $label );
+};
 ?>
 <section class="ts-category-posts bg-white text-primary" aria-label="<?php esc_attr_e( 'Latest articles', 'travelseen' ); ?>">
 	<div class="ts-category-posts__inner">
@@ -46,7 +57,7 @@ $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 			$feat_url            = get_permalink( $feat_id );
 			$feat_title          = get_the_title( $feat_id );
 			$feat_been_seen_logo = travelseen_post_has_been_seen( $feat_id );
-			$feat_cat            = travelseen_post_category_label( $feat_id, $feat_been_seen_logo );
+			$feat_cat            = $ts_cat_label_text( travelseen_post_category_label( $feat_id, $feat_been_seen_logo ) );
 			$feat_by             = travelseen_post_byline( $feat_id );
 			$feat_date           = get_the_date( 'F j, Y', $feat_id );
 			$feat_excerpt        = get_the_excerpt( $feat_id );
@@ -84,18 +95,19 @@ $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 						</div>
 						<?php if ( $feat_by || $feat_date || $feat_been_seen_logo ) : ?>
 							<div class="ts-category-posts__meta<?php echo $feat_been_seen_logo ? ' ts-category-posts__meta--with-logo' : ''; ?>">
-								<div class="ts-category-posts__meta-text">
+								<p class="ts-category-posts__meta-line m-0">
 									<?php if ( $feat_by ) : ?>
-										<p class="m-0"><?php echo esc_html( $feat_by ); ?></p>
+										<span><?php echo esc_html( $feat_by ); ?></span>
+									<?php endif; ?>
+									<?php if ( $feat_by && $feat_date ) : ?>
+										<span class="ts-category-posts__meta-sep" aria-hidden="true"></span>
 									<?php endif; ?>
 									<?php if ( $feat_date ) : ?>
-										<p class="m-0">
-											<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $feat_id ) ); ?>">
-												<?php echo esc_html( $feat_date ); ?>
-											</time>
-										</p>
+										<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $feat_id ) ); ?>">
+											<?php echo esc_html( $feat_date ); ?>
+										</time>
 									<?php endif; ?>
-								</div>
+								</p>
 								<?php if ( $feat_been_seen_logo ) : ?>
 									<img
 										class="ts-category-posts__been-seen-logo"
@@ -120,10 +132,11 @@ $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 					$post_id             = $post->ID;
 					$permalink           = get_permalink( $post_id );
 					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
-					$cat_label           = travelseen_post_category_label( $post_id, $show_been_seen_logo );
+					$cat_label           = $ts_cat_label_text( travelseen_post_category_label( $post_id, $show_been_seen_logo ) );
 					$byline              = travelseen_post_byline( $post_id );
 					$date                = get_the_date( 'F j, Y', $post_id );
 					$title               = get_the_title( $post_id );
+					$excerpt             = get_the_excerpt( $post_id );
 					$thumb_id            = get_post_thumbnail_id( $post_id );
 					$thumb_url           = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'travelseen-card' ) : '';
 					$thumb_alt           = $thumb_id ? trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ) : '';
@@ -151,20 +164,24 @@ $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 								<h3 class="ts-category-posts__card-title">
 									<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 								</h3>
+								<?php if ( $excerpt ) : ?>
+									<p class="ts-category-posts__card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
+								<?php endif; ?>
 								<?php if ( $byline || $date || $show_been_seen_logo ) : ?>
 									<div class="ts-category-posts__meta<?php echo $show_been_seen_logo ? ' ts-category-posts__meta--with-logo' : ''; ?>">
-										<div class="ts-category-posts__meta-text">
+										<p class="ts-category-posts__meta-line m-0">
 											<?php if ( $byline ) : ?>
-												<p class="m-0"><?php echo esc_html( $byline ); ?></p>
+												<span><?php echo esc_html( $byline ); ?></span>
+											<?php endif; ?>
+											<?php if ( $byline && $date ) : ?>
+												<span class="ts-category-posts__meta-sep" aria-hidden="true"></span>
 											<?php endif; ?>
 											<?php if ( $date ) : ?>
-												<p class="m-0">
-													<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_id ) ); ?>">
-														<?php echo esc_html( $date ); ?>
-													</time>
-												</p>
+												<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_id ) ); ?>">
+													<?php echo esc_html( $date ); ?>
+												</time>
 											<?php endif; ?>
-										</div>
+										</p>
 										<?php if ( $show_been_seen_logo ) : ?>
 											<img
 												class="ts-category-posts__been-seen-logo"

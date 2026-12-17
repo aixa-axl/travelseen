@@ -1024,6 +1024,8 @@
 
   /**
    * Category posts — “The latest in …” featured + grid.
+   * Mobile: featured copy above image; stacked cards + excerpts.
+   * Tablet: 2-col grid. Desktop: featured side-by-side + 3-col squares.
    */
   .ts-category-posts__inner {
     display: flex;
@@ -1056,15 +1058,23 @@
   .ts-category-posts__featured-link {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.25rem;
     color: inherit;
     text-decoration: none;
+  }
+
+  /* Mobile Figma: copy above the featured image */
+  .ts-category-posts__featured-copy {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .ts-category-posts__featured-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     background: rgba(12, 21, 53, 0.08);
   }
@@ -1083,12 +1093,6 @@
     transform: scale(1.02);
   }
 
-  .ts-category-posts__featured-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
   .ts-category-posts__featured-top {
     display: flex;
     flex-direction: column;
@@ -1096,12 +1100,26 @@
   }
 
   .ts-category-posts__label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
     font-family: Inter, system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 700;
-    line-height: 1.5;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
     color: #0c1535;
+  }
+
+  .ts-category-posts__label::before {
+    content: "";
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    background: #0c1535;
   }
 
   .ts-category-posts__featured-title {
@@ -1117,12 +1135,13 @@
     font-style: italic;
   }
 
-  .ts-category-posts__featured-excerpt {
+  .ts-category-posts__featured-excerpt,
+  .ts-category-posts__card-excerpt {
     margin: 0;
     font-family: Inter, system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.45;
     color: #0c1535;
   }
 
@@ -1130,7 +1149,7 @@
     font-family: Inter, system-ui, sans-serif;
     font-size: 0.75rem;
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.3;
     color: #6c738b;
   }
 
@@ -1141,9 +1160,14 @@
     gap: 0.75rem;
   }
 
-  .ts-category-posts__meta-text {
+  .ts-category-posts__meta-line {
     min-width: 0;
     flex: 1 1 auto;
+  }
+
+  .ts-category-posts__meta-sep::before {
+    content: "•";
+    margin: 0 0.35rem;
   }
 
   .ts-category-posts__been-seen-logo {
@@ -1155,7 +1179,7 @@
   .ts-category-posts__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.5rem 1.25rem;
+    gap: 2.5rem;
   }
 
   .ts-category-posts__card-link {
@@ -1169,7 +1193,7 @@
   .ts-category-posts__card-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     background: rgba(12, 21, 53, 0.08);
   }
@@ -1177,7 +1201,7 @@
   .ts-category-posts__card-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.35rem;
   }
 
   .ts-category-posts__card-title {
@@ -1185,7 +1209,7 @@
     font-family: IvyOra Display, Georgia, serif;
     font-size: 1.25rem;
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.15;
     color: #0c1535;
   }
 
@@ -1209,31 +1233,63 @@
       gap: 1.5rem;
     }
 
-    .ts-category-posts__featured-media {
-      flex: 1 1 0;
-      min-width: 0;
-      aspect-ratio: auto;
-      height: 22rem;
-    }
-
     .ts-category-posts__featured-copy {
+      order: 0;
       flex: 0 0 38%;
       max-width: 22rem;
       gap: 2.5rem;
       padding: 0 0.5rem;
     }
 
+    .ts-category-posts__featured-media {
+      order: 0;
+      flex: 1 1 0;
+      min-width: 0;
+      aspect-ratio: auto;
+      height: 22rem;
+    }
+
+    .ts-category-posts__label {
+      gap: 0;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ts-category-posts__label::before {
+      content: "—";
+      width: auto;
+      height: auto;
+      margin-right: 0.35rem;
+      background: none;
+    }
+
     .ts-category-posts__featured-title {
       font-size: 2rem;
+    }
+
+    .ts-category-posts__featured-excerpt {
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    /* Desktop/tablet cards: no excerpt (Figma) */
+    .ts-category-posts__card-excerpt {
+      display: none;
+    }
+
+    .ts-category-posts__meta {
+      font-size: 0.875rem;
+    }
+
+    .ts-category-posts__meta-sep::before {
+      content: "|";
     }
 
     .ts-category-posts__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2.5rem 1.25rem;
-    }
-
-    .ts-category-posts__meta {
-      font-size: 0.875rem;
     }
   }
 

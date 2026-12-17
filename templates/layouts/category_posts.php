@@ -1,0 +1,94 @@
+<?php
+/**
+ * Layout: Category Posts.
+ *
+ * Heading + featured story + card grid for a chosen category.
+ * Mobile: featured copy above image; stacked cards with excerpts.
+ * Desktop: featured side-by-side; 3-column square grid.
+ *
+ * Fields: heading, category, posts, posts_per_page.
+ *
+ * @package TravelSeen
+ */
+
+$heading        = get_sub_field( 'heading' );
+$category       = get_sub_field( 'category' );
+$selected       = get_sub_field( 'posts' );
+$posts_per_page = get_sub_field( 'posts_per_page' );
+
+$heading = is_string( $heading ) ? trim( $heading ) : '';
+
+$term = null;
+if ( $category instanceof WP_Term ) {
+	$term = $category;
+} elseif ( is_numeric( $category ) ) {
+	$maybe = get_term( (int) $category, 'category' );
+	if ( $maybe instanceof WP_Term && ! is_wp_error( $maybe ) ) {
+		$term = $maybe;
+	}
+}
+
+if ( '' === $heading && $term instanceof WP_Term ) {
+	/* translators: %s: category name */
+	$heading = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
+}
+
+$posts = array();
+
+if ( is_array( $selected ) && $selected ) {
+	foreach ( $selected as $post ) {
+		if ( $post instanceof WP_Post ) {
+			$posts[] = $post;
+		} elseif ( is_numeric( $post ) ) {
+			$obj = get_post( (int) $post );
+			if ( $obj instanceof WP_Post && 'publish' === $obj->post_status ) {
+				$posts[] = $obj;
+			}
+		}
+	}
+}
+
+if ( ! $posts ) {
+	// Empty / 0 / null → all posts in this category (WP uses -1).
+	if ( '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
+		$per_page = -1;
+	} else {
+		$per_page = (int) $posts_per_page;
+		if ( $per_page <= 0 ) {
+			$per_page = -1;
+		}
+	}
+
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $per_page,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	if ( $term instanceof WP_Term ) {
+		$query_args['cat'] = (int) $term->term_id;
+	}
+
+	// Latest from Jen posts only appear on Jenside Track.
+	if ( ! travelseen_is_latest_from_jen_term( $term ) ) {
+		$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+	}
+
+	$query = new WP_Query( $query_args );
+	foreach ( $query->posts as $post ) {
+		if ( $post instanceof WP_Post ) {
+			$posts[] = $post;
+		}
+	}
+	wp_reset_postdata();
+}
+
+if ( ! $posts ) {
+	return;
+}
+
+include TRAVELSEEN_DIR . '/templates/parts/latest-posts-feed.php';
