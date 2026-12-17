@@ -2,8 +2,9 @@
 /**
  * Category archive — Category-hero.
  *
- * Navy band with category title + description. Header overlays this section.
- * Title = category name. Subtitle = category description (*asterisks* → italic).
+ * Navy band with category title + subtitle. Header overlays this section.
+ * ACF (Category hero): cat_hero_title, cat_hero_subtitle.
+ * Fallbacks: category name, then category description (*asterisks* → italic).
  *
  * @package TravelSeen
  */
@@ -13,10 +14,27 @@ if ( ! ( $term instanceof WP_Term ) ) {
 	return;
 }
 
-$title = $term->name;
-$subtitle = is_string( $term->description ) ? trim( $term->description ) : '';
-// Strip tags from description — editors use *asterisks* for italic, not HTML.
-$subtitle = wp_strip_all_tags( $subtitle );
+$term_id = (int) $term->term_id;
+$acf_id  = 'category_' . $term_id;
+
+$title    = '';
+$subtitle = '';
+
+if ( function_exists( 'get_field' ) ) {
+	$title    = get_field( 'cat_hero_title', $acf_id );
+	$subtitle = get_field( 'cat_hero_subtitle', $acf_id );
+}
+
+$title    = is_string( $title ) ? trim( $title ) : '';
+$subtitle = is_string( $subtitle ) ? trim( $subtitle ) : '';
+
+if ( '' === $title ) {
+	$title = $term->name;
+}
+
+if ( '' === $subtitle ) {
+	$subtitle = is_string( $term->description ) ? trim( wp_strip_all_tags( $term->description ) ) : '';
+}
 
 if ( '' === $title && '' === $subtitle ) {
 	return;

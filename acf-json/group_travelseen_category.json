@@ -1,0 +1,66 @@
+{
+    "key": "group_travelseen_category",
+    "title": "Category hero",
+    "fields": [
+        {
+            "key": "field_ts_cat_hero_title",
+            "label": "Hero title override",
+            "name": "cat_hero_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Leave blank to use the category name. Shown large and italic in the Category-hero.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Destinations",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_cat_hero_subtitle",
+            "label": "Hero subtitle",
+            "name": "cat_hero_subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tagline under the title. Wrap italic words in *asterisks*, e.g. The places *worth* discovering. Leave blank to fall back to the category description.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "The places *worth* discovering",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "category"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Category-hero fields on Posts → Categories.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1765965600
+}
