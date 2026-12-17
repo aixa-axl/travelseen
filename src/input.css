@@ -330,6 +330,201 @@
   }
 
   /**
+   * Why Travel Seen — navy band, white panel, image + copy.
+   * Mobile/tablet: stacked image above centered copy.
+   * Desktop: 50/50 image left, copy right (body in 2 columns).
+   */
+  .ts-why-ts__shell {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.5rem; /* equal inset on mobile */
+  }
+
+  .ts-why-ts__panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .ts-why-ts__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: rgba(12, 21, 53, 0.08);
+  }
+
+  .ts-why-ts__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ts-why-ts__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    padding: 1.75rem 1.25rem 2rem;
+    text-align: center;
+    color: #0c1535;
+  }
+
+  .ts-why-ts__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .ts-why-ts__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #0c1535;
+  }
+
+  .ts-why-ts__heading em {
+    font-style: italic;
+  }
+
+  .ts-why-ts__subtitle {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.35;
+    color: #0c1535;
+  }
+
+  .ts-why-ts__subtitle em {
+    font-style: italic;
+  }
+
+  .ts-why-ts__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 28rem;
+    text-align: left;
+  }
+
+  .ts-why-ts__text > p {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #0c1535;
+  }
+
+  @media (min-width: 768px) {
+    .ts-why-ts__shell {
+      padding: 2rem 1.25rem;
+    }
+
+    .ts-why-ts__media {
+      aspect-ratio: 16 / 11;
+    }
+
+    .ts-why-ts__copy {
+      gap: 1.5rem;
+      padding: 2.5rem 2rem 3rem;
+    }
+
+    .ts-why-ts__heading {
+      font-size: 2.25rem;
+    }
+
+    .ts-why-ts__subtitle {
+      font-size: 1.125rem;
+      max-width: 28rem;
+    }
+
+    .ts-why-ts__text {
+      max-width: 36rem;
+      gap: 1.15rem;
+    }
+
+    .ts-why-ts__text > p {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-why-ts__shell {
+      padding: 2.5rem 1.25rem;
+    }
+
+    .ts-why-ts__panel {
+      flex-direction: row;
+      align-items: stretch;
+      min-height: 36rem;
+    }
+
+    .ts-why-ts__media {
+      flex: 0 0 50%;
+      width: 50%;
+      aspect-ratio: auto;
+      min-height: 100%;
+      align-self: stretch;
+    }
+
+    .ts-why-ts__copy {
+      flex: 1 1 50%;
+      align-items: stretch;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3.5rem 3rem;
+      text-align: left;
+    }
+
+    .ts-why-ts__header {
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .ts-why-ts__heading {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .ts-why-ts__subtitle {
+      font-size: 1.25rem;
+      max-width: none;
+    }
+
+    .ts-why-ts__text {
+      display: block;
+      max-width: none;
+      column-count: 2;
+      column-gap: 1.75rem;
+    }
+
+    .ts-why-ts__text > p {
+      margin: 0 0 1em;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      break-inside: auto;
+    }
+
+    .ts-why-ts__text > p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /**
    * Who we'd love to work with — heading + ruled list.
    * Mobile/tablet: stacked. Desktop: heading left, list right.
    */

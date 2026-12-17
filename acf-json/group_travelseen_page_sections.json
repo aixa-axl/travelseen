@@ -699,6 +699,94 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_why_travel_seen": {
+                    "key": "layout_ts_why_travel_seen",
+                    "name": "why_travel_seen",
+                    "label": "Why Travel Seen",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_why_ts_image",
+                            "label": "Image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Left on desktop; above the copy on mobile/tablet.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ts_why_ts_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Why TravelSeen?",
+                            "maxlength": "",
+                            "placeholder": "Why TravelSeen?",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_why_ts_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown in italic. Wrap extra emphasis in *asterisks* if needed.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Travel expertise. An editorial mindset. A fresh perspective.",
+                            "maxlength": "",
+                            "placeholder": "Travel expertise. An editorial mindset. A fresh perspective.",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_why_ts_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Separate paragraphs with a blank line. On desktop the body flows in two columns.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "As part of the Travel Seen Group, we combine genuine travel industry expertise with a contemporary approach to media, content and storytelling.\n\nWe understand travel, but we're equally interested in the lifestyle that surrounds it \u2014 from fashion, food and wellness to sport, culture and extraordinary experiences.\n\nWe believe the best partnerships are those that feel natural to our audience, and we take a collaborative, creative approach to bringing them to life.",
+                            "maxlength": "",
+                            "rows": 8,
+                            "placeholder": "",
+                            "new_lines": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -2581,5 +2669,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797507000
+    "modified": 1797510000
 }
