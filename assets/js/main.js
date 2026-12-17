@@ -214,13 +214,53 @@
    * 3) Move Submit next to email so desktop matches Figma
    */
   const enhanceNewsletterCreateSend = function () {
-    document.querySelectorAll('.ts-newsletter-embed .js-cm-form').forEach(function (form) {
+    const findNameInput = function (form, kind) {
+      const byData = form.querySelector(
+        kind === 'first' ? '[data-ts-cm-first]' : '[data-ts-cm-last]'
+      );
+      if (byData) {
+        return byData;
+      }
+
+      const needle = kind === 'first' ? /first\s*name/i : /last\s*name/i;
+      const inputs = Array.prototype.slice.call(
+        form.querySelectorAll('input[type="text"], input:not([type])')
+      );
+      for (let i = 0; i < inputs.length; i += 1) {
+        const input = inputs[i];
+        const id = input.id || '';
+        const nameAttr = input.getAttribute('name') || '';
+        const placeholder = input.getAttribute('placeholder') || '';
+        let labelText = '';
+        if (id) {
+          const label = form.querySelector('label[for="' + id + '"]');
+          if (label) {
+            labelText = label.textContent || '';
+          }
+        }
+        if (!labelText) {
+          const wrap = input.closest('.ff-el-group, .form-group, div');
+          const wrapLabel = wrap ? wrap.querySelector('label') : null;
+          labelText = wrapLabel ? wrapLabel.textContent || '' : '';
+        }
+        if (needle.test(labelText) || needle.test(placeholder) || needle.test(nameAttr)) {
+          return input;
+        }
+      }
+      return null;
+    };
+
+    const fieldBlock = function (input) {
+      return input.closest('.ff-el-group, .form-group') || input.parentElement;
+    };
+
+    document.querySelectorAll('.ts-newsletter-embed .js-cm-form, .ts-newsletter-embed form').forEach(function (form) {
       if (form.getAttribute('data-ts-cm-enhanced') === '1') {
         return;
       }
 
-      const first = form.querySelector('[data-ts-cm-first]');
-      const last = form.querySelector('[data-ts-cm-last]');
+      const first = findNameInput(form, 'first');
+      const last = findNameInput(form, 'last');
       const name = form.querySelector('input[name="cm-name"]');
 
       if (first && last && name) {
@@ -239,10 +279,10 @@
         syncName();
       }
 
-      // Side-by-side First / Last for Stay inspired + Weekly desktop.
+      // Side-by-side First / Last (Stay inspired desktop + Weekly).
       if (first && last) {
-        const firstBlock = first.closest('.ff-el-group, .form-group') || first.parentElement;
-        const lastBlock = last.closest('.ff-el-group, .form-group') || last.parentElement;
+        const firstBlock = fieldBlock(first);
+        const lastBlock = fieldBlock(last);
         if (
           firstBlock &&
           lastBlock &&
@@ -259,26 +299,37 @@
       }
 
       const email = form.querySelector('input[type="email"]');
-      const button = form.querySelector('button[type="submit"]');
+      const button = form.querySelector('button[type="submit"], input[type="submit"]');
       if (!email || !button) {
         form.setAttribute('data-ts-cm-enhanced', '1');
         return;
       }
 
-      const emailBlock = email.parentElement;
-      if (!emailBlock || emailBlock.contains(button)) {
+      // Already joined.
+      if (button.parentElement && button.parentElement.classList.contains('ts-cm-email-row__fields')) {
         form.setAttribute('data-ts-cm-enhanced', '1');
         return;
       }
 
-      const label = emailBlock.querySelector('label');
+      const emailBlock = email.parentElement;
+      if (!emailBlock) {
+        form.setAttribute('data-ts-cm-enhanced', '1');
+        return;
+      }
+
+      const label =
+        (email.id ? form.querySelector('label[for="' + email.id + '"]') : null) ||
+        emailBlock.querySelector('label') ||
+        (emailBlock.parentElement ? emailBlock.parentElement.querySelector(':scope > label') : null);
+
       const row = document.createElement('div');
       row.className = 'ts-cm-email-row';
 
       const fields = document.createElement('div');
       fields.className = 'ts-cm-email-row__fields';
 
-      emailBlock.parentNode.insertBefore(row, emailBlock);
+      const insertBeforeNode = fieldBlock(email) || emailBlock;
+      insertBeforeNode.parentNode.insertBefore(row, insertBeforeNode);
 
       if (label) {
         row.appendChild(label);
@@ -287,7 +338,19 @@
       fields.appendChild(email);
       fields.appendChild(button);
       row.appendChild(fields);
-      emailBlock.remove();
+
+      // Remove emptied wrappers (label/input shells left behind).
+      if (emailBlock !== fields && emailBlock.parentNode && !emailBlock.querySelector('input, button, textarea, select')) {
+        emailBlock.remove();
+      }
+      if (
+        insertBeforeNode !== row &&
+        insertBeforeNode !== fields &&
+        insertBeforeNode.parentNode &&
+        !insertBeforeNode.querySelector('input, button, textarea, select')
+      ) {
+        insertBeforeNode.remove();
+      }
 
       form.setAttribute('data-ts-cm-enhanced', '1');
     });

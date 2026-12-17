@@ -4145,11 +4145,6 @@
   white-space: nowrap;
 }
 
-/* Stay inspired: name fields stack on mobile */
-.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-name-row {
-  grid-template-columns: 1fr;
-}
-
 /* Stay inspired Subscribe always outlined white on navy */
 .ts-newsletter--stay-inspired .ts-newsletter-embed button[type="submit"],
 .ts-newsletter--stay-inspired .ts-newsletter-embed input[type="submit"],
@@ -4164,10 +4159,31 @@
   background-color: #fff;
 }
 
-@media (min-width: 640px) {
-  .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-name-row {
-    grid-template-columns: 1fr 1fr;
-  }
+/* Mobile Stay inspired: stack First / Last and Email / Subscribe */
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-name-row {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields {
+  flex-direction: column;
+  border: 0;
+  background: transparent;
+  gap: 0.75rem;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
+  border: 1px solid #6c738b !important;
+  background: #fff !important;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+  width: 100% !important;
+}
+
+.ts-newsletter--stay-inspired .ts-newsletter-privacy--stay {
+  text-align: left;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -4191,14 +4207,20 @@
   }
 }
 
-@media (min-width: 1280px) {
+/**
+ * Stay inspired desktop form (matches Figma crop):
+ * Row 1: First name | Last name
+ * Row 2: Email + Subscribe joined
+ * Then privacy note
+ */
+@media (min-width: 1024px) {
   .ts-newsletter-shell--stay {
-    min-height: 39.5rem; /* ~632 */
+    min-height: 39.5rem;
     padding: 4rem 5rem;
   }
 
   .ts-newsletter-card--stay {
-    max-width: 30rem; /* centred card ~ middle third */
+    max-width: 30rem;
     padding: 2.25rem 2rem 2rem;
     gap: 1.75rem;
   }
@@ -4212,21 +4234,45 @@
     line-height: 1.4;
   }
 
-  /* Desktop: email + Subscribe joined with white outline button */
+  .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row {
+    width: 100%;
+  }
+
   .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields {
-    border: 1px solid #6c738b;
-    background: #fff;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    gap: 0;
   }
 
   .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
-    border: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 42px;
+    border: 1px solid #6c738b !important;
+    border-right: 0 !important;
+    background: #fff !important;
   }
 
   .ts-newsletter--stay-inspired .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
-    width: auto;
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: 8.5rem;
+    min-height: 42px;
+    margin: 0 !important;
     border: 1px solid #fff !important;
-    border-left: 1px solid #fff !important;
     background: #0c1535 !important;
     color: #fff !important;
+    padding: 0.5rem 0.85rem !important;
   }
 }
