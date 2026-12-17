@@ -537,7 +537,7 @@
 
   /**
    * Start a conversation — full-bleed bg + centered navy card.
-   * Title/text top; eyebrow + link bottom. Desktop card: 524px.
+   * Title/text top; eyebrow + link bottom. Desktop card: 556×388.
    */
   .ts-wwu-cta {
     position: relative;
@@ -678,12 +678,12 @@
     }
 
     .ts-wwu-cta__card {
-      width: 36rem;
-      max-width: 36rem;
-      height: 524px;
-      min-height: 524px;
-      max-height: 524px;
-      padding: 3rem 3.25rem;
+      width: 556px;
+      max-width: 556px;
+      height: 388px;
+      min-height: 388px;
+      max-height: 388px;
+      padding: 2.5rem 2.75rem;
       gap: 0;
     }
 

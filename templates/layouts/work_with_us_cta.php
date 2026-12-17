@@ -4,7 +4,7 @@
  *
  * Full-bleed background with a centered navy card.
  * Title + text at the top; eyebrow + link at the bottom.
- * Desktop card height: 524px.
+ * Desktop card: 556×388.
  *
  * Fields: background, heading, text, eyebrow, link.
  *
