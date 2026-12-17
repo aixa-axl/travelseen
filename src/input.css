@@ -1584,6 +1584,10 @@
     margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
+    /* Instagram portrait crop (official 3:4). */
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
@@ -1593,11 +1597,13 @@
   .ts-travel-truths__feed #sb_instagram .sbi_item a,
   .ts-travel-truths__feed .sbi_item a {
     display: block !important;
+    position: relative !important;
     width: 100% !important;
     height: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     background: transparent !important;
+    overflow: hidden !important;
   }
 
   .ts-travel-truths__feed #sb_instagram .sbi_photo img,
@@ -1606,11 +1612,8 @@
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
+    object-position: center !important;
     display: block !important;
-  }
-
-  .ts-travel-truths__feed #sb_instagram .sbi_item {
-    aspect-ratio: 342 / 516;
   }
 
   @media (min-width: 768px) {
@@ -1620,6 +1623,7 @@
     .ts-travel-truths__feed #sb_instagram .sbi_items_wrap {
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      height: auto !important;
       overflow: visible !important;
       scroll-snap-type: none;
     }
@@ -1629,26 +1633,20 @@
       flex: none !important;
       width: auto !important;
       scroll-snap-align: unset;
-      aspect-ratio: 269 / 367;
+      aspect-ratio: 3 / 4 !important;
     }
   }
 
   @media (min-width: 1280px) {
     .ts-travel-truths__feed {
-      align-self: stretch;
-      min-height: 367px;
+      align-self: center;
     }
 
-    .ts-travel-truths__feed #sbi_images,
-    .ts-travel-truths__feed .sbi_images,
-    .ts-travel-truths__feed #sb_instagram .sbi_items_wrap {
-      min-height: 367px;
-    }
-
-    .ts-travel-truths__feed #sb_instagram .sbi_item {
-      aspect-ratio: auto;
-      height: 100%;
-      min-height: 367px;
+    .ts-travel-truths__feed #sb_instagram .sbi_item,
+    .ts-travel-truths__feed .sbi_item {
+      aspect-ratio: 3 / 4 !important;
+      height: auto !important;
+      min-height: 0 !important;
     }
   }
 
