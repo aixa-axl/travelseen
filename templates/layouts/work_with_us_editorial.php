@@ -2,11 +2,11 @@
 /**
  * Layout: Work with us editorial showcase.
  *
- * Navy band with eyebrow + heading and a phone-mockup carousel.
- * Desktop: title left, phones right (slight overlap, left on top).
- * Mobile/tablet: centered title, horizontal scroll phones.
+ * Navy band. Desktop: white title card left + composite phone-strip slides.
+ * Mobile/tablet: centered white title, full-width slides, segment pager.
  *
- * Fields: eyebrow, heading, phones (repeater → image).
+ * Fields: eyebrow, heading, phones (repeater → image). Each image should
+ * show the full 3-phone strip for that slide.
  *
  * @package TravelSeen
  */
@@ -62,21 +62,18 @@ $slide_count = count( $slides );
 
 		<?php if ( $slides ) : ?>
 			<div class="ts-wwu-editorial__showcase">
-				<div
-					class="ts-wwu-editorial__track"
-					data-wwu-phones-track
-					role="list"
-				>
+				<div class="ts-wwu-editorial__viewport" data-wwu-phones-track>
 					<?php foreach ( $slides as $index => $slide ) : ?>
 						<figure
-							class="ts-wwu-editorial__phone"
-							role="listitem"
-							style="--ts-phone-z: <?php echo esc_attr( (string) ( $slide_count - $index ) ); ?>"
+							class="ts-wwu-editorial__slide<?php echo 0 === $index ? ' is-active' : ''; ?>"
+							data-wwu-phones-slide
+							data-index="<?php echo esc_attr( (string) $index ); ?>"
+							<?php echo 0 === $index ? '' : ' hidden'; ?>
 						>
 							<img
 								src="<?php echo esc_url( $slide['url'] ); ?>"
 								alt="<?php echo esc_attr( $slide['alt'] ); ?>"
-								class="ts-wwu-editorial__phone-img"
+								class="ts-wwu-editorial__slide-img"
 								loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"
 								decoding="async"
 							/>
@@ -88,7 +85,7 @@ $slide_count = count( $slides );
 					<div
 						class="ts-wwu-editorial__pager"
 						role="tablist"
-						aria-label="<?php esc_attr_e( 'Phone examples', 'travelseen' ); ?>"
+						aria-label="<?php esc_attr_e( 'Editorial examples', 'travelseen' ); ?>"
 						data-wwu-phones-pager
 					>
 						<?php for ( $i = 0; $i < $slide_count; $i++ ) : ?>

@@ -579,11 +579,11 @@
                         },
                         {
                             "key": "field_ts_wwu_ed_phones",
-                            "label": "Phone mockups",
+                            "label": "Slides",
                             "name": "phones",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Upload phone-frame screenshots. Order left \u2192 right. On mobile/tablet they scroll; pagination matches the count.",
+                            "instructions": "Each slide is one image of the full 3-phone strip (as in Figma). Add one row per carousel slide; pagination matches the count.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -596,7 +596,7 @@
                             "min": 0,
                             "max": 0,
                             "collapsed": "field_ts_wwu_ed_phone_image",
-                            "button_label": "Add phone",
+                            "button_label": "Add slide",
                             "rows_per_page": 20,
                             "sub_fields": [
                                 {
@@ -605,7 +605,7 @@
                                     "name": "image",
                                     "aria-label": "",
                                     "type": "image",
-                                    "instructions": "Full phone mockup image (include device chrome if needed).",
+                                    "instructions": "Composite image showing the three phone mockups for this slide.",
                                     "required": 1,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -2506,5 +2506,5 @@
     "description": "Flexible layouts shared by pages, diary posts, and category archives (e.g. Newsletter).",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797505000
+    "modified": 1797506000
 }

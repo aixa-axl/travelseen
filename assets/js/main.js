@@ -328,20 +328,32 @@
   });
 
   /**
-   * Work with us editorial — phone mockup carousel + segment pager.
+   * Work with us editorial — composite slide carousel + segment pager.
    */
   document.querySelectorAll('[data-wwu-phones]').forEach(function (root) {
-    const track = root.querySelector('[data-wwu-phones-track]');
+    const slides = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-slide]'));
     const dots = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-dot]'));
-    const items = track
-      ? Array.prototype.slice.call(track.querySelectorAll('.ts-wwu-editorial__phone'))
-      : [];
 
-    if (!track || dots.length < 2 || items.length < 2) {
+    if (slides.length < 2 || dots.length < 2) {
       return;
     }
 
-    const setActive = function (index) {
+    let index = 0;
+    let touchStartX = 0;
+
+    const show = function (next) {
+      index = ((next % slides.length) + slides.length) % slides.length;
+
+      slides.forEach(function (slide, i) {
+        const active = i === index;
+        slide.classList.toggle('is-active', active);
+        if (active) {
+          slide.removeAttribute('hidden');
+        } else {
+          slide.setAttribute('hidden', '');
+        }
+      });
+
       dots.forEach(function (dot, i) {
         const active = i === index;
         dot.classList.toggle('is-active', active);
@@ -349,36 +361,38 @@
       });
     };
 
-    const syncFromScroll = function () {
-      const scrollLeft = track.scrollLeft;
-      let nearest = 0;
-      let nearestDist = Infinity;
-
-      items.forEach(function (item, i) {
-        const dist = Math.abs(item.offsetLeft - scrollLeft);
-        if (dist < nearestDist) {
-          nearestDist = dist;
-          nearest = i;
-        }
-      });
-
-      setActive(nearest);
-    };
-
-    track.addEventListener('scroll', syncFromScroll, { passive: true });
-    window.addEventListener('resize', syncFromScroll);
-
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
         const i = parseInt(dot.getAttribute('data-index') || '0', 10);
-        const target = items[i];
-        if (!target) {
-          return;
-        }
-        track.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
-        setActive(i);
+        show(i);
       });
     });
+
+    root.addEventListener(
+      'touchstart',
+      function (event) {
+        if (!event.changedTouches || !event.changedTouches[0]) {
+          return;
+        }
+        touchStartX = event.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    root.addEventListener(
+      'touchend',
+      function (event) {
+        if (!event.changedTouches || !event.changedTouches[0]) {
+          return;
+        }
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) < 40) {
+          return;
+        }
+        show(index + (dx < 0 ? 1 : -1));
+      },
+      { passive: true }
+    );
   });
 
   /**
