@@ -955,6 +955,33 @@ function travelseen_get_been_seen_page() {
 }
 
 /**
+ * Public URL for a category landing (archive, or Been & Seen page).
+ *
+ * @param WP_Term|int $term Term object or ID.
+ * @return string Empty when unavailable.
+ */
+function travelseen_get_category_view_url( $term ) {
+	if ( is_numeric( $term ) ) {
+		$term = get_term( (int) $term, 'category' );
+	}
+	if ( ! ( $term instanceof WP_Term ) || is_wp_error( $term ) ) {
+		return '';
+	}
+
+	if ( travelseen_is_been_seen_term( $term ) ) {
+		$page = travelseen_get_been_seen_page();
+		if ( $page instanceof WP_Post ) {
+			$url = get_permalink( $page );
+			return $url ? (string) $url : '';
+		}
+		return '';
+	}
+
+	$link = get_term_link( $term );
+	return ( ! is_wp_error( $link ) && $link ) ? (string) $link : '';
+}
+
+/**
  * Redirect Been & Seen category archive to its dedicated page.
  */
 function travelseen_redirect_been_seen_category() {
@@ -981,6 +1008,65 @@ function travelseen_redirect_been_seen_category() {
 	exit;
 }
 add_action( 'template_redirect', 'travelseen_redirect_been_seen_category' );
+
+/**
+ * “View” row action on Categories list → live landing URL.
+ *
+ * @param array   $actions Row actions.
+ * @param WP_Term $term    Term.
+ * @return array
+ */
+function travelseen_category_row_view_action( $actions, $term ) {
+	if ( ! ( $term instanceof WP_Term ) || 'category' !== $term->taxonomy ) {
+		return $actions;
+	}
+
+	$url = travelseen_get_category_view_url( $term );
+	if ( '' === $url ) {
+		unset( $actions['view'] );
+		return $actions;
+	}
+
+	$actions['view'] = sprintf(
+		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+		esc_url( $url ),
+		esc_html__( 'View', 'travelseen' )
+	);
+
+	return $actions;
+}
+add_filter( 'category_row_actions', 'travelseen_category_row_view_action', 10, 2 );
+
+/**
+ * “View category” button on the category edit screen.
+ *
+ * @param WP_Term $term Term being edited.
+ */
+function travelseen_category_edit_view_link( $term ) {
+	if ( ! ( $term instanceof WP_Term ) || 'category' !== $term->taxonomy ) {
+		return;
+	}
+
+	$url = travelseen_get_category_view_url( $term );
+	if ( '' === $url ) {
+		return;
+	}
+
+	$label = travelseen_is_been_seen_term( $term )
+		? __( 'View Been & Seen page', 'travelseen' )
+		: __( 'View category', 'travelseen' );
+	?>
+	<div class="ts-category-view-link" style="margin:12px 0 16px;">
+		<a
+			class="button button-secondary"
+			href="<?php echo esc_url( $url ); ?>"
+			target="_blank"
+			rel="noopener noreferrer"
+		><?php echo esc_html( $label ); ?></a>
+	</div>
+	<?php
+}
+add_action( 'category_edit_form_top', 'travelseen_category_edit_view_link' );
 
 /**
  * Term ID when editing a category in wp-admin (term.php / edit-tags.php).
