@@ -1021,7 +1021,7 @@ function travelseen_admin_editing_category_term_id() {
 }
 
 /**
- * Hide Category-hero ACF fields when editing the Been & Seen category.
+ * Hide Category-hero + page_sections ACF when editing the Been & Seen category.
  *
  * @param array $groups Field groups.
  * @return array
@@ -1041,12 +1041,17 @@ function travelseen_hide_category_hero_on_been_seen( $groups ) {
 		return $groups;
 	}
 
+	$hidden = array(
+		'group_travelseen_category',
+		'group_travelseen_page_sections',
+	);
+
 	return array_values(
 		array_filter(
 			$groups,
-			static function ( $group ) {
+			static function ( $group ) use ( $hidden ) {
 				$key = isset( $group['key'] ) ? (string) $group['key'] : '';
-				return 'group_travelseen_category' !== $key;
+				return ! in_array( $key, $hidden, true );
 			}
 		)
 	);
