@@ -1377,6 +1377,178 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_ts_travel_dna": {
+                    "key": "layout_ts_travel_dna",
+                    "name": "travel_dna",
+                    "label": "Travel is in our DNA",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_travel_dna_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Travel is in our *DNA*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Travel is in our *DNA*",
+                            "maxlength": "",
+                            "placeholder": "Travel is in our *DNA*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_travel_dna_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Separate paragraphs with a blank line.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "What makes Travel Seen different is the depth of travel expertise behind us.\n\nWe're part of Travel Seen Group, a growing collection of established specialist travel businesses. This gives us access to decades of experience, exceptional industry relationships and genuine insider knowledge.\n\nAnd when inspiration turns into plans, we know just the people to help.",
+                            "maxlength": "",
+                            "rows": 8,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_travel_dna_specialists_heading",
+                            "label": "Specialists heading",
+                            "name": "specialists_heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wrap italic words in *asterisks*, e.g. Meet our *travel specialists*",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Meet our *travel specialists*",
+                            "maxlength": "",
+                            "placeholder": "Meet our *travel specialists*",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_travel_dna_specialists",
+                            "label": "Specialists",
+                            "name": "specialists",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Brand / specialist cards. Desktop shows two across; mobile stacks.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_ts_travel_dna_spec_title",
+                            "button_label": "Add specialist",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ts_travel_dna_spec_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_ts_travel_dna_specialists"
+                                },
+                                {
+                                    "key": "field_ts_travel_dna_spec_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "60",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Oxford Ski Company",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_travel_dna_specialists"
+                                },
+                                {
+                                    "key": "field_ts_travel_dna_spec_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "rows": 3,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_ts_travel_dna_specialists"
+                                },
+                                {
+                                    "key": "field_ts_travel_dna_spec_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "CTA under the text, e.g. Discover Oxford Ski Company \u2192",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_ts_travel_dna_specialists"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_ts_jenside_intro": {
                     "key": "layout_ts_jenside_intro",
                     "name": "jenside_intro",
@@ -3252,5 +3424,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797529000
+    "modified": 1797530000
 }

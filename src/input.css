@@ -2070,6 +2070,252 @@
     }
   }
 
+  /**
+   * Travel is in our DNA — ice band, intro copy + specialist brand cards.
+   * Mobile: stacked. Tablet+: two-up cards.
+   */
+  .ts-travel-dna {
+    width: 100%;
+    background: #f1fafd;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem; /* 40 */
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem; /* 40 / 24 */
+  }
+
+  .ts-travel-dna__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem; /* 8 */
+    width: 100%;
+    text-align: center;
+  }
+
+  .ts-travel-dna__heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.4375rem; /* 23 */
+    font-weight: 400;
+    line-height: 1;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__heading em {
+    font-style: italic;
+  }
+
+  .ts-travel-dna__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .ts-travel-dna__copy > p {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem; /* 14 */
+    font-weight: 400;
+    line-height: 1.5;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__specialists {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; /* 16 */
+    width: 100%;
+  }
+
+  .ts-travel-dna__specialists-heading {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.375rem; /* 22 */
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__specialists-heading em {
+    font-style: italic;
+  }
+
+  .ts-travel-dna__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* 8 */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ts-travel-dna__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .ts-travel-dna__media {
+    position: relative;
+    width: 100%;
+    height: 15.625rem; /* ~250 */
+    overflow: hidden;
+    background: rgba(12, 21, 53, 0.06);
+  }
+
+  .ts-travel-dna__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ts-travel-dna__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem; /* 8 */
+    width: 100%;
+    padding: 0.5rem; /* 8 */
+  }
+
+  .ts-travel-dna__card-title {
+    margin: 0;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.375rem; /* 22 */
+    font-weight: 400;
+    line-height: 1.2;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__card-title em {
+    font-style: italic;
+  }
+
+  .ts-travel-dna__card-text {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem; /* 12 */
+    font-weight: 400;
+    line-height: 1.5;
+    color: #0c1535;
+  }
+
+  .ts-travel-dna__card-link {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem; /* 14 */
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0c1535;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .ts-travel-dna__card-link:hover {
+    opacity: 0.7;
+  }
+
+  @media (min-width: 768px) {
+    .ts-travel-dna__inner {
+      gap: 3rem;
+      padding: 4rem 2rem;
+    }
+
+    .ts-travel-dna__intro {
+      gap: 1.5rem;
+      max-width: 49rem; /* 784 */
+    }
+
+    .ts-travel-dna__heading {
+      font-size: 2rem;
+    }
+
+    .ts-travel-dna__copy > p {
+      font-size: 1rem; /* 16 */
+    }
+
+    .ts-travel-dna__specialists {
+      gap: 1.5rem;
+      max-width: 57.625rem; /* 922 */
+    }
+
+    .ts-travel-dna__specialists-heading {
+      font-size: 1.75rem;
+    }
+
+    .ts-travel-dna__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem; /* 24 */
+      align-items: stretch;
+    }
+
+    .ts-travel-dna__card {
+      height: 100%;
+    }
+
+    .ts-travel-dna__media {
+      height: auto;
+      aspect-ratio: 449 / 328;
+      flex: 0 0 auto;
+    }
+
+    .ts-travel-dna__body {
+      flex: 1 1 auto;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 13rem; /* ~208 of 241 content band */
+      padding: 1.5rem; /* 24 */
+    }
+
+    .ts-travel-dna__card-title {
+      font-size: 2rem; /* 32–36 */
+      line-height: 1;
+    }
+
+    .ts-travel-dna__card-text {
+      font-size: 0.875rem; /* 14 */
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-travel-dna__inner {
+      gap: 5rem; /* 80 */
+      padding: 5rem 7.5rem; /* 80 / 120 */
+    }
+
+    .ts-travel-dna__heading {
+      font-size: 2.25rem; /* 36 */
+    }
+
+    .ts-travel-dna__specialists-heading {
+      font-size: 2rem; /* 32 */
+    }
+
+    .ts-travel-dna__card-title {
+      font-size: 2.25rem; /* 36 */
+    }
+
+    .ts-travel-dna__body {
+      min-height: 15.0625rem; /* 241 */
+    }
+  }
+
   .ts-nav-link {
     @apply font-display text-base leading-none text-white no-underline;
   }
