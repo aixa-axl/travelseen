@@ -41,18 +41,23 @@ if ( '' === $heading ) {
 	$heading = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
 }
 
-$query = new WP_Query(
-	array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => $per_page,
-		'cat'                 => $term_id,
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
-		'orderby'             => 'date',
-		'order'               => 'DESC',
-	)
+$query_args = array(
+	'post_type'           => 'post',
+	'post_status'         => 'publish',
+	'posts_per_page'      => $per_page,
+	'cat'                 => $term_id,
+	'ignore_sticky_posts' => true,
+	'no_found_rows'       => true,
+	'orderby'             => 'date',
+	'order'               => 'DESC',
 );
+
+// Latest from Jen posts only appear on Jenside Track — hide from other category pages.
+if ( ! travelseen_is_latest_from_jen_term( $term ) ) {
+	$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+}
+
+$query = new WP_Query( $query_args );
 
 if ( ! $query->have_posts() ) {
 	return;

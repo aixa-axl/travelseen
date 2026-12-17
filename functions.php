@@ -667,6 +667,143 @@ function travelseen_is_latest_from_jen_term( $term ) {
 }
 
 /**
+ * Term IDs for “Latest from Jen” categories.
+ *
+ * @return int[]
+ */
+function travelseen_latest_from_jen_term_ids() {
+	static $ids = null;
+	if ( null !== $ids ) {
+		return $ids;
+	}
+
+	$ids   = array();
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => false,
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		$ids = array();
+		return $ids;
+	}
+
+	foreach ( $terms as $term ) {
+		if ( travelseen_is_latest_from_jen_term( $term ) ) {
+			$ids[] = (int) $term->term_id;
+		}
+	}
+
+	return $ids;
+}
+
+/**
+ * Whether a post is in Latest from Jen (Jenside Track only).
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function travelseen_post_has_latest_from_jen( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+
+	$jen_ids = travelseen_latest_from_jen_term_ids();
+	if ( ! $jen_ids ) {
+		return false;
+	}
+
+	return has_term( $jen_ids, 'category', $post_id );
+}
+
+/**
+ * Whether every term ID is a Latest from Jen category (Jenside queries).
+ *
+ * @param array $term_ids Term IDs.
+ * @return bool
+ */
+function travelseen_term_ids_are_latest_from_jen( $term_ids ) {
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$jen_ids  = travelseen_latest_from_jen_term_ids();
+	if ( ! $term_ids || ! $jen_ids ) {
+		return false;
+	}
+
+	foreach ( $term_ids as $term_id ) {
+		if ( ! in_array( (int) $term_id, $jen_ids, true ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+/**
+ * Add tax_query so Latest from Jen posts are excluded (non-Jenside listings).
+ *
+ * @param array $args WP_Query args.
+ * @return array
+ */
+function travelseen_query_args_exclude_latest_from_jen( $args ) {
+	$jen_ids = travelseen_latest_from_jen_term_ids();
+	if ( ! $jen_ids ) {
+		return $args;
+	}
+
+	$clause = array(
+		'taxonomy' => 'category',
+		'field'    => 'term_id',
+		'terms'    => $jen_ids,
+		'operator' => 'NOT IN',
+	);
+
+	if ( empty( $args['tax_query'] ) || ! is_array( $args['tax_query'] ) ) {
+		$args['tax_query'] = array( $clause );
+		return $args;
+	}
+
+	$tax_query = $args['tax_query'];
+	unset( $tax_query['relation'] );
+	$clauses = array_values( $tax_query );
+
+	$args['tax_query'] = array_merge(
+		array( 'relation' => 'AND' ),
+		$clauses,
+		array( $clause )
+	);
+
+	return $args;
+}
+
+/**
+ * Drop Latest from Jen posts from a list (pinned/relationship picks).
+ *
+ * @param WP_Post[] $posts Posts.
+ * @return WP_Post[]
+ */
+function travelseen_posts_without_latest_from_jen( $posts ) {
+	if ( ! is_array( $posts ) || ! $posts ) {
+		return array();
+	}
+
+	$filtered = array();
+	foreach ( $posts as $post ) {
+		if ( ! ( $post instanceof WP_Post ) ) {
+			continue;
+		}
+		if ( travelseen_post_has_latest_from_jen( $post->ID ) ) {
+			continue;
+		}
+		$filtered[] = $post;
+	}
+
+	return $filtered;
+}
+
+/**
  * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
  * “Latest from Jen” is listed first when present.
  *
@@ -771,7 +908,8 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 				break;
 			}
 		}
-		return $posts;
+		// Latest from Jen belongs on Jenside Track only.
+		return travelseen_posts_without_latest_from_jen( $posts );
 	}
 
 	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
@@ -792,6 +930,11 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 		// On a single post, skip the current article in related/auto lists.
 		if ( is_singular( 'post' ) ) {
 			$query_args['post__not_in'] = array( (int) get_queried_object_id() );
+		}
+
+		// Keep Jen posts only when this section is explicitly the Jen category.
+		if ( ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
+			$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
 		}
 
 		$query = new WP_Query( $query_args );
@@ -822,6 +965,19 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 	$count      = max( 1, (int) $count );
 	$term_ids   = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
 	$exclude_id = is_singular( 'post' ) ? (int) get_queried_object_id() : 0;
+	$jen_ids    = travelseen_latest_from_jen_term_ids();
+
+	// Latest from Jen is Jenside-only — never use it as a Trending topic card.
+	if ( $jen_ids ) {
+		$term_ids = array_values(
+			array_filter(
+				$term_ids,
+				static function ( $term_id ) use ( $jen_ids ) {
+					return ! in_array( (int) $term_id, $jen_ids, true );
+				}
+			)
+		);
+	}
 
 	if ( ! $term_ids ) {
 		$terms = get_terms(
@@ -841,6 +997,9 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 			if ( 1 === (int) $term->term_id && count( $terms ) > 1 ) {
 				continue;
 			}
+			if ( travelseen_is_latest_from_jen_term( $term ) ) {
+				continue;
+			}
 
 			$probe_args = array(
 				'post_type'           => 'post',
@@ -856,6 +1015,7 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 			if ( $exclude_id ) {
 				$probe_args['post__not_in'] = array( $exclude_id );
 			}
+			$probe_args = travelseen_query_args_exclude_latest_from_jen( $probe_args );
 
 			$query = new WP_Query( $probe_args );
 
@@ -877,6 +1037,9 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 		if ( count( $posts ) >= $count ) {
 			break;
 		}
+		if ( $jen_ids && in_array( (int) $term_id, $jen_ids, true ) ) {
+			continue;
+		}
 
 		$card_args = array(
 			'post_type'           => 'post',
@@ -891,6 +1054,7 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 		if ( $exclude_id ) {
 			$card_args['post__not_in'] = array( $exclude_id );
 		}
+		$card_args = travelseen_query_args_exclude_latest_from_jen( $card_args );
 
 		$query = new WP_Query( $card_args );
 
@@ -1504,6 +1668,7 @@ function travelseen_edit_nav_terms( $term_ids = array() ) {
 function travelseen_category_recent_posts( $selected, $count = 2, $term_ids = array() ) {
 	$count = max( 1, (int) $count );
 
+	// Jenside Track may pin or auto-query Latest from Jen — do not exclude here.
 	if ( is_array( $selected ) && $selected ) {
 		$posts = array();
 		foreach ( $selected as $item ) {
@@ -1587,6 +1752,11 @@ function travelseen_been_seen_post( $pinned = null, $term_ids = array() ) {
 				'terms'    => $term_ids,
 			),
 		);
+	}
+
+	// Been & Seen feature should never pick a Jenside-only post.
+	if ( ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
+		$args = travelseen_query_args_exclude_latest_from_jen( $args );
 	}
 
 	$query = new WP_Query( $args );
