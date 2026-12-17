@@ -1438,24 +1438,60 @@
     width: 100%;
   }
 
-  /* Fluent Forms embed — match Figma field chrome */
-  .ts-contact__embed {
+  /**
+   * Fluent Forms embed — Figma node 6329:19268 (desktop) / 6329:21038 (mobile).
+   * Labels: Inter SemiBold 12 uppercase #0c1535
+   * Inputs: 0.5px #6c738b, sharp corners; desktop H 33 / select 36
+   * Submit: navy, desktop right-aligned “Send enquiry →”
+   */
+  .ts-contact__embed,
+  .ts-contact__embed .frm-fluent-form,
+  .ts-contact__embed .fluentform,
+  .ts-contact__embed form {
     display: flex;
     flex-direction: column;
-    gap: 1.125rem; /* 18 */
+    align-items: stretch;
+    gap: 1.125rem; /* mobile stack */
     width: 100%;
   }
 
   .ts-contact__embed .ff-el-group,
   .ts-contact__embed .ff-el-form-group,
-  .ts-contact__embed .frm-fluent-form .ff-t-container {
-    margin: 0;
+  .ts-contact__embed .ff-t-container,
+  .ts-contact__embed .ff-t-cell,
+  .ts-contact__embed .ff-el-input--label,
+  .ts-contact__embed .ff-el-input--content,
+  .ts-contact__embed .ff-el-form-check,
+  .ts-contact__embed .ff_submit_btn_wrapper,
+  .ts-contact__embed .ff-form-buttons,
+  .ts-contact__embed .ff-el-form-buttons {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ts-contact__embed .ff-t-container,
+  .ts-contact__embed .ff-t-cell {
+    display: block;
+  }
+
+  .ts-contact__embed .ff-el-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem; /* mobile label → input */
+    align-self: stretch;
   }
 
   .ts-contact__embed label,
-  .ts-contact__embed .ff-el-input--label label {
+  .ts-contact__embed .ff-el-input--label,
+  .ts-contact__embed .ff-el-input--label label,
+  .ts-contact__embed .ff-el-input--label .ff-el-form-check-label {
     display: block;
-    margin: 0 0 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
     font-family: Inter, system-ui, sans-serif;
     font-size: 0.75rem; /* 12 */
     font-weight: 600;
@@ -1465,6 +1501,13 @@
     color: #0c1535;
   }
 
+  .ts-contact__embed .ff-el-input--label .ff-el-required,
+  .ts-contact__embed label .ff-el-required,
+  .ts-contact__embed .asterisk-right {
+    color: #0c1535;
+    margin-left: 0.15em;
+  }
+
   .ts-contact__embed input[type="text"],
   .ts-contact__embed input[type="email"],
   .ts-contact__embed input[type="tel"],
@@ -1472,78 +1515,129 @@
   .ts-contact__embed input[type="number"],
   .ts-contact__embed textarea,
   .ts-contact__embed select,
-  .ts-contact__embed .ff-el-form-control {
-    width: 100%;
+  .ts-contact__embed .ff-el-form-control,
+  .ts-contact__embed .choices__inner {
+    width: 100% !important;
+    max-width: 100% !important;
     min-height: 2.75rem; /* 44 mobile */
-    margin: 0;
-    border: 0.5px solid #6c738b;
-    border-radius: 0;
-    background: #fff;
-    padding: 0.65rem 0.75rem;
-    color: #0c1535;
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    box-shadow: none;
-    box-sizing: border-box;
-    -webkit-appearance: none;
-    appearance: none;
+    height: auto;
+    margin: 0 !important;
+    border: 0.5px solid #6c738b !important;
+    border-radius: 0 !important;
+    background-color: #fff !important;
+    padding: 0.65rem 0.75rem !important;
+    color: #0c1535 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
   }
 
   .ts-contact__embed textarea,
   .ts-contact__embed textarea.ff-el-form-control {
-    min-height: 6.125rem; /* 98 */
+    min-height: 6.125rem; /* 98 mobile */
     resize: vertical;
   }
 
   .ts-contact__embed select,
   .ts-contact__embed select.ff-el-form-control {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230c1535' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 0.75rem;
-    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M19 9L12 16L5 9' stroke='%236C738B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important; /* ~12.5px inset of 24px icon */
+    background-size: 1.5rem 1.5rem !important;
+    padding-right: 2.5rem !important;
+    cursor: pointer;
+  }
+
+  .ts-contact__embed .choices {
+    margin: 0;
+    width: 100%;
+  }
+
+  .ts-contact__embed .choices__inner {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M19 9L12 16L5 9' stroke='%236C738B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1.5rem 1.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+
+  .ts-contact__embed .choices[data-type*="select-one"]::after,
+  .ts-contact__embed .choices__button {
+    display: none !important;
+  }
+
+  .ts-contact__embed input::placeholder,
+  .ts-contact__embed textarea::placeholder {
+    color: #6c738b;
+    opacity: 1;
   }
 
   .ts-contact__embed input:focus,
   .ts-contact__embed textarea:focus,
   .ts-contact__embed select:focus,
-  .ts-contact__embed .ff-el-form-control:focus {
-    border-color: #0c1535;
-    outline: none;
-    box-shadow: none;
+  .ts-contact__embed .ff-el-form-control:focus,
+  .ts-contact__embed .choices.is-focused .choices__inner,
+  .ts-contact__embed .choices.is-open .choices__inner {
+    border-color: #0c1535 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .ts-contact__embed .ff_submit_btn_wrapper,
+  .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
+  .ts-contact__embed .ff-form-buttons,
+  .ts-contact__embed .ff-el-form-buttons {
+    display: flex;
+    justify-content: stretch;
+    width: 100%;
+    margin-top: 0 !important;
   }
 
   .ts-contact__embed .ff-btn-submit,
   .ts-contact__embed button[type="submit"],
-  .ts-contact__embed input[type="submit"] {
-    display: inline-flex;
+  .ts-contact__embed input[type="submit"],
+  .ts-contact__embed .ff-btn {
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 100%;
+    gap: 0.625rem; /* 10 */
+    width: 100% !important;
     min-height: 2.625rem; /* 42 */
-    margin: 0;
-    border: 0;
-    border-radius: 2px;
-    background: #0c1535;
-    padding: 0.5rem 0.75rem;
-    color: #fff;
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 0.75rem; /* 12 */
-    font-weight: 500;
-    line-height: 1.4;
-    text-transform: uppercase;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #0c1535 !important;
+    padding: 0.5rem 0.75rem !important;
+    color: #fff !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 0.75rem !important; /* 12 */
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
     cursor: pointer;
     transition: opacity 0.2s ease;
   }
 
   .ts-contact__embed .ff-btn-submit:hover,
   .ts-contact__embed button[type="submit"]:hover,
-  .ts-contact__embed input[type="submit"]:hover {
+  .ts-contact__embed input[type="submit"]:hover,
+  .ts-contact__embed .ff-btn:hover {
     opacity: 0.9;
+    background: #0c1535 !important;
+    color: #fff !important;
   }
 
-  /* Tablet: still stacked, breathing room */
+  /* Tablet+: Figma 6329:19268 desktop form chrome */
   @media (min-width: 768px) {
     .ts-contact__grid {
       gap: 2rem;
@@ -1588,8 +1682,18 @@
       min-width: 10.6875rem; /* 171 */
     }
 
-    .ts-contact__embed {
-      gap: 1.5rem; /* 24 */
+    .ts-contact__embed,
+    .ts-contact__embed .frm-fluent-form,
+    .ts-contact__embed .fluentform,
+    .ts-contact__embed form {
+      align-items: flex-end; /* Figma items-end → submit hugs right */
+      gap: 1.5rem; /* 24 between fields */
+    }
+
+    .ts-contact__embed .ff-el-group {
+      gap: 0.5rem; /* 8 label → input */
+      width: 100%;
+      align-self: stretch;
     }
 
     .ts-contact__embed input[type="text"],
@@ -1597,33 +1701,57 @@
     .ts-contact__embed input[type="tel"],
     .ts-contact__embed input[type="url"],
     .ts-contact__embed input[type="number"],
-    .ts-contact__embed select,
-    .ts-contact__embed .ff-el-form-control {
-      min-height: 2.0625rem; /* 33 */
-      padding: 0.4rem 0.65rem;
+    .ts-contact__embed textarea,
+    .ts-contact__embed .ff-el-form-control:not(select),
+    .ts-contact__embed .choices__inner {
+      height: 2.0625rem !important; /* 33 */
+      min-height: 2.0625rem !important;
+      padding: 0 0.65rem !important;
     }
 
+    /* Desktop Figma: message matches single-line height */
     .ts-contact__embed textarea,
     .ts-contact__embed textarea.ff-el-form-control {
-      min-height: 2.0625rem;
+      height: 2.0625rem !important; /* 33 */
+      min-height: 2.0625rem !important;
+      resize: vertical;
     }
 
-    .ts-contact__embed .ff-btn-submit,
-    .ts-contact__embed button[type="submit"],
-    .ts-contact__embed input[type="submit"] {
-      width: auto;
-      align-self: flex-end;
-      font-size: 0.875rem; /* 14 */
-      font-weight: 400;
-      text-transform: none;
-      padding: 0.5rem 0.75rem;
+    .ts-contact__embed select,
+    .ts-contact__embed select.ff-el-form-control {
+      height: 2.25rem !important; /* 36 */
+      min-height: 2.25rem !important;
+      padding: 0.5rem 2.5rem 0.5rem 0.65rem !important;
     }
 
+    .ts-contact__embed .choices__inner {
+      height: 2.25rem !important;
+      min-height: 2.25rem !important;
+    }
+
+    .ts-contact__embed .ff_submit_btn_wrapper,
     .ts-contact__embed .ff-el-group:has(.ff-btn-submit),
     .ts-contact__embed .ff-form-buttons,
     .ts-contact__embed .ff-el-form-buttons {
       display: flex;
       justify-content: flex-end;
+      width: auto;
+      align-self: flex-end;
+    }
+
+    .ts-contact__embed .ff-btn-submit,
+    .ts-contact__embed button[type="submit"],
+    .ts-contact__embed input[type="submit"],
+    .ts-contact__embed .ff-btn {
+      width: auto !important;
+      min-height: 0;
+      height: auto;
+      padding: 0.5rem 0.75rem !important; /* 8 / 12 */
+      font-size: 0.875rem !important; /* 14 */
+      font-weight: 400 !important;
+      line-height: 1.5 !important;
+      text-transform: none !important;
+      border-radius: 0 !important;
     }
   }
 
