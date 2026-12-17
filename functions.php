@@ -639,7 +639,36 @@ function travelseen_format_title( $title ) {
 }
 
 /**
+ * Whether a category term is “Latest from Jen”.
+ *
+ * @param WP_Term|object|string $term Term object, slug, or name.
+ * @return bool
+ */
+function travelseen_is_latest_from_jen_term( $term ) {
+	$slug = '';
+	$name = '';
+
+	if ( $term instanceof WP_Term || ( is_object( $term ) && isset( $term->slug ) ) ) {
+		$slug = (string) $term->slug;
+		$name = isset( $term->name ) ? (string) $term->name : '';
+	} elseif ( is_string( $term ) ) {
+		$slug = $term;
+		$name = $term;
+	}
+
+	$haystack = strtolower( trim( $slug . ' ' . $name ) );
+	$haystack = html_entity_decode( $haystack, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( '' === $haystack ) {
+		return false;
+	}
+
+	// Matches "Latest from Jen", latest-from-jen, latest_from_jen, etc.
+	return (bool) preg_match( '/latest[\s_\-]*from[\s_\-]*jen/', $haystack );
+}
+
+/**
  * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
+ * “Latest from Jen” is listed first when present.
  *
  * @param int  $post_id            Post ID.
  * @param bool $exclude_been_seen  When true, omit the Been & Seen term (logo covers it).
@@ -651,14 +680,21 @@ function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = fals
 		return '';
 	}
 
-	$names = array();
+	$priority = array();
+	$rest     = array();
+
 	foreach ( $terms as $term ) {
 		if ( $exclude_been_seen && travelseen_is_been_seen_term( $term ) ) {
 			continue;
 		}
-		$names[] = $term->name;
+		if ( travelseen_is_latest_from_jen_term( $term ) ) {
+			$priority[] = $term->name;
+		} else {
+			$rest[] = $term->name;
+		}
 	}
 
+	$names = array_merge( $priority, $rest );
 	if ( ! $names ) {
 		return '';
 	}
