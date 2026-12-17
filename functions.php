@@ -574,12 +574,17 @@ function travelseen_trust_logo_url( $image, $fallback ) {
 /**
  * True when the header should sit over a dark/photo hero.
  *
+ * Categories: Category-hero navy band.
  * Pages: first flexible section is hero / jenside_hero.
  * Posts: Been & Seen diary singles use a full-bleed photo hero.
  *
  * @return bool
  */
 function travelseen_header_overlays_hero() {
+	if ( is_category() ) {
+		return true;
+	}
+
 	if ( ! is_singular() ) {
 		return false;
 	}
