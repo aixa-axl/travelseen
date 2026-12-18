@@ -1485,6 +1485,13 @@
     }
   }
 
+  /* Featured off: 3-column cards from tablet up, even with only 2 posts. */
+  @media (min-width: 768px) {
+    .ts-category-posts__grid--cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   /**
    * Contact — intro + conversation + Fluent Forms + specialists CTAs.
    * Mobile: intro → conversation → form → specialists → buttons.
@@ -2511,7 +2518,7 @@
   }
 
   .ts-trending-track {
-    @apply flex gap-5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] xl:grid xl:grid-cols-4 xl:overflow-visible xl:pb-0;
+    @apply flex gap-5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] xl:grid xl:grid-cols-3 xl:overflow-visible xl:pb-0;
   }
 
   .ts-trending-track::-webkit-scrollbar {

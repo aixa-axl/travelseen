@@ -21,7 +21,7 @@ $categories       = get_sub_field( 'categories' );
 $fill_width       = get_sub_field( 'fill_width' );
 
 if ( '' === $posts_count || null === $posts_count ) {
-	$posts_count = 4;
+	$posts_count = 3;
 }
 
 if ( '' === $fill_width || null === $fill_width ) {
@@ -54,7 +54,8 @@ if ( ! $posts ) {
 }
 
 $card_count = count( $posts );
-$cols       = min( 4, max( 1, $card_count ) );
+// Always a 3-column track so 2 posts stay card-sized (not stretched).
+$cols       = 3;
 $fill_width = (bool) $fill_width;
 
 $section_been_seen = travelseen_categories_include_been_seen( $categories );

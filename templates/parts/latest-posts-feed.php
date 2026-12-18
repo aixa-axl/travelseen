@@ -148,7 +148,14 @@ $ts_cat_label_text = static function ( $label ) {
 		<?php endif; ?>
 
 		<?php if ( $rest ) : ?>
-			<div class="ts-category-posts__grid" role="list">
+			<?php
+			// Without a featured story, keep a 3-column grid even when only 2 posts.
+			$grid_class = 'ts-category-posts__grid';
+			if ( ! $show_featured ) {
+				$grid_class .= ' ts-category-posts__grid--cols-3';
+			}
+			?>
+			<div class="<?php echo esc_attr( $grid_class ); ?>" role="list">
 				<?php foreach ( $rest as $post ) : ?>
 					<?php
 					$post_id             = $post->ID;
