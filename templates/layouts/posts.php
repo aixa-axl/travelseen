@@ -5,6 +5,9 @@
  * Fields: heading, heading_emphasis, subtitle, heading_align, posts,
  * posts_count, categories, fill_width.
  *
+ * With Posts empty and no Categories: shows the N most recent posts
+ * (excluding Jenside / Been & Seen) and updates as new posts publish.
+ *
  * @package TravelSeen
  */
 

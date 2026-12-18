@@ -1314,8 +1314,10 @@ function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
 /**
  * Resolve posts for Trending / Edit layouts.
  *
- * Manual relationship selection wins. Otherwise returns the latest post
- * for each term (selected terms, or the most recently active ones).
+ * Manual relationship selection wins. With no terms selected, returns the
+ * N most recent posts (excluding Jenside / Been & Seen) so homepage
+ * “Trending now” updates as new posts publish. One term → N latest from
+ * that term. Multiple terms → latest post per term.
  *
  * @param array|null $selected  Selected WP_Post objects from ACF relationship.
  * @param int        $count     Max cards when auto-querying.
@@ -1357,6 +1359,38 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 	}
 
 	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+
+	// No terms: N most recent posts (auto-updates as new posts publish).
+	if ( ! $term_ids ) {
+		$query_args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $count,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+		);
+
+		if ( is_singular( 'post' ) ) {
+			$query_args['post__not_in'] = array( (int) get_queried_object_id() );
+		}
+
+		$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+		$query_args = travelseen_query_args_exclude_been_seen( $query_args );
+
+		$query = new WP_Query( $query_args );
+		$posts = array();
+		if ( ! empty( $query->posts ) ) {
+			foreach ( $query->posts as $post ) {
+				if ( $post instanceof WP_Post ) {
+					$posts[] = $post;
+				}
+			}
+		}
+
+		return $posts;
+	}
 
 	// Single term → N latest posts from that term.
 	if ( 1 === count( $term_ids ) ) {

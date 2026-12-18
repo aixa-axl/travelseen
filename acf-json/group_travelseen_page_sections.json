@@ -1858,7 +1858,7 @@
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to auto-show the latest post in each category. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is\u2026",
+                            "instructions": "Optional. Leave empty to auto-show the most recent posts (updates as new posts publish). Manual picks stay fixed. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is\u2026",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1934,7 +1934,7 @@
                             "name": "categories",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Only used when Posts is empty. Pick categories (e.g. Hotels, Trends, People) to show the latest post from each. Leave empty to use the most recently active categories. Choose Been & Seen to show the Been & Seen logo on each card.",
+                            "instructions": "Only used when Posts is empty. Leave empty for the N most recent posts sitewide (Jenside / Been & Seen excluded). One category = N latest from that category. Multiple = latest post from each. Choose Been & Seen to show the Been & Seen logo on each card.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3607,5 +3607,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766068200
+    "modified": 1766069700
 }
