@@ -2325,11 +2325,11 @@
                         },
                         {
                             "key": "field_ts_edit_categories",
-                            "label": "Categories",
-                            "name": "categories",
+                            "label": "Tags",
+                            "name": "tags",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Topic nav + auto feed. Leave Posts empty to show the latest post from each selected category (first card is featured). Leave empty to use the most recently active categories.",
+                            "instructions": "Topic nav + auto feed (People, Trends, Style, Food, Hotels, Travel, etc.). Leave Posts empty to show the latest post from each selected tag (first card is featured). Leave empty to use the most recently active tags.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -2337,7 +2337,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "taxonomy": "category",
+                            "taxonomy": "post_tag",
                             "add_term": 0,
                             "save_terms": 0,
                             "load_terms": 0,
@@ -2354,7 +2354,7 @@
                             "name": "posts",
                             "aria-label": "",
                             "type": "relationship",
-                            "instructions": "Optional. Leave empty to auto-update with the latest post per category. First post is the featured story.",
+                            "instructions": "Optional. Leave empty to auto-update with the latest post per selected tag. First post is the featured story.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3557,5 +3557,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766058660
+    "modified": 1766065500
 }

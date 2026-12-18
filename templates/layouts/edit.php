@@ -2,43 +2,41 @@
 /**
  * Layout: The TravelSeen Edit.
  *
- * Fields: heading, subtitle, categories, posts, posts_count.
- * Topic nav filters the feed in-place (not category archive links).
+ * Fields: heading, subtitle, tags, posts, posts_count.
+ * Topic nav filters the feed in-place (WordPress tags).
  * Default panel: latest post per topic (first is featured).
- * Filtered panel: latest posts from the selected category.
+ * Filtered panel: latest posts from the selected tag.
  *
  * @package TravelSeen
  */
 
 $heading     = get_sub_field( 'heading' );
 $subtitle    = get_sub_field( 'subtitle' );
-$categories  = get_sub_field( 'categories' );
+$tags        = get_sub_field( 'tags' );
 $selected    = get_sub_field( 'posts' );
 $posts_count = get_sub_field( 'posts_count' );
+
+// Back-compat if an older layout row still has categories saved.
+if ( ( ! is_array( $tags ) || ! $tags ) && function_exists( 'get_sub_field' ) ) {
+	$legacy = get_sub_field( 'categories' );
+	if ( is_array( $legacy ) && $legacy ) {
+		$tags = $legacy;
+	}
+}
 
 if ( '' === $posts_count || null === $posts_count ) {
 	$posts_count = 4;
 }
 
 $posts_count = max( 1, (int) $posts_count );
-$term_ids    = travelseen_term_ids_from_field( $categories );
-$nav_terms   = travelseen_edit_nav_terms( $term_ids );
+$term_ids    = travelseen_term_ids_from_field( $tags );
+$nav_terms   = travelseen_edit_nav_terms( $term_ids, 'post_tag' );
 
-// Skip Latest from Jen in Edit filters (those posts are Jenside-only).
-$nav_terms = array_values(
-	array_filter(
-		$nav_terms,
-		static function ( $term ) {
-			return $term instanceof WP_Term && ! travelseen_is_latest_from_jen_term( $term );
-		}
-	)
-);
-
-$default_posts = travelseen_trending_posts( $selected, $posts_count, $term_ids );
+$default_posts = travelseen_trending_posts( $selected, $posts_count, $term_ids, 'post_tag' );
 
 $filter_feeds = array();
 foreach ( $nav_terms as $term ) {
-	$filter_feeds[ (int) $term->term_id ] = travelseen_trending_posts( null, $posts_count, array( (int) $term->term_id ) );
+	$filter_feeds[ (int) $term->term_id ] = travelseen_trending_posts( null, $posts_count, array( (int) $term->term_id ), 'post_tag' );
 }
 
 if ( ! $default_posts && ! $heading && ! $subtitle && ! $nav_terms ) {

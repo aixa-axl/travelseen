@@ -1096,18 +1096,23 @@ function travelseen_post_byline( $post_id = 0 ) {
 }
 
 /**
- * Resolve posts for the Trending layout.
+ * Resolve posts for Trending / Edit layouts.
  *
  * Manual relationship selection wins. Otherwise returns the latest post
- * for each category (selected categories, or the most recently active ones).
+ * for each term (selected terms, or the most recently active ones).
  *
- * @param array|null $selected Selected WP_Post objects from ACF relationship.
- * @param int        $count    Max cards when auto-querying.
- * @param array      $term_ids Optional category term IDs for auto mode.
+ * @param array|null $selected  Selected WP_Post objects from ACF relationship.
+ * @param int        $count     Max cards when auto-querying.
+ * @param array      $term_ids  Optional term IDs for auto mode.
+ * @param string     $taxonomy  Taxonomy slug (category|post_tag).
  * @return WP_Post[]
  */
-function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() ) {
-	$count = max( 1, (int) $count );
+function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), $taxonomy = 'category' ) {
+	$count    = max( 1, (int) $count );
+	$taxonomy = sanitize_key( (string) $taxonomy );
+	if ( ! $taxonomy ) {
+		$taxonomy = 'category';
+	}
 
 	if ( is_array( $selected ) && $selected ) {
 		$posts = array();
@@ -1130,18 +1135,29 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 
 	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
 
-	// Single category (e.g. Been & Seen) → N latest posts from that category.
+	// Single term → N latest posts from that term.
 	if ( 1 === count( $term_ids ) ) {
 		$query_args = array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $count,
-			'cat'                 => (int) $term_ids[0],
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 			'orderby'             => 'date',
 			'order'               => 'DESC',
 		);
+
+		if ( 'category' === $taxonomy ) {
+			$query_args['cat'] = (int) $term_ids[0];
+		} else {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => array( (int) $term_ids[0] ),
+				),
+			);
+		}
 
 		// On a single post, skip the current article in related/auto lists.
 		if ( is_singular( 'post' ) ) {
@@ -1149,7 +1165,7 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 		}
 
 		// Keep Jen posts only when this section is explicitly the Jen category.
-		if ( ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
+		if ( 'category' !== $taxonomy || ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
 			$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
 		}
 
@@ -1167,21 +1183,26 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array() )
 		return $posts;
 	}
 
-	return travelseen_latest_posts_per_category( $count, $term_ids );
+	return travelseen_latest_posts_per_category( $count, $term_ids, $taxonomy );
 }
 
 /**
- * Latest published post for each category, up to $count cards.
+ * Latest published post for each term, up to $count cards.
  *
- * @param int   $count    Max posts to return.
- * @param array $term_ids Category term IDs. Empty = most recently active categories.
+ * @param int    $count     Max posts to return.
+ * @param array  $term_ids  Term IDs. Empty = most recently active terms.
+ * @param string $taxonomy  Taxonomy slug (category|post_tag).
  * @return WP_Post[]
  */
-function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() ) {
+function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), $taxonomy = 'category' ) {
 	$count      = max( 1, (int) $count );
+	$taxonomy   = sanitize_key( (string) $taxonomy );
+	if ( ! $taxonomy ) {
+		$taxonomy = 'category';
+	}
 	$term_ids   = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
 	$exclude_id = is_singular( 'post' ) ? (int) get_queried_object_id() : 0;
-	$jen_ids    = travelseen_latest_from_jen_term_ids();
+	$jen_ids    = ( 'category' === $taxonomy ) ? travelseen_latest_from_jen_term_ids() : array();
 
 	// Latest from Jen is Jenside-only — never use it as a Trending topic card.
 	if ( $jen_ids ) {
@@ -1195,10 +1216,40 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 		);
 	}
 
+	$term_query_args = static function ( $term_id, $fields = '' ) use ( $taxonomy, $exclude_id ) {
+		$args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 1,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+		);
+		if ( 'ids' === $fields ) {
+			$args['fields'] = 'ids';
+		}
+		if ( 'category' === $taxonomy ) {
+			$args['cat'] = (int) $term_id;
+		} else {
+			$args['tax_query'] = array(
+				array(
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => array( (int) $term_id ),
+				),
+			);
+		}
+		if ( $exclude_id ) {
+			$args['post__not_in'] = array( $exclude_id );
+		}
+		return travelseen_query_args_exclude_latest_from_jen( $args );
+	};
+
 	if ( ! $term_ids ) {
 		$terms = get_terms(
 			array(
-				'taxonomy'   => 'category',
+				'taxonomy'   => $taxonomy,
 				'hide_empty' => true,
 			)
 		);
@@ -1210,30 +1261,14 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 		$dated = array();
 		foreach ( $terms as $term ) {
 			// Skip default Uncategorized when other categories exist.
-			if ( 1 === (int) $term->term_id && count( $terms ) > 1 ) {
+			if ( 'category' === $taxonomy && 1 === (int) $term->term_id && count( $terms ) > 1 ) {
 				continue;
 			}
-			if ( travelseen_is_latest_from_jen_term( $term ) ) {
+			if ( 'category' === $taxonomy && travelseen_is_latest_from_jen_term( $term ) ) {
 				continue;
 			}
 
-			$probe_args = array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => 1,
-				'cat'                 => (int) $term->term_id,
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-				'fields'              => 'ids',
-				'orderby'             => 'date',
-				'order'               => 'DESC',
-			);
-			if ( $exclude_id ) {
-				$probe_args['post__not_in'] = array( $exclude_id );
-			}
-			$probe_args = travelseen_query_args_exclude_latest_from_jen( $probe_args );
-
-			$query = new WP_Query( $probe_args );
+			$query = new WP_Query( $term_query_args( (int) $term->term_id, 'ids' ) );
 
 			if ( empty( $query->posts[0] ) ) {
 				continue;
@@ -1257,22 +1292,7 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array() )
 			continue;
 		}
 
-		$card_args = array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => 1,
-			'cat'                 => (int) $term_id,
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-			'orderby'             => 'date',
-			'order'               => 'DESC',
-		);
-		if ( $exclude_id ) {
-			$card_args['post__not_in'] = array( $exclude_id );
-		}
-		$card_args = travelseen_query_args_exclude_latest_from_jen( $card_args );
-
-		$query = new WP_Query( $card_args );
+		$query = new WP_Query( $term_query_args( (int) $term_id ) );
 
 		if ( empty( $query->posts[0] ) || ! ( $query->posts[0] instanceof WP_Post ) ) {
 			continue;
@@ -1896,18 +1916,23 @@ function travelseen_term_ids_from_field( $categories ) {
 }
 
 /**
- * Category terms for Edit / Trending topic nav.
+ * Terms for Edit / Trending topic nav.
  *
- * @param int[] $term_ids Preferred term IDs (preserves order when possible).
+ * @param int[]  $term_ids Preferred term IDs (preserves order when possible).
+ * @param string $taxonomy Taxonomy slug (category|post_tag).
  * @return WP_Term[]
  */
-function travelseen_edit_nav_terms( $term_ids = array() ) {
+function travelseen_edit_nav_terms( $term_ids = array(), $taxonomy = 'category' ) {
 	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$taxonomy = sanitize_key( (string) $taxonomy );
+	if ( ! $taxonomy ) {
+		$taxonomy = 'category';
+	}
 
 	if ( $term_ids ) {
 		$terms = array();
 		foreach ( $term_ids as $term_id ) {
-			$term = get_term( $term_id, 'category' );
+			$term = get_term( $term_id, $taxonomy );
 			if ( $term instanceof WP_Term && ! is_wp_error( $term ) ) {
 				$terms[] = $term;
 			}
@@ -1917,7 +1942,7 @@ function travelseen_edit_nav_terms( $term_ids = array() ) {
 
 	$terms = get_terms(
 		array(
-			'taxonomy'   => 'category',
+			'taxonomy'   => $taxonomy,
 			'hide_empty' => true,
 		)
 	);
@@ -1928,7 +1953,7 @@ function travelseen_edit_nav_terms( $term_ids = array() ) {
 
 	$filtered = array();
 	foreach ( $terms as $term ) {
-		if ( 1 === (int) $term->term_id && count( $terms ) > 1 ) {
+		if ( 'category' === $taxonomy && 1 === (int) $term->term_id && count( $terms ) > 1 ) {
 			continue;
 		}
 		$filtered[] = $term;
