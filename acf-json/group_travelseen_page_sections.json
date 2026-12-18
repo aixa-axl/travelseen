@@ -923,7 +923,7 @@
                             "name": "feed_source",
                             "aria-label": "",
                             "type": "select",
-                            "instructions": "Category / author = normal Category Posts behaviour. Last 30 days = posts in the Trending category from the last 30 days. Hide any of those via the post sidebar \u201cExclude from Trending\u201d toggle.",
+                            "instructions": "Category / author = normal Category Posts behaviour. Last 30 days = any post published in the last 30 days. Trending category or tag is optional — posts with it still appear if they are within 30 days. Hide a post via the sidebar \u201cExclude from Trending\u201d toggle. Jenside and Been & Seen stay off this feed.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3607,5 +3607,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766069700
+    "modified": 1766070900
 }

@@ -4,7 +4,8 @@
  *
  * Heading + optional featured story + card grid.
  * Filter auto-loaded posts by category and/or author,
- * or use Last 30 days (Trending) feed with per-post exclude toggle.
+ * or use Last 30 days (Trending) feed: any post from the last 30 days
+ * (Trending category/tag optional), minus Exclude from Trending / Jenside / Been & Seen.
  *
  * Fields: heading, feed_source, category, author, posts, posts_per_page, show_featured.
  *

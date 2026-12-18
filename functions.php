@@ -1234,19 +1234,15 @@ function travelseen_trending_category_term() {
 }
 
 /**
- * Posts in the Trending category from the last N days.
- * Skips posts with Exclude from Trending turned on.
+ * Posts from the last N days for the Trending page feed.
+ * Trending category/tag is optional. Must still be within the lookback window.
+ * Skips Exclude from Trending, Latest from Jen, and Been & Seen.
  *
  * @param int $count Max posts to return (0 / negative = all).
  * @param int $days  Lookback window in days (default 30).
  * @return WP_Post[]
  */
 function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
-	$trending = travelseen_trending_category_term();
-	if ( ! ( $trending instanceof WP_Term ) ) {
-		return array();
-	}
-
 	// 0 or negative → all matching posts in the window.
 	$count = (int) $count;
 	if ( $count <= 0 ) {
@@ -1266,7 +1262,6 @@ function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
 		'no_found_rows'       => true,
 		'orderby'             => 'date',
 		'order'               => 'DESC',
-		'cat'                 => (int) $trending->term_id,
 		'date_query'          => array(
 			array(
 				'after'     => $after,
@@ -1292,6 +1287,9 @@ function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
 			),
 		),
 	);
+
+	$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+	$query_args = travelseen_query_args_exclude_been_seen( $query_args );
 
 	if ( is_singular( 'post' ) ) {
 		$query_args['post__not_in'] = array( (int) get_queried_object_id() );
