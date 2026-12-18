@@ -2687,6 +2687,12 @@
     font-size: 1.75rem; /* 28 */
   }
 
+  /* Italic title segment always on its own line (all breakpoints). */
+  .ts-article-intro__title em {
+    display: block;
+    font-style: italic;
+  }
+
   .ts-article-intro__standfirst em {
     font-style: italic;
   }
@@ -2751,8 +2757,12 @@
 
   /* Headed text blocks — Figma 6329:18024 / 6329:20610 */
   .ts-article__text:not(.ts-article__text--columns) .ts-article__text-inner {
-    max-width: 21.375rem; /* 342 mobile body width */
+    max-width: 80rem; /* heading can span; body narrows itself */
     gap: 1.5rem; /* ~24 between header group and body */
+  }
+
+  .ts-article__text:not(.ts-article__text--columns) .ts-article__body {
+    max-width: 21.375rem; /* 342 mobile body width */
   }
 
   .ts-article__text-header {
@@ -2765,12 +2775,14 @@
 
   .ts-article__heading {
     margin: 0;
+    width: 100%;
     text-align: center;
     font-family: IvyOra Display, Georgia, serif;
-    font-size: 1.125rem; /* ~18 mobile */
+    font-size: 0.9375rem; /* 15 — keep single line on mobile */
     font-weight: 400;
     line-height: 1.2;
     color: #0c1535;
+    white-space: nowrap;
   }
 
   .ts-article__subtitle {
@@ -2906,12 +2918,19 @@
     }
 
     .ts-article__text:not(.ts-article__text--columns) .ts-article__text-inner {
-      max-width: 27.5rem; /* 440 desktop body */
       gap: 2.5rem; /* 40 header → body */
+    }
+
+    .ts-article__text:not(.ts-article__text--columns) .ts-article__body {
+      max-width: 27.5rem; /* 440 */
     }
 
     .ts-article__text-header {
       gap: 2.5rem; /* 40 heading → subtitle */
+    }
+
+    .ts-article__heading {
+      font-size: 1.5rem; /* 24 tablet — single line */
     }
 
     /*
@@ -2936,13 +2955,8 @@
       row-gap: 0;
     }
 
-    .ts-article__heading {
-      font-size: 1.75rem; /* 28 — matches ~42px line box for one line */
-      line-height: 1.2;
-    }
-
     .ts-article__subtitle {
-      font-size: 1rem; /* 16 */
+      font-size: 1.125rem; /* 18 tablet */
       line-height: 1.25;
     }
 
@@ -2982,12 +2996,12 @@
     }
 
     .ts-article__heading {
-      font-size: 2rem; /* 32 — desktop Figma title */
+      font-size: 2rem; /* 32 — desktop Figma, single line */
       line-height: 1.15;
     }
 
     .ts-article__subtitle {
-      font-size: 1rem; /* 16 */
+      font-size: 1.25rem; /* 20 desktop */
     }
 
     .ts-article__figure {
