@@ -69,7 +69,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Optional. Leave empty for the opening two-column body (tablet/desktop — first half of paragraphs left, rest right, matching Figma). With a heading, body stays a single centered column. Press Enter for a new line. Wrap italic words in *asterisks*.",
+                            "instructions": "Optional. Leave empty for the opening two-column body (tablet/desktop). With a heading, body stays a single centered column. Press Enter for a new line. Wrap italic words in *asterisks*.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -80,7 +80,27 @@
                             "default_value": "",
                             "maxlength": "",
                             "rows": 2,
-                            "placeholder": "Checking in\nBy arrival and after",
+                            "placeholder": "Three of the best luxury train journeys in the UK",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ts_article_text_subtitle",
+                            "label": "Subtitle",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Optional. Smaller centred line(s) under the heading, e.g. train name + italic tagline. Press Enter for a new line. Use *asterisks* for italics.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "placeholder": "Britannic Explorer\n*A different view of Britain*",
                             "new_lines": ""
                         },
                         {
@@ -89,7 +109,7 @@
                             "name": "body",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*. Lines starting with “Best for:” are bolded automatically.",
+                            "instructions": "Paragraphs. Use a blank line between paragraphs. *italics* and **bold**. Lines starting with “Best for” are bolded automatically.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {

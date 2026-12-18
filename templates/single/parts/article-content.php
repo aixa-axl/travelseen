@@ -70,23 +70,34 @@ $ts_article_body_columns = static function ( $body ) use ( $ts_article_body_html
 		$layout = get_row_layout();
 
 		if ( 'text' === $layout ) :
-			$heading = get_sub_field( 'heading', false );
-			$body    = get_sub_field( 'body', false );
-			$heading = is_string( $heading ) ? trim( $heading ) : '';
-			$body    = is_string( $body ) ? trim( $body ) : '';
-			if ( '' === $heading && '' === $body ) {
+			$heading  = get_sub_field( 'heading', false );
+			$subtitle = get_sub_field( 'subtitle', false );
+			$body     = get_sub_field( 'body', false );
+			$heading  = is_string( $heading ) ? trim( $heading ) : '';
+			$subtitle = is_string( $subtitle ) ? trim( $subtitle ) : '';
+			$body     = is_string( $body ) ? trim( $body ) : '';
+			if ( '' === $heading && '' === $subtitle && '' === $body ) {
 				continue;
 			}
 			// Opening / heading-less blocks: two discrete columns (Figma 6329:18018).
-			$columns = ( '' === $heading );
+			$columns = ( '' === $heading && '' === $subtitle );
 			$split   = $columns ? $ts_article_body_columns( $body ) : null;
 			?>
 			<div class="ts-article__block ts-article__text<?php echo $columns ? ' ts-article__text--columns' : ''; ?>">
 				<div class="ts-article__text-inner">
-					<?php if ( '' !== $heading ) : ?>
-						<h2 class="ts-article__heading">
-							<?php echo nl2br( travelseen_format_title( $heading ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-						</h2>
+					<?php if ( '' !== $heading || '' !== $subtitle ) : ?>
+						<header class="ts-article__text-header">
+							<?php if ( '' !== $heading ) : ?>
+								<h2 class="ts-article__heading">
+									<?php echo nl2br( travelseen_format_title( $heading ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+								</h2>
+							<?php endif; ?>
+							<?php if ( '' !== $subtitle ) : ?>
+								<p class="ts-article__subtitle">
+									<?php echo nl2br( travelseen_format_title( $subtitle ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+								</p>
+							<?php endif; ?>
+						</header>
 					<?php endif; ?>
 					<?php if ( is_array( $split ) ) : ?>
 						<div class="ts-article__body ts-article__body--split">

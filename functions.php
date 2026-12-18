@@ -506,22 +506,28 @@ function travelseen_header_overlays_hero() {
 }
 
 /**
- * Render post titles with *emphasis* segments as italic IvyOra.
+ * Render inline *italic* and **bold** markers as safe HTML.
  *
- * @param string $title Raw post title.
+ * Process **bold** first so it is not treated as italic asterisks.
+ *
+ * @param string $text Raw text.
  * @return string Safe HTML.
  */
-function travelseen_format_title( $title ) {
-	$title = (string) $title;
-	if ( '' === $title ) {
+function travelseen_format_inline( $text ) {
+	$text = (string) $text;
+	if ( '' === $text ) {
 		return '';
 	}
 
-	$parts  = preg_split( '/(\*[^*]+\*)/', $title, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$parts  = preg_split( '/(\*\*[^*]+\*\*|\*[^*]+\*)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$output = '';
 
 	foreach ( (array) $parts as $part ) {
 		if ( '' === $part ) {
+			continue;
+		}
+		if ( preg_match( '/^\*\*([^*]+)\*\*$/', $part, $matches ) ) {
+			$output .= '<strong>' . esc_html( $matches[1] ) . '</strong>';
 			continue;
 		}
 		if ( preg_match( '/^\*([^*]+)\*$/', $part, $matches ) ) {
@@ -532,6 +538,17 @@ function travelseen_format_title( $title ) {
 	}
 
 	return $output;
+}
+
+/**
+ * Render post titles with *emphasis* segments as italic IvyOra.
+ * Also supports **bold** (same rules as travelseen_format_inline).
+ *
+ * @param string $title Raw post title.
+ * @return string Safe HTML.
+ */
+function travelseen_format_title( $title ) {
+	return travelseen_format_inline( $title );
 }
 
 /**
