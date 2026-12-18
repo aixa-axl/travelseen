@@ -215,10 +215,11 @@
   }
 
   /**
-   * Newsletter CreateSend embed —
-   * 1) First + Last UI fields sync into the single cm-name CreateSend field
-   * 2) Wrap First + Last into a two-up row when present
-   * 3) Move Submit next to email so desktop matches Figma
+   * Newsletter / popup CreateSend embed —
+   * 1) Split single cm-name into First + Last UI (Figma), sync back on submit
+   * 2) Wrap First + Last into a name row
+   * 3) Move Submit next to email so layout matches Figma
+   * 4) Placeholders + “Email address” label
    */
   const enhanceNewsletterCreateSend = function () {
     const findNameInput = function (form, kind) {
@@ -235,6 +236,9 @@
       );
       for (let i = 0; i < inputs.length; i += 1) {
         const input = inputs[i];
+        if (input.getAttribute('data-ts-cm-hidden-name') === '1') {
+          continue;
+        }
         const id = input.id || '';
         const nameAttr = input.getAttribute('name') || '';
         const placeholder = input.getAttribute('placeholder') || '';
@@ -261,14 +265,66 @@
       return input.closest('.ff-el-group, .form-group') || input.parentElement;
     };
 
+    const makeNameField = function (kind, id) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ts-cm-name-field';
+
+      const label = document.createElement('label');
+      label.setAttribute('for', id);
+      label.textContent = kind === 'first' ? 'First name' : 'Last name';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = id;
+      input.maxLength = 200;
+      input.autocomplete = kind === 'first' ? 'given-name' : 'family-name';
+      input.setAttribute(kind === 'first' ? 'data-ts-cm-first' : 'data-ts-cm-last', '1');
+      input.placeholder = kind === 'first' ? 'Your first name' : 'Your last name';
+
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      return { wrap: wrap, input: input };
+    };
+
     document.querySelectorAll('.ts-newsletter-embed .js-cm-form, .ts-newsletter-embed form').forEach(function (form) {
       if (form.getAttribute('data-ts-cm-enhanced') === '1') {
         return;
       }
 
-      const first = findNameInput(form, 'first');
-      const last = findNameInput(form, 'last');
+      let first = findNameInput(form, 'first');
+      let last = findNameInput(form, 'last');
       const name = form.querySelector('input[name="cm-name"]');
+
+      // CreateSend often ships a single “Name” field — split to First / Last for Figma.
+      if (name && (!first || !last)) {
+        const nameBlock = fieldBlock(name);
+        const insertParent = nameBlock && nameBlock.parentNode ? nameBlock.parentNode : form;
+        const beforeNode = nameBlock || name;
+
+        const uid = 'ts-cm-' + Math.random().toString(36).slice(2, 9);
+        const firstField = makeNameField('first', uid + '-first');
+        const lastField = makeNameField('last', uid + '-last');
+
+        const nameRow = document.createElement('div');
+        nameRow.className = 'ts-cm-name-row';
+        nameRow.appendChild(firstField.wrap);
+        nameRow.appendChild(lastField.wrap);
+        insertParent.insertBefore(nameRow, beforeNode);
+
+        // Keep cm-name for CreateSend, but hide the original “Name” UI.
+        name.setAttribute('data-ts-cm-hidden-name', '1');
+        name.tabIndex = -1;
+        name.setAttribute('aria-hidden', 'true');
+        if (nameBlock && nameBlock !== name) {
+          nameBlock.classList.add('ts-cm-name-hidden');
+          nameBlock.setAttribute('hidden', '');
+        } else {
+          name.setAttribute('hidden', '');
+        }
+
+        first = firstField.input;
+        last = lastField.input;
+      }
 
       if (first && last && name) {
         const syncName = function () {
@@ -286,7 +342,7 @@
         syncName();
       }
 
-      // Side-by-side First / Last (Stay inspired desktop + Weekly).
+      // Side-by-side First / Last when both already existed in the embed.
       if (first && last) {
         const firstBlock = fieldBlock(first);
         const lastBlock = fieldBlock(last);
@@ -303,6 +359,13 @@
           nameRow.appendChild(firstBlock);
           nameRow.appendChild(lastBlock);
         }
+
+        if (first && !first.getAttribute('placeholder')) {
+          first.placeholder = 'Your first name';
+        }
+        if (last && !last.getAttribute('placeholder')) {
+          last.placeholder = 'Your last name';
+        }
       }
 
       const email = form.querySelector('input[type="email"]');
@@ -310,6 +373,10 @@
       if (!email || !button) {
         form.setAttribute('data-ts-cm-enhanced', '1');
         return;
+      }
+
+      if (!email.getAttribute('placeholder')) {
+        email.placeholder = 'Your email address';
       }
 
       // Already joined.
@@ -324,10 +391,17 @@
         return;
       }
 
-      const label =
+      let label =
         (email.id ? form.querySelector('label[for="' + email.id + '"]') : null) ||
         emailBlock.querySelector('label') ||
         (emailBlock.parentElement ? emailBlock.parentElement.querySelector(':scope > label') : null);
+
+      if (label) {
+        const labelText = (label.textContent || '').replace(/\s+/g, ' ').trim();
+        if (/^email$/i.test(labelText)) {
+          label.textContent = 'Email address';
+        }
+      }
 
       const row = document.createElement('div');
       row.className = 'ts-cm-email-row';

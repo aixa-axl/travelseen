@@ -4397,6 +4397,7 @@
 }
 
 .ts-newsletter-embed .ts-cm-name-row > div,
+.ts-newsletter-embed .ts-cm-name-field,
 .ts-newsletter-embed .ff-el-group,
 .ts-newsletter-embed .form-group {
   display: flex;
@@ -4404,6 +4405,19 @@
   gap: 0; /* label spacing via margin-bottom: 8px */
   width: 100%;
   margin: 0;
+}
+
+.ts-newsletter-embed .ts-cm-name-hidden,
+.ts-newsletter-embed [data-ts-cm-hidden-name='1'] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 @media (max-width: 639px) {
@@ -4913,6 +4927,11 @@
 }
 
 /* Popup form: always stack First / Last (Figma); email + Subscribe join on wider screens */
+.ts-subscribe-popup .ts-newsletter-embed form,
+.ts-subscribe-popup .ts-newsletter-embed .js-cm-form {
+  gap: 1rem;
+}
+
 .ts-subscribe-popup .ts-newsletter-embed .ts-cm-name-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -4921,7 +4940,22 @@
 }
 
 .ts-subscribe-popup .ts-newsletter-embed label {
+  margin: 0 0 2px;
   color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed input[type="text"],
+.ts-subscribe-popup .ts-newsletter-embed input[type="email"] {
+  border: 1px solid #fff !important;
+  background: #fff !important;
+  color: #0c1535 !important;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed input::placeholder {
+  color: #0c1535 !important;
+  opacity: 0.55;
 }
 
 .ts-subscribe-popup .ts-newsletter-embed button[type="submit"],
@@ -4933,7 +4967,21 @@
 }
 
 .ts-subscribe-popup .ts-newsletter-embed button[type="submit"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
   background-color: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M2.003 5.884L10 9.882l7.997-3.999A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z' fill='black'/%3E%3Cpath d='M18 8.118L10 12.118 2 8.118V14a2 2 0 002 2h12a2 2 0 002-2V8.118z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M2.003 5.884L10 9.882l7.997-3.999A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z' fill='black'/%3E%3Cpath d='M18 8.118L10 12.118 2 8.118V14a2 2 0 002 2h12a2 2 0 002-2V8.118z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
 }
 
 .ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields {
