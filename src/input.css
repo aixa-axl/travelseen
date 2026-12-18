@@ -2850,6 +2850,17 @@
   /**
    * Article single — intro title card (no Been & Seen logo).
    */
+  .ts-article-intro__cat-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ts-article-intro__cat-link:hover,
+  .ts-article-intro__cat-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .ts-article-intro__title {
     font-size: 1.75rem; /* 28 */
   }
@@ -3248,6 +3259,17 @@
   /**
    * Been & Seen single — intro title card.
    */
+  .ts-bs-post-intro__cat-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ts-bs-post-intro__cat-link:hover,
+  .ts-bs-post-intro__cat-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .ts-bs-post-intro__inner {
     gap: 0;
   }

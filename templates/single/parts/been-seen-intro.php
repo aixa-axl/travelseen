@@ -37,8 +37,8 @@ if ( '' === $author ) {
 
 $date = get_the_date( 'F j, Y', $post_id );
 
-// Article page: all tags then categories (no card limit).
-$labels = travelseen_post_topic_labels( $post_id, 0 );
+// Article page: all categories then tags (no card limit). Categories link to archives.
+$topics = travelseen_post_topic_items( $post_id, 0 );
 
 $logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 
@@ -57,16 +57,26 @@ if ( '' === $title && '' === $standfirst ) {
 			decoding="async"
 		/>
 
-		<?php if ( $labels || $author || $date ) : ?>
+		<?php if ( $topics || $author || $date ) : ?>
 			<div class="ts-bs-post-intro__meta order-3 mt-4 flex w-full flex-col items-start gap-1 md:order-2 md:mt-6 md:items-center md:gap-2 xl:mt-6">
-				<?php if ( $labels ) : ?>
+				<?php if ( $topics ) : ?>
 					<p class="ts-bs-post-intro__cats m-0 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs font-semibold uppercase leading-normal text-primary md:justify-center md:gap-x-3 xl:text-sm">
 						<?php
 						$i     = 0;
-						$count = count( $labels );
-						foreach ( $labels as $label ) :
-							?>
-							<span><?php echo esc_html( $label ); ?></span>
+						$count = count( $topics );
+						foreach ( $topics as $topic ) :
+							$name = isset( $topic['name'] ) ? (string) $topic['name'] : '';
+							$url  = isset( $topic['url'] ) ? (string) $topic['url'] : '';
+							if ( '' === $name ) {
+								++$i;
+								continue;
+							}
+							if ( '' !== $url ) :
+								?>
+								<a class="ts-bs-post-intro__cat-link" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a>
+							<?php else : ?>
+								<span><?php echo esc_html( $name ); ?></span>
+							<?php endif; ?>
 							<?php if ( $i < $count - 1 ) : ?>
 								<span class="ts-bs-post-intro__cat-sep" aria-hidden="true">·</span>
 							<?php endif; ?>

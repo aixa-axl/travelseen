@@ -620,7 +620,15 @@ function travelseen_is_latest_from_jen_term( $term ) {
 	}
 
 	// Matches "Latest from Jen", latest-from-jen, latest_from_jen, etc.
-	return (bool) preg_match( '/latest[\s_\-]*from[\s_\-]*jen/', $haystack );
+	if ( preg_match( '/latest[\s_\-]*from[\s_\-]*jen/', $haystack ) ) {
+		return true;
+	}
+
+	// Exact "Jen" category slug or name.
+	$slug_l = strtolower( trim( $slug ) );
+	$name_l = strtolower( trim( $name ) );
+
+	return ( 'jen' === $slug_l || 'jen' === $name_l );
 }
 
 /**
@@ -973,20 +981,23 @@ function travelseen_posts_without_been_seen( $posts ) {
 }
 
 /**
- * Topic labels for a post: tags first, then categories (deduped by name).
+ * Topic items for a post (name + optional archive URL).
+ *
+ * Order: Jen category (when present) → other categories → tags (deduped).
+ * Categories include a term archive URL; tags do not.
  *
  * @param int  $post_id            Post ID.
- * @param int  $limit              Max labels (0 = all). Cards use 3.
+ * @param int  $limit              Max items (0 = all). Cards use 3.
  * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
- * @return string[] Display names in order.
+ * @return array<int, array{name: string, url: string, taxonomy: string}>
  */
-function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
+function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
 	$post_id = (int) $post_id;
 	$limit   = max( 0, (int) $limit );
 	$seen    = array();
-	$labels  = array();
+	$items   = array();
 
-	$add = static function ( $term ) use ( &$seen, &$labels, $exclude_been_seen ) {
+	$add = static function ( $term ) use ( &$seen, &$items, $exclude_been_seen ) {
 		if ( ! ( $term instanceof WP_Term ) ) {
 			return;
 		}
@@ -998,15 +1009,49 @@ function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_s
 				return;
 			}
 		}
-		$key = strtolower( trim( $term->name ) );
+
+		// Shorten “Latest from Jen” to “Jen” in topic lines.
+		$display = travelseen_is_latest_from_jen_term( $term ) ? 'Jen' : $term->name;
+		$key     = strtolower( trim( $display ) );
 		if ( '' === $key || isset( $seen[ $key ] ) ) {
 			return;
 		}
 		$seen[ $key ] = true;
-		$labels[]     = $term->name;
+
+		$url = '';
+		if ( 'category' === $term->taxonomy ) {
+			$link = get_category_link( (int) $term->term_id );
+			$url  = is_string( $link ) && ! is_wp_error( $link ) ? $link : '';
+		}
+
+		$items[] = array(
+			'name'     => $display,
+			'url'      => $url,
+			'taxonomy' => (string) $term->taxonomy,
+		);
 	};
 
-	// Tags first (TravelSeen Edit topics).
+	$jen_cats   = array();
+	$other_cats = array();
+	$cats       = get_the_category( $post_id );
+	if ( is_array( $cats ) ) {
+		foreach ( $cats as $term ) {
+			if ( travelseen_is_latest_from_jen_term( $term ) ) {
+				$jen_cats[] = $term;
+			} else {
+				$other_cats[] = $term;
+			}
+		}
+	}
+
+	// Jen first, then other categories, then tags.
+	foreach ( $jen_cats as $term ) {
+		$add( $term );
+	}
+	foreach ( $other_cats as $term ) {
+		$add( $term );
+	}
+
 	$tags = get_the_tags( $post_id );
 	if ( is_array( $tags ) ) {
 		foreach ( $tags as $term ) {
@@ -1014,33 +1059,35 @@ function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_s
 		}
 	}
 
-	// Then categories — Jen listed ahead of other categories when present.
-	$cats = get_the_category( $post_id );
-	if ( is_array( $cats ) && $cats ) {
-		$jen  = array();
-		$rest = array();
-		foreach ( $cats as $term ) {
-			if ( travelseen_is_latest_from_jen_term( $term ) ) {
-				$jen[] = $term;
-			} else {
-				$rest[] = $term;
-			}
-		}
-		foreach ( array_merge( $jen, $rest ) as $term ) {
-			$add( $term );
-		}
+	if ( $limit > 0 && count( $items ) > $limit ) {
+		$items = array_slice( $items, 0, $limit );
 	}
 
-	if ( $limit > 0 && count( $labels ) > $limit ) {
-		$labels = array_slice( $labels, 0, $limit );
-	}
-
-	return $labels;
+	return $items;
 }
 
 /**
- * Card topic line, e.g. "— Lifestyle, Travel, Hotels".
- * Tags first, then categories; max 3 items.
+ * Topic label names for a post.
+ *
+ * @param int  $post_id            Post ID.
+ * @param int  $limit              Max labels (0 = all). Cards use 3.
+ * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
+ * @return string[] Display names in order.
+ */
+function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
+	$names = array();
+	foreach ( travelseen_post_topic_items( $post_id, $limit, $exclude_been_seen ) as $item ) {
+		if ( ! empty( $item['name'] ) ) {
+			$names[] = $item['name'];
+		}
+	}
+
+	return $names;
+}
+
+/**
+ * Card topic line, e.g. "— Jen, Travel, Lifestyle".
+ * Jen first when present, then other categories, then tags; max 3.
  *
  * @param int  $post_id            Post ID.
  * @param bool $exclude_been_seen  When true, omit the Been & Seen category.

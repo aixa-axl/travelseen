@@ -38,8 +38,8 @@ if ( '' === $author ) {
 $date       = get_the_date( 'F j, Y', $post_id );
 $date_short = get_the_date( 'd F Y', $post_id );
 
-// Article page: all tags then categories (no card limit).
-$labels = travelseen_post_topic_labels( $post_id, 0 );
+// Article page: all categories then tags (no card limit). Categories link to archives.
+$topics = travelseen_post_topic_items( $post_id, 0 );
 
 if ( '' === $title && '' === $standfirst ) {
 	return;
@@ -47,14 +47,24 @@ if ( '' === $title && '' === $standfirst ) {
 ?>
 <section class="ts-article-intro bg-white text-primary" aria-label="<?php esc_attr_e( 'Article introduction', 'travelseen' ); ?>">
 	<div class="ts-article-intro__inner mx-auto flex w-full max-w-site flex-col items-center px-6 pb-4 pt-10 md:px-10 md:pb-10 md:pt-16 xl:px-10 xl:pb-10 xl:pt-20">
-		<?php if ( $labels ) : ?>
+		<?php if ( $topics ) : ?>
 			<p class="ts-article-intro__cats m-0 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-sans text-xs font-semibold uppercase leading-normal text-primary md:gap-x-3 xl:text-sm">
 				<?php
 				$i     = 0;
-				$count = count( $labels );
-				foreach ( $labels as $label ) :
-					?>
-					<span><?php echo esc_html( $label ); ?></span>
+				$count = count( $topics );
+				foreach ( $topics as $topic ) :
+					$name = isset( $topic['name'] ) ? (string) $topic['name'] : '';
+					$url  = isset( $topic['url'] ) ? (string) $topic['url'] : '';
+					if ( '' === $name ) {
+						++$i;
+						continue;
+					}
+					if ( '' !== $url ) :
+						?>
+						<a class="ts-article-intro__cat-link" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a>
+					<?php else : ?>
+						<span><?php echo esc_html( $name ); ?></span>
+					<?php endif; ?>
 					<?php if ( $i < $count - 1 ) : ?>
 						<span class="ts-article-intro__cat-sep" aria-hidden="true">·</span>
 					<?php endif; ?>
