@@ -91,7 +91,7 @@ if ( $cta_rel ) {
 $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 ?>
 <section
-	class="ts-bs-home relative w-full overflow-hidden bg-primary text-primary"
+	class="ts-bs-home group relative w-full overflow-hidden bg-primary text-primary<?php echo $cta_url ? ' ts-bs-home--linked' : ''; ?>"
 	aria-label="<?php esc_attr_e( 'Been & Seen feature', 'travelseen' ); ?>"
 >
 	<?php if ( $image_url ) : ?>
@@ -106,7 +106,7 @@ $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 
 	<?php if ( $cta_url ) : ?>
 		<a
-			class="absolute inset-0 z-[1] block md:hidden"
+			class="ts-bs-home__hit absolute inset-0 z-20 block"
 			href="<?php echo esc_url( $cta_url ); ?>"
 			<?php echo $link_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped attrs. ?>
 		>
@@ -125,16 +125,10 @@ $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 	/>
 
 	<?php if ( $has_copy ) : ?>
-		<div class="ts-bs-home__panel relative z-10">
+		<div class="ts-bs-home__panel pointer-events-none relative z-10">
 			<?php if ( '' !== $title ) : ?>
-				<h2 class="ts-bs-home__title m-0 font-display font-normal text-primary">
-					<?php if ( $cta_url ) : ?>
-						<a class="text-inherit no-underline transition hover:opacity-70" href="<?php echo esc_url( $cta_url ); ?>"<?php echo $link_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped attrs. ?>>
-							<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-						</a>
-					<?php else : ?>
-						<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-					<?php endif; ?>
+				<h2 class="ts-bs-home__title m-0 font-display font-normal text-primary transition group-hover:opacity-70">
+					<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 				</h2>
 			<?php endif; ?>
 
@@ -152,12 +146,8 @@ $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 				<?php endif; ?>
 
 				<?php if ( $cta_url ) : ?>
-					<p class="ts-bs-home__cta m-0 font-sans font-normal text-primary">
-						<a
-							class="text-inherit no-underline transition hover:opacity-70"
-							href="<?php echo esc_url( $cta_url ); ?>"
-							<?php echo $link_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped attrs. ?>
-						><?php echo esc_html( $cta_label ); ?></a>
+					<p class="ts-bs-home__cta m-0 font-sans font-normal text-primary transition group-hover:opacity-70">
+						<span><?php echo esc_html( $cta_label ); ?></span>
 					</p>
 				<?php endif; ?>
 			</div>

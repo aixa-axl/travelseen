@@ -2664,6 +2664,15 @@
     min-height: 39.4375rem; /* 631 */
   }
 
+  .ts-bs-home--linked {
+    cursor: pointer;
+  }
+
+  .ts-bs-home--linked .ts-bs-home__hit:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
   .ts-bs-home__logo {
     top: 5.375rem; /* 86 */
     left: 50%;
