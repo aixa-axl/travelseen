@@ -586,13 +586,15 @@ function travelseen_format_inline( $text ) {
 
 /**
  * Render post titles with *emphasis* segments as italic IvyOra.
+ * Italic segments get `ts-title-em` so CSS can put them on the next line.
  * Also supports **bold** (same rules as travelseen_format_inline).
  *
  * @param string $title Raw post title.
  * @return string Safe HTML.
  */
 function travelseen_format_title( $title ) {
-	return travelseen_format_inline( $title );
+	$html = travelseen_format_inline( $title );
+	return str_replace( '<em class="italic">', '<em class="italic ts-title-em">', $html );
 }
 
 /**

@@ -46,6 +46,18 @@
   }
 
   /**
+   * Title italics (*phrase*) always start on the next line, sitewide.
+   * Body / standfirst copy keeps italics inline.
+   */
+  h1 em.ts-title-em,
+  h2 em.ts-title-em,
+  h3 em.ts-title-em,
+  h4 em.ts-title-em {
+    display: block;
+    font-style: italic;
+  }
+
+  /**
    * Legal text — Privacy / Terms style pages.
    * Title = IvyOra page heading; H2/H3 = display subtitles; body = Inter.
    */
@@ -3276,6 +3288,11 @@
 
   .ts-bs-post-intro__title {
     font-size: 2.048rem; /* ~32.8px mobile Figma */
+  }
+
+  .ts-bs-post-intro__title em {
+    display: block;
+    font-style: italic;
   }
 
   @media (min-width: 768px) {
