@@ -303,6 +303,16 @@ function travelseen_subscribe_popup_enabled() {
 }
 
 /**
+ * Default CreateSend / Reach embed for the Subscribe popup (Figma field layout).
+ * First + Last sync into hidden cm-name; email + Subscribe are joined in JS.
+ *
+ * @return string
+ */
+function travelseen_subscribe_popup_default_crm_embed() {
+	return '<div><div><form class="js-cm-form" id="subForm" action="https://www.createsend.com/t/subscribeerror?description=" method="post" data-id="A61C50BEC994754B1D79C5819EC1255C84AB4FB833FBA234F116E9E48BE43C1D971C0186341FB561C6EEA5F22BB50FD41FDEFA72C4D7EBE6344742581FACE8F0"><div><div><label for="fieldFirstName">First name</label><input id="fieldFirstName" type="text" maxlength="200" data-ts-cm-first="1" placeholder="Your first name" autocomplete="given-name"></div><div><label for="fieldLastName">Last name</label><input id="fieldLastName" type="text" maxlength="200" data-ts-cm-last="1" placeholder="Your last name" autocomplete="family-name"></div><input id="fieldName" type="text" maxlength="200" name="cm-name" data-ts-cm-hidden-name="1" hidden aria-hidden="true" tabindex="-1"><div><label for="fieldEmail">Email address</label><input autocomplete="email" class="js-cm-email-input qa-input-email" id="fieldEmail" maxlength="200" name="cm-tdjutil-tdjutil" required type="email" placeholder="Your email address"></div></div><button type="submit">Subscribe</button></form></div></div><script type="text/javascript" src="https://js.createsend1.com/javascript/copypastesubscribeformlogic.js"></script>';
+}
+
+/**
  * Print the Subscribe button from options, or a default label.
  * Opens the Subscribe popup when enabled; otherwise uses the link field URL.
  *

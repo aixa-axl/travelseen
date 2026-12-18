@@ -31,6 +31,9 @@ $heading_1 = is_string( $heading_1 ) ? trim( $heading_1 ) : '';
 $heading_2 = is_string( $heading_2 ) ? trim( $heading_2 ) : '';
 $text      = is_string( $text ) ? trim( $text ) : '';
 $crm_embed = is_string( $crm_embed ) ? trim( $crm_embed ) : '';
+if ( '' === $crm_embed ) {
+	$crm_embed = travelseen_subscribe_popup_default_crm_embed();
+}
 
 if ( '' === $eyebrow ) {
 	$eyebrow = __( 'Travel Seen', 'travelseen' );
