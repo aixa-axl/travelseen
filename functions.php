@@ -973,34 +973,81 @@ function travelseen_posts_without_been_seen( $posts ) {
 }
 
 /**
- * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
- * “Latest from Jen” is listed first when present.
+ * Topic labels for a post: tags first, then categories (deduped by name).
  *
  * @param int  $post_id            Post ID.
- * @param bool $exclude_been_seen  When true, omit the Been & Seen term (logo covers it).
+ * @param int  $limit              Max labels (0 = all). Cards use 3.
+ * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
+ * @return string[] Display names in order.
+ */
+function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
+	$post_id = (int) $post_id;
+	$limit   = max( 0, (int) $limit );
+	$seen    = array();
+	$labels  = array();
+
+	$add = static function ( $term ) use ( &$seen, &$labels, $exclude_been_seen ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			return;
+		}
+		if ( 'category' === $term->taxonomy ) {
+			if ( 1 === (int) $term->term_id ) {
+				return; // Uncategorized.
+			}
+			if ( $exclude_been_seen && travelseen_is_been_seen_term( $term ) ) {
+				return;
+			}
+		}
+		$key = strtolower( trim( $term->name ) );
+		if ( '' === $key || isset( $seen[ $key ] ) ) {
+			return;
+		}
+		$seen[ $key ] = true;
+		$labels[]     = $term->name;
+	};
+
+	// Tags first (TravelSeen Edit topics).
+	$tags = get_the_tags( $post_id );
+	if ( is_array( $tags ) ) {
+		foreach ( $tags as $term ) {
+			$add( $term );
+		}
+	}
+
+	// Then categories — Jen listed ahead of other categories when present.
+	$cats = get_the_category( $post_id );
+	if ( is_array( $cats ) && $cats ) {
+		$jen  = array();
+		$rest = array();
+		foreach ( $cats as $term ) {
+			if ( travelseen_is_latest_from_jen_term( $term ) ) {
+				$jen[] = $term;
+			} else {
+				$rest[] = $term;
+			}
+		}
+		foreach ( array_merge( $jen, $rest ) as $term ) {
+			$add( $term );
+		}
+	}
+
+	if ( $limit > 0 && count( $labels ) > $limit ) {
+		$labels = array_slice( $labels, 0, $limit );
+	}
+
+	return $labels;
+}
+
+/**
+ * Card topic line, e.g. "— Lifestyle, Travel, Hotels".
+ * Tags first, then categories; max 3 items.
+ *
+ * @param int  $post_id            Post ID.
+ * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
  * @return string
  */
 function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = false ) {
-	$terms = get_the_category( $post_id );
-	if ( empty( $terms ) || is_wp_error( $terms ) ) {
-		return '';
-	}
-
-	$priority = array();
-	$rest     = array();
-
-	foreach ( $terms as $term ) {
-		if ( $exclude_been_seen && travelseen_is_been_seen_term( $term ) ) {
-			continue;
-		}
-		if ( travelseen_is_latest_from_jen_term( $term ) ) {
-			$priority[] = $term->name;
-		} else {
-			$rest[] = $term->name;
-		}
-	}
-
-	$names = array_merge( $priority, $rest );
+	$names = travelseen_post_topic_labels( $post_id, 3, $exclude_been_seen );
 	if ( ! $names ) {
 		return '';
 	}

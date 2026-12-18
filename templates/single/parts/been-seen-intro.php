@@ -37,28 +37,8 @@ if ( '' === $author ) {
 
 $date = get_the_date( 'F j, Y', $post_id );
 
-$labels = array();
-$cats   = get_the_category( $post_id );
-if ( is_array( $cats ) ) {
-	foreach ( $cats as $term ) {
-		if ( ! ( $term instanceof WP_Term ) ) {
-			continue;
-		}
-		if ( 1 === (int) $term->term_id ) {
-			continue; // Uncategorized.
-		}
-		$labels[ strtolower( $term->name ) ] = $term->name;
-	}
-}
-$tags = get_the_tags( $post_id );
-if ( is_array( $tags ) ) {
-	foreach ( $tags as $term ) {
-		if ( ! ( $term instanceof WP_Term ) ) {
-			continue;
-		}
-		$labels[ strtolower( $term->name ) ] = $term->name;
-	}
-}
+// Article page: all tags then categories (no card limit).
+$labels = travelseen_post_topic_labels( $post_id, 0 );
 
 $logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 
@@ -80,15 +60,16 @@ if ( '' === $title && '' === $standfirst ) {
 		<?php if ( $labels || $author || $date ) : ?>
 			<div class="ts-bs-post-intro__meta order-3 mt-4 flex w-full flex-col items-start gap-1 md:order-2 md:mt-6 md:items-center md:gap-2 xl:mt-6">
 				<?php if ( $labels ) : ?>
-					<p class="ts-bs-post-intro__cats m-0 flex flex-wrap items-center gap-1 font-sans text-xs font-semibold uppercase leading-normal text-primary md:justify-center md:gap-3 xl:text-sm">
+					<p class="ts-bs-post-intro__cats m-0 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs font-semibold uppercase leading-normal text-primary md:justify-center md:gap-x-3 xl:text-sm">
 						<?php
-						$i = 0;
+						$i     = 0;
+						$count = count( $labels );
 						foreach ( $labels as $label ) :
-							if ( $i > 0 ) {
-								echo '<span class="sr-only">, </span>';
-							}
 							?>
 							<span><?php echo esc_html( $label ); ?></span>
+							<?php if ( $i < $count - 1 ) : ?>
+								<span class="ts-bs-post-intro__cat-sep" aria-hidden="true">·</span>
+							<?php endif; ?>
 							<?php
 							++$i;
 						endforeach;

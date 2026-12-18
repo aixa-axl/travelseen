@@ -179,26 +179,8 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 			$has_disclosure = ( '' !== $disclosure_title || '' !== $disclosure_text );
 			$cta_class      = 'ts-bs-article__cta' . ( $has_disclosure ? '' : ' ts-bs-article__cta--no-disclosure' );
 
-			$tags    = array();
 			$post_id = get_the_ID();
-			$cats    = get_the_category( $post_id );
-			if ( is_array( $cats ) ) {
-				foreach ( $cats as $term ) {
-					if ( ! ( $term instanceof WP_Term ) || 1 === (int) $term->term_id ) {
-						continue;
-					}
-					$tags[ strtolower( $term->name ) ] = $term->name;
-				}
-			}
-			$post_tags = get_the_tags( $post_id );
-			if ( is_array( $post_tags ) ) {
-				foreach ( $post_tags as $term ) {
-					if ( ! ( $term instanceof WP_Term ) ) {
-						continue;
-					}
-					$tags[ strtolower( $term->name ) ] = $term->name;
-				}
-			}
+			$tags    = travelseen_post_topic_labels( $post_id, 0 );
 			?>
 			<div class="ts-bs-article__block ts-bs-article__cta-shell">
 				<section class="<?php echo esc_attr( $cta_class ); ?>" aria-label="<?php esc_attr_e( 'Plan your trip', 'travelseen' ); ?>">

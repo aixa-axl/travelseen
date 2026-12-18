@@ -2,7 +2,7 @@
 /**
  * Article single — intro / title card.
  *
- * Categories → byline → title → standfirst (all breakpoints).
+ * Topics (tags first, then categories) → byline → title → standfirst.
  * No Been & Seen logo (standard posts only).
  *
  * @package TravelSeen
@@ -38,28 +38,8 @@ if ( '' === $author ) {
 $date       = get_the_date( 'F j, Y', $post_id );
 $date_short = get_the_date( 'd F Y', $post_id );
 
-$labels = array();
-$cats   = get_the_category( $post_id );
-if ( is_array( $cats ) ) {
-	foreach ( $cats as $term ) {
-		if ( ! ( $term instanceof WP_Term ) ) {
-			continue;
-		}
-		if ( 1 === (int) $term->term_id ) {
-			continue; // Uncategorized.
-		}
-		$labels[ strtolower( $term->name ) ] = $term->name;
-	}
-}
-$tags = get_the_tags( $post_id );
-if ( is_array( $tags ) ) {
-	foreach ( $tags as $term ) {
-		if ( ! ( $term instanceof WP_Term ) ) {
-			continue;
-		}
-		$labels[ strtolower( $term->name ) ] = $term->name;
-	}
-}
+// Article page: all tags then categories (no card limit).
+$labels = travelseen_post_topic_labels( $post_id, 0 );
 
 if ( '' === $title && '' === $standfirst ) {
 	return;
