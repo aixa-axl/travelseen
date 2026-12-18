@@ -1,0 +1,46 @@
+{
+    "key": "group_travelseen_post_trending",
+    "title": "Trending",
+    "fields": [
+        {
+            "key": "field_ts_exclude_from_trending",
+            "label": "Exclude from Trending",
+            "name": "exclude_from_trending",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "When on, this post is hidden from the Trending page feed (last 30 days). Default is off — posts appear automatically.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "Hidden",
+            "ui_off_text": "Shown"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Per-post control for the Trending (last 30 days) feed.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1766067000
+}

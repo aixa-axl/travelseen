@@ -1096,6 +1096,72 @@ function travelseen_post_byline( $post_id = 0 ) {
 }
 
 /**
+ * Posts published in the last N days for the Trending page feed.
+ * Skips posts with Exclude from Trending turned on.
+ *
+ * @param int $count Max posts to return.
+ * @param int $days  Lookback window in days (default 30).
+ * @return WP_Post[]
+ */
+function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
+	$count = max( 1, min( 48, (int) $count ) );
+	$days  = max( 1, (int) $days );
+
+	$after = gmdate( 'Y-m-d H:i:s', time() - ( $days * DAY_IN_SECONDS ) );
+
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $count,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+		'date_query'          => array(
+			array(
+				'after'     => $after,
+				'inclusive' => true,
+				'column'    => 'post_date_gmt',
+			),
+		),
+		'meta_query'          => array(
+			'relation' => 'OR',
+			array(
+				'key'     => 'exclude_from_trending',
+				'compare' => 'NOT EXISTS',
+			),
+			array(
+				'key'     => 'exclude_from_trending',
+				'value'   => '0',
+				'compare' => '=',
+			),
+			array(
+				'key'     => 'exclude_from_trending',
+				'value'   => '',
+				'compare' => '=',
+			),
+		),
+	);
+
+	if ( is_singular( 'post' ) ) {
+		$query_args['post__not_in'] = array( (int) get_queried_object_id() );
+	}
+
+	$query = new WP_Query( $query_args );
+	$posts = array();
+
+	if ( ! empty( $query->posts ) ) {
+		foreach ( $query->posts as $post ) {
+			if ( $post instanceof WP_Post ) {
+				$posts[] = $post;
+			}
+		}
+	}
+
+	return $posts;
+}
+
+/**
  * Resolve posts for Trending / Edit layouts.
  *
  * Manual relationship selection wins. Otherwise returns the latest post
