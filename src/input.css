@@ -2732,8 +2732,21 @@
     max-width: 28.125rem; /* 450 */
   }
 
+  /* Opening copy: single column on mobile; Figma split from tablet up. */
   .ts-article__text--columns .ts-article__text-inner {
-    max-width: 100%;
+    max-width: 28.125rem; /* 450 — mobile single column */
+    width: 100%;
+  }
+
+  .ts-article__body--split {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+  }
+
+  .ts-article__col {
+    min-width: 0;
   }
 
   .ts-article__heading {
@@ -2756,15 +2769,18 @@
     text-align: left;
   }
 
-  .ts-article__body p {
+  .ts-article__body p,
+  .ts-article__col p {
     margin: 0 0 1em;
   }
 
-  .ts-article__body p:last-child {
+  .ts-article__body p:last-child,
+  .ts-article__col p:last-child {
     margin-bottom: 0;
   }
 
-  .ts-article__body em {
+  .ts-article__body em,
+  .ts-article__col em {
     font-style: italic;
   }
 
@@ -2856,18 +2872,26 @@
       gap: 2rem;
     }
 
+    /*
+     * Opening copy — Figma 6329:18018 (1280 artboard):
+     * two 222px columns, 40px gutter, centred (398px side inset).
+     */
+    .ts-article__text--columns {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
     .ts-article__text--columns .ts-article__text-inner {
-      max-width: 52rem;
+      max-width: 30.25rem; /* 484 = 222 + 40 + 222 */
+      width: 100%;
     }
 
-    .ts-article__text--columns .ts-article__body {
-      column-count: 2;
-      column-gap: 2.5rem;
-      text-align: justify;
-    }
-
-    .ts-article__text--columns .ts-article__body p {
-      break-inside: avoid;
+    .ts-article__body--split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 13.875rem)); /* 222 */
+      justify-content: center;
+      column-gap: 2.5rem; /* 40 */
+      row-gap: 0;
     }
 
     .ts-article__heading {
@@ -2900,8 +2924,13 @@
       padding: 2.5rem 2.5rem;
     }
 
+    .ts-article__text--columns {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
     .ts-article__text--columns .ts-article__text-inner {
-      max-width: 53.75rem;
+      max-width: 30.25rem; /* keep Figma 484 centred in 1280 */
     }
 
     .ts-article__heading {

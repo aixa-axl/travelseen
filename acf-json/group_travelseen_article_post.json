@@ -69,7 +69,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Optional. Leave empty for the opening two-column body (tablet/desktop). With a heading, body stays a single centered column. Press Enter for a new line. Wrap italic words in *asterisks*.",
+                            "instructions": "Optional. Leave empty for the opening two-column body (tablet/desktop — first half of paragraphs left, rest right, matching Figma). With a heading, body stays a single centered column. Press Enter for a new line. Wrap italic words in *asterisks*.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

@@ -33,6 +33,35 @@ $ts_article_body_html = static function ( $body ) {
 
 	return is_string( $html ) ? $html : '';
 };
+
+/**
+ * Split body into two column HTML chunks (Figma opening copy).
+ * First half of paragraphs → left; remainder → right.
+ *
+ * @param string $body Raw body text.
+ * @return array{0:string,1:string}|null
+ */
+$ts_article_body_columns = static function ( $body ) use ( $ts_article_body_html ) {
+	$html = $ts_article_body_html( $body );
+	if ( '' === $html ) {
+		return null;
+	}
+
+	preg_match_all( '/<p\b[^>]*>.*?<\/p>/isu', $html, $matches );
+	$paragraphs = isset( $matches[0] ) ? $matches[0] : array();
+	if ( count( $paragraphs ) < 2 ) {
+		return null;
+	}
+
+	$mid   = (int) ceil( count( $paragraphs ) / 2 );
+	$left  = array_slice( $paragraphs, 0, $mid );
+	$right = array_slice( $paragraphs, $mid );
+
+	return array(
+		implode( '', $left ),
+		implode( '', $right ),
+	);
+};
 ?>
 <section class="ts-article bg-white text-primary" aria-label="<?php esc_attr_e( 'Article', 'travelseen' ); ?>">
 	<?php
@@ -48,8 +77,9 @@ $ts_article_body_html = static function ( $body ) {
 			if ( '' === $heading && '' === $body ) {
 				continue;
 			}
-			// Opening / heading-less blocks use a two-column body on tablet+.
+			// Opening / heading-less blocks: two discrete columns (Figma 6329:18018).
 			$columns = ( '' === $heading );
+			$split   = $columns ? $ts_article_body_columns( $body ) : null;
 			?>
 			<div class="ts-article__block ts-article__text<?php echo $columns ? ' ts-article__text--columns' : ''; ?>">
 				<div class="ts-article__text-inner">
@@ -58,7 +88,16 @@ $ts_article_body_html = static function ( $body ) {
 							<?php echo nl2br( travelseen_format_title( $heading ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 						</h2>
 					<?php endif; ?>
-					<?php if ( '' !== $body ) : ?>
+					<?php if ( is_array( $split ) ) : ?>
+						<div class="ts-article__body ts-article__body--split">
+							<div class="ts-article__col">
+								<?php echo wp_kses_post( $split[0] ); ?>
+							</div>
+							<div class="ts-article__col">
+								<?php echo wp_kses_post( $split[1] ); ?>
+							</div>
+						</div>
+					<?php elseif ( '' !== $body ) : ?>
 						<div class="ts-article__body">
 							<?php echo wp_kses_post( $ts_article_body_html( $body ) ); ?>
 						</div>
