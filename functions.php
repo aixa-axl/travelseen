@@ -948,6 +948,31 @@ function travelseen_posts_without_latest_from_jen( $posts ) {
 }
 
 /**
+ * Drop Been & Seen posts from a list (pinned/relationship picks).
+ *
+ * @param WP_Post[] $posts Posts.
+ * @return WP_Post[]
+ */
+function travelseen_posts_without_been_seen( $posts ) {
+	if ( ! is_array( $posts ) || ! $posts ) {
+		return array();
+	}
+
+	$filtered = array();
+	foreach ( $posts as $post ) {
+		if ( ! ( $post instanceof WP_Post ) ) {
+			continue;
+		}
+		if ( travelseen_post_has_been_seen( $post->ID ) ) {
+			continue;
+		}
+		$filtered[] = $post;
+	}
+
+	return $filtered;
+}
+
+/**
  * Category labels for a post card, e.g. "— Hotels" or "— Hotels, Trends".
  * “Latest from Jen” is listed first when present.
  *
@@ -1211,6 +1236,9 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 		$taxonomy = 'category';
 	}
 
+	// Edit (tag filters): keep Jenside + Been & Seen off that feed.
+	$is_edit_tags = ( 'post_tag' === $taxonomy );
+
 	if ( is_array( $selected ) && $selected ) {
 		$posts = array();
 		foreach ( $selected as $item ) {
@@ -1227,7 +1255,11 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 			}
 		}
 		// Latest from Jen belongs on Jenside Track only.
-		return travelseen_posts_without_latest_from_jen( $posts );
+		$posts = travelseen_posts_without_latest_from_jen( $posts );
+		if ( $is_edit_tags ) {
+			$posts = travelseen_posts_without_been_seen( $posts );
+		}
+		return $posts;
 	}
 
 	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
@@ -1264,6 +1296,11 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 		// Keep Jen posts only when this section is explicitly the Jen category.
 		if ( 'category' !== $taxonomy || ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
 			$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+		}
+
+		// TravelSeen Edit tag feeds never include Been & Seen diary posts.
+		if ( $is_edit_tags ) {
+			$query_args = travelseen_query_args_exclude_been_seen( $query_args );
 		}
 
 		$query = new WP_Query( $query_args );
@@ -1340,7 +1377,12 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), 
 		if ( $exclude_id ) {
 			$args['post__not_in'] = array( $exclude_id );
 		}
-		return travelseen_query_args_exclude_latest_from_jen( $args );
+		$args = travelseen_query_args_exclude_latest_from_jen( $args );
+		// TravelSeen Edit (tag filters): also exclude Been & Seen.
+		if ( 'post_tag' === $taxonomy ) {
+			$args = travelseen_query_args_exclude_been_seen( $args );
+		}
+		return $args;
 	};
 
 	if ( ! $term_ids ) {
