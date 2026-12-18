@@ -46,6 +46,158 @@
   }
 
   /**
+   * Legal text — Privacy / Terms style pages.
+   * Title = IvyOra page heading; H2/H3 = display subtitles; body = Inter.
+   */
+  .ts-legal__inner {
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .ts-legal__title {
+    margin: 0;
+    width: 100%;
+    max-width: 42.5rem;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.75rem; /* 28 — matches article intro mobile */
+    font-weight: 400;
+    line-height: 1.15;
+    color: #0c1535;
+  }
+
+  .ts-legal__title em {
+    font-style: italic;
+  }
+
+  .ts-legal__content {
+    width: 100%;
+    max-width: 42.5rem; /* readable legal column */
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.875rem; /* 14 — article body */
+    font-weight: 400;
+    line-height: 1.5;
+    color: #0c1535;
+  }
+
+  .ts-legal__content > *:first-child {
+    margin-top: 0;
+  }
+
+  .ts-legal__content > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .ts-legal__content p {
+    margin: 0 0 1em;
+  }
+
+  .ts-legal__content h2 {
+    margin: 2rem 0 0.75rem;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1.25rem; /* 20 */
+    font-weight: 400;
+    line-height: 1.25;
+    color: #0c1535;
+  }
+
+  .ts-legal__content h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-family: IvyOra Display, Georgia, serif;
+    font-size: 1rem; /* 16 — subtitle scale */
+    font-weight: 400;
+    line-height: 1.3;
+    color: #0c1535;
+  }
+
+  .ts-legal__content h2:first-child,
+  .ts-legal__content h3:first-child {
+    margin-top: 0;
+  }
+
+  .ts-legal__content h2 em,
+  .ts-legal__content h3 em {
+    font-style: italic;
+  }
+
+  .ts-legal__content strong,
+  .ts-legal__content b {
+    font-weight: 700;
+  }
+
+  .ts-legal__content em,
+  .ts-legal__content i {
+    font-style: italic;
+  }
+
+  .ts-legal__content a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+  }
+
+  .ts-legal__content ul,
+  .ts-legal__content ol {
+    margin: 0 0 1em;
+    padding-left: 1.25rem;
+  }
+
+  .ts-legal__content li {
+    margin: 0 0 0.4em;
+    padding-left: 0.25rem;
+  }
+
+  .ts-legal__content li:last-child {
+    margin-bottom: 0;
+  }
+
+  .ts-legal__content ul {
+    list-style: disc;
+  }
+
+  .ts-legal__content ol {
+    list-style: decimal;
+  }
+
+  .ts-legal__content li > ul,
+  .ts-legal__content li > ol {
+    margin: 0.4em 0 0;
+  }
+
+  @media (min-width: 768px) {
+    .ts-legal__inner {
+      gap: 2.5rem;
+    }
+
+    .ts-legal__title {
+      font-size: 2.5rem; /* 40 */
+    }
+
+    .ts-legal__content {
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .ts-legal__content h2 {
+      margin-top: 2.5rem;
+      font-size: 1.5rem; /* 24 — article heading tablet */
+    }
+
+    .ts-legal__content h3 {
+      font-size: 1.125rem; /* 18 — article subtitle tablet */
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-legal__title {
+      font-size: 3.5rem; /* 56 — article intro desktop */
+    }
+
+    .ts-legal__content h2 {
+      font-size: 1.5rem;
+    }
+  }
+
+  /**
    * Work with us editorial — navy band + composite phone-strip slides.
    * Mobile/tablet: centered white title, full-width slide, centered pager.
    * Desktop: white title card top-left, slide right, pager bottom-right.

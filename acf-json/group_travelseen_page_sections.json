@@ -3472,6 +3472,56 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_ts_legal_text": {
+                    "key": "layout_ts_legal_text",
+                    "name": "legal_text",
+                    "label": "Legal text",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ts_legal_text_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Page heading (IvyOra Display). Use *word* for italic.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Privacy Policy",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_ts_legal_text_content",
+                            "label": "Body",
+                            "name": "content",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "Legal copy. Bold / italic, bullet & numbered lists, links, and Paragraph → Heading 2 / 3 for section titles.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 0,
+                            "delay": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 0,
@@ -3507,5 +3557,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797531000
+    "modified": 1766058660
 }
