@@ -2326,7 +2326,12 @@
   }
 
   .ts-subscribe-btn {
-    @apply inline-flex items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 font-sans text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
+  }
+
+  button.ts-subscribe-btn {
+    appearance: none;
+    font: inherit;
   }
 
   .ts-footer-link {
@@ -4742,5 +4747,291 @@
     background: #0c1535 !important;
     color: #fff !important;
     padding: 0.5rem 0.85rem !important;
+  }
+}
+
+/**
+ * Site-wide Subscribe popup — navy card over full-bleed image (Figma 6329:22082).
+ */
+.ts-subscribe-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.ts-subscribe-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ts-subscribe-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(12, 21, 53, 0.45);
+  cursor: pointer;
+}
+
+.ts-subscribe-popup__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ts-subscribe-popup__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-width: 28.25rem; /* 452 */
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
+}
+
+.ts-subscribe-popup__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.ts-subscribe-popup__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 28rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  background: #0c1535;
+  color: #fff;
+}
+
+.ts-subscribe-popup__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+}
+
+.ts-subscribe-popup__eyebrow {
+  margin: 0;
+  width: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.875rem; /* 14 */
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ts-subscribe-popup__heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  color: #fff;
+}
+
+.ts-subscribe-popup__heading-line {
+  display: block;
+  font-family: IvyOra Display, Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+}
+
+.ts-subscribe-popup__heading-line--lg {
+  font-size: 2.125rem; /* ~34 mobile */
+}
+
+.ts-subscribe-popup__heading-line--md {
+  font-size: 1.75rem; /* ~28 mobile */
+}
+
+.ts-subscribe-popup__heading em,
+.ts-subscribe-popup__heading .italic {
+  font-style: italic;
+  font-family: IvyOra Display, Georgia, serif;
+}
+
+.ts-subscribe-popup__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.ts-subscribe-popup__text > p {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.ts-subscribe-popup__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.ts-subscribe-popup__embed {
+  width: 100%;
+}
+
+/* Popup form: always stack First / Last (Figma); email + Subscribe join on wider screens */
+.ts-subscribe-popup .ts-newsletter-embed .ts-cm-name-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed label {
+  color: #fff;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed button[type="submit"],
+.ts-subscribe-popup .ts-newsletter-embed input[type="submit"],
+.ts-subscribe-popup .ts-newsletter-embed .ff-btn-submit {
+  background: #0c1535 !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed button[type="submit"]::before {
+  background-color: #fff;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields {
+  flex-direction: column;
+  border: 0;
+  background: transparent;
+  gap: 0.75rem;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
+  border: 1px solid #fff !important;
+  background: #fff !important;
+}
+
+.ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+  width: 100% !important;
+}
+
+.ts-subscribe-popup__privacy {
+  margin: 0;
+  width: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff;
+}
+
+.ts-subscribe-popup__privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.ts-subscribe-popup__social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding-top: 0.5rem;
+}
+
+.ts-subscribe-popup__social-label {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .ts-subscribe-popup {
+    padding: 3.8rem 6.5rem; /* ~61 / 104 */
+  }
+
+  .ts-subscribe-popup__card {
+    min-height: 32.4rem; /* 519 */
+    padding: 0.75rem 1.5rem; /* 12 / 24 */
+    gap: 1.5rem;
+  }
+
+  .ts-subscribe-popup__copy {
+    gap: 1rem;
+  }
+
+  .ts-subscribe-popup__heading-line--lg {
+    font-size: 3rem; /* 48 */
+  }
+
+  .ts-subscribe-popup__heading-line--md {
+    font-size: 2.25rem; /* 36 */
+  }
+
+  .ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+  }
+
+  .ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields input[type="email"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 42px;
+    border: 1px solid #fff !important;
+    border-right: 0 !important;
+  }
+
+  .ts-subscribe-popup .ts-newsletter-embed .ts-cm-email-row__fields button[type="submit"] {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: 8.5rem;
+    min-height: 42px;
+    margin: 0 !important;
   }
 }

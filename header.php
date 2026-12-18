@@ -2,9 +2,9 @@
 /**
  * Theme header — desktop / tablet / mobile from TravelSeen Figma.
  *
- * Options (Header & Footer → Header):
+ * Options (Header & Footer → Header / Subscribe popup):
  * header_logo, header_tagline, header_nav_links, header_button,
- * header_social, header_menu_tagline.
+ * header_social, header_menu_tagline; subscribe_popup_* opens from Subscribe.
  *
  * @package TravelSeen
  */

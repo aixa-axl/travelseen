@@ -128,6 +128,8 @@ $col_list        = 'm-0 flex list-none flex-wrap items-center justify-center gap
 	</div>
 </footer>
 
+<?php include TRAVELSEEN_DIR . '/templates/parts/subscribe-popup.php'; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

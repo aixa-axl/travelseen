@@ -167,7 +167,7 @@
             "name": "header_button",
             "aria-label": "",
             "type": "link",
-            "instructions": "Desktop header and mobile menu Subscribe CTA.",
+            "instructions": "Optional. When the Subscribe popup is enabled, the button opens the popup (URL ignored). When the popup is off, this link is used instead.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -196,6 +196,352 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_tab",
+            "label": "Subscribe popup",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ts_subscribe_popup_enabled",
+            "label": "Enable popup",
+            "name": "subscribe_popup_enabled",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Site-wide subscribe modal. Opens from the header Subscribe button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+        },
+        {
+            "key": "field_ts_subscribe_popup_first_visit",
+            "label": "Show on first visit",
+            "name": "subscribe_popup_first_visit",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Auto-open once per browser (localStorage) after a short delay.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+        },
+        {
+            "key": "field_ts_subscribe_popup_delay",
+            "label": "First-visit delay (ms)",
+            "name": "subscribe_popup_delay",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Milliseconds before auto-open. Default 2000.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    },
+                    {
+                        "field": "field_ts_subscribe_popup_first_visit",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 2000,
+            "min": 0,
+            "max": 30000,
+            "step": 100,
+            "placeholder": "2000",
+            "prepend": "",
+            "append": "ms"
+        },
+        {
+            "key": "field_ts_subscribe_popup_image",
+            "label": "Background image",
+            "name": "subscribe_popup_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Full-bleed beach/lifestyle photo behind the navy card.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_ts_subscribe_popup_eyebrow",
+            "label": "Eyebrow",
+            "name": "subscribe_popup_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Travel Seen",
+            "maxlength": "",
+            "placeholder": "Travel Seen",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_heading_1",
+            "label": "Heading line 1",
+            "name": "subscribe_popup_heading_1",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Use *word* for italic, e.g. *Love* to travel?",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "*Love* to travel?",
+            "maxlength": "",
+            "placeholder": "*Love* to travel?",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_heading_2",
+            "label": "Heading line 2",
+            "name": "subscribe_popup_heading_2",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Use *words* for italic, e.g. You’ve come to the *right place*",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "You’ve come to the *right place*",
+            "maxlength": "",
+            "placeholder": "You’ve come to the *right place*",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_text",
+            "label": "Body text",
+            "name": "subscribe_popup_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Separate paragraphs with a blank line.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Sign up for a little escapism with our Travel Edit, sent right to your inbox every week.",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_crm_embed",
+            "label": "Reach CRM embed code",
+            "name": "subscribe_popup_crm_embed",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Paste the Reach CRM form embed HTML/script. Theme styles inputs/labels/buttons to match the navy card.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 6,
+            "placeholder": "<!-- Reach CRM embed -->",
+            "new_lines": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_privacy_text",
+            "label": "Privacy note",
+            "name": "subscribe_popup_privacy_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Use [privacy] where the Privacy Policy link should appear.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Unsubscribe any time. Read our [privacy] here",
+            "maxlength": "",
+            "placeholder": "Unsubscribe any time. Read our [privacy] here",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ts_subscribe_popup_privacy_link",
+            "label": "Privacy Policy link",
+            "name": "subscribe_popup_privacy_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Linked from the [privacy] token. Label defaults to “Privacy Policy”.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_ts_subscribe_popup_show_social",
+            "label": "Show social icons",
+            "name": "subscribe_popup_show_social",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "“Follow us” row under the form (uses Header → Social links).",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ts_subscribe_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "Show",
+            "ui_off_text": "Hide"
         },
         {
             "key": "field_ts_footer_tab",
@@ -531,5 +877,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765812000
+    "modified": 1766055780
 }

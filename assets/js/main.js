@@ -45,6 +45,10 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
+        const popup = document.querySelector('[data-subscribe-popup].is-open');
+        if (popup) {
+          return;
+        }
         closeMenu();
       }
     });
@@ -54,6 +58,9 @@
         closeMenu();
       }
     });
+
+    // Expose for Subscribe popup so mobile menu closes when opening the form.
+    window.tsCloseMobileMenu = closeMenu;
   }
 
   /**
@@ -530,4 +537,120 @@
       });
     });
   });
+
+  /**
+   * Subscribe popup — nav Subscribe + optional first-visit auto-open.
+   */
+  (function initSubscribePopup() {
+    const popup = document.querySelector('[data-subscribe-popup]');
+    if (!popup) {
+      return;
+    }
+
+    const storageKey = 'ts_subscribe_popup_seen';
+    const openers = document.querySelectorAll('[data-subscribe-open]');
+    const closers = popup.querySelectorAll('[data-subscribe-close]');
+    let lastFocus = null;
+
+    const isOpen = function () {
+      return popup.classList.contains('is-open');
+    };
+
+    const markSeen = function () {
+      try {
+        window.localStorage.setItem(storageKey, '1');
+      } catch (err) {
+        // Ignore private-mode / blocked storage.
+      }
+    };
+
+    const openPopup = function (fromAuto) {
+      if (isOpen()) {
+        return;
+      }
+      lastFocus = document.activeElement;
+      popup.hidden = false;
+      // Force reflow so opacity transition runs.
+      void popup.offsetWidth;
+      popup.classList.add('is-open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('overflow-hidden');
+
+      if (typeof window.tsCloseMobileMenu === 'function') {
+        window.tsCloseMobileMenu();
+      }
+
+      const closeBtn = popup.querySelector('[data-subscribe-close]');
+      if (closeBtn && typeof closeBtn.focus === 'function') {
+        closeBtn.focus();
+      }
+
+      if (fromAuto) {
+        markSeen();
+      }
+
+      enhanceNewsletterCreateSend();
+    };
+
+    const closePopup = function () {
+      if (!isOpen()) {
+        return;
+      }
+      popup.classList.remove('is-open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('overflow-hidden');
+      markSeen();
+
+      window.setTimeout(function () {
+        if (!isOpen()) {
+          popup.hidden = true;
+        }
+      }, 300);
+
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+      }
+    };
+
+    openers.forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        openPopup(false);
+      });
+    });
+
+    closers.forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        closePopup();
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) {
+        event.preventDefault();
+        closePopup();
+      }
+    });
+
+    const allowFirstVisit = popup.getAttribute('data-first-visit') === '1';
+    const delay = parseInt(popup.getAttribute('data-delay') || '2000', 10);
+
+    if (allowFirstVisit) {
+      let seen = false;
+      try {
+        seen = window.localStorage.getItem(storageKey) === '1';
+      } catch (err) {
+        seen = false;
+      }
+
+      if (!seen) {
+        window.setTimeout(function () {
+          if (!seen && !isOpen()) {
+            openPopup(true);
+          }
+        }, isNaN(delay) ? 2000 : delay);
+      }
+    }
+  })();
 })();

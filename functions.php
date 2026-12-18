@@ -286,20 +286,54 @@ function travelseen_the_social_icons( $class = 'm-0 flex list-none items-center 
 }
 
 /**
+ * Whether the site-wide Subscribe popup is enabled in options.
+ *
+ * @return bool
+ */
+function travelseen_subscribe_popup_enabled() {
+	if ( ! function_exists( 'get_field' ) ) {
+		return false;
+	}
+	$value = get_field( 'subscribe_popup_enabled', 'option' );
+	// Unsaved options: match ACF default (On).
+	if ( null === $value ) {
+		return true;
+	}
+	return (bool) $value;
+}
+
+/**
  * Print the Subscribe button from options, or a default label.
+ * Opens the Subscribe popup when enabled; otherwise uses the link field URL.
  *
  * @param array|false $button Link field.
  * @param string      $class  Button classes.
  */
 function travelseen_the_subscribe_button( $button, $class = 'ts-subscribe-btn' ) {
-	$mail = TRAVELSEEN_URI . '/assets/images/icons/mail.svg';
-	$icon = sprintf(
+	$mail  = TRAVELSEEN_URI . '/assets/images/icons/mail.svg';
+	$icon  = sprintf(
 		'<img src="%s" alt="" width="20" height="20" class="block size-5" />',
 		esc_url( $mail )
 	);
+	$title = ! empty( $button['title'] ) ? $button['title'] : __( 'Subscribe', 'travelseen' );
+
+	if ( travelseen_subscribe_popup_enabled() ) {
+		?>
+		<button
+			type="button"
+			class="<?php echo esc_attr( $class ); ?>"
+			data-subscribe-open
+			aria-haspopup="dialog"
+			aria-controls="ts-subscribe-popup"
+		>
+			<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span><?php echo esc_html( $title ); ?></span>
+		</button>
+		<?php
+		return;
+	}
 
 	if ( ! empty( $button['url'] ) ) {
-		$title  = ! empty( $button['title'] ) ? $button['title'] : __( 'Subscribe', 'travelseen' );
 		$target = ! empty( $button['target'] ) ? $button['target'] : '';
 		$rel    = '_blank' === $target ? 'noopener noreferrer' : '';
 		?>
@@ -318,7 +352,7 @@ function travelseen_the_subscribe_button( $button, $class = 'ts-subscribe-btn' )
 	?>
 	<span class="<?php echo esc_attr( $class ); ?>">
 		<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<span><?php esc_html_e( 'Subscribe', 'travelseen' ); ?></span>
+		<span><?php echo esc_html( $title ); ?></span>
 	</span>
 	<?php
 }
