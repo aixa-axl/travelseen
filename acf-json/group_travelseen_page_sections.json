@@ -923,7 +923,7 @@
                             "name": "feed_source",
                             "aria-label": "",
                             "type": "select",
-                            "instructions": "Category / author = normal Category Posts behaviour. Last 30 days = Trending page auto feed. Hide any post via its sidebar \u201cExclude from Trending\u201d toggle.",
+                            "instructions": "Category / author = normal Category Posts behaviour. Last 30 days = posts in the Trending category from the last 30 days. Hide any of those via the post sidebar \u201cExclude from Trending\u201d toggle.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3607,5 +3607,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766067600
+    "modified": 1766068200
 }

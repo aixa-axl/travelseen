@@ -8,7 +8,7 @@
             "name": "exclude_from_trending",
             "aria-label": "",
             "type": "true_false",
-            "instructions": "When on, this post is hidden from the Trending page feed (last 30 days). Default is off — posts appear automatically.",
+            "instructions": "Only applies to posts in the Trending category. When on, this post is hidden from the Trending page (last 30 days feed). Default is off — Trending-category posts appear automatically.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -42,5 +42,5 @@
     "description": "Per-post control for the Trending (last 30 days) feed.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766067000
+    "modified": 1766068200
 }
