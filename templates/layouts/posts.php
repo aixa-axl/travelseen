@@ -36,7 +36,15 @@ if ( is_array( $categories ) ) {
 	}
 }
 
-$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
+// Regular article singles: always exact card count (3 → 3, 4 → 4).
+// No category → any topic except Jenside / Been & Seen.
+$is_article_posts = is_singular( 'post' ) && ! travelseen_post_has_been_seen( (int) get_queried_object_id() );
+
+if ( $is_article_posts ) {
+	$posts = travelseen_article_posts_layout_posts( $selected, (int) $posts_count, $term_ids );
+} else {
+	$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
+}
 
 if ( ! $posts ) {
 	return;

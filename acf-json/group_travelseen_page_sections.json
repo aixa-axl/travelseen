@@ -1842,7 +1842,7 @@
                             "name": "posts_count",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many cards to show (default 4). With Fill container width on, e.g. 3 posts share the full row equally.",
+                            "instructions": "How many cards to show (default 4). On article posts this is exact (3 shows 3). With no category, auto picks exclude Jenside and Been & Seen. With Fill container width on, e.g. 3 posts share the full row equally.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

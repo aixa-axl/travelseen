@@ -692,6 +692,193 @@ function travelseen_query_args_exclude_latest_from_jen( $args ) {
 }
 
 /**
+ * Term IDs for Been & Seen categories (and matching children by name/slug).
+ *
+ * @return int[]
+ */
+function travelseen_been_seen_term_ids() {
+	static $ids = null;
+	if ( null !== $ids ) {
+		return $ids;
+	}
+
+	$ids   = array();
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => false,
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		$ids = array();
+		return $ids;
+	}
+
+	foreach ( $terms as $term ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+		if ( travelseen_is_been_seen_term( $term ) ) {
+			$ids[] = (int) $term->term_id;
+			continue;
+		}
+		$ancestors = get_ancestors( (int) $term->term_id, 'category' );
+		foreach ( $ancestors as $ancestor_id ) {
+			$ancestor = get_term( (int) $ancestor_id, 'category' );
+			if ( travelseen_is_been_seen_term( $ancestor ) ) {
+				$ids[] = (int) $term->term_id;
+				break;
+			}
+		}
+	}
+
+	$ids = array_values( array_unique( array_map( 'intval', $ids ) ) );
+	return $ids;
+}
+
+/**
+ * Add tax_query so Been & Seen posts are excluded.
+ *
+ * @param array $args WP_Query args.
+ * @return array
+ */
+function travelseen_query_args_exclude_been_seen( $args ) {
+	$bs_ids = travelseen_been_seen_term_ids();
+	if ( ! $bs_ids ) {
+		return $args;
+	}
+
+	$clause = array(
+		'taxonomy' => 'category',
+		'field'    => 'term_id',
+		'terms'    => $bs_ids,
+		'operator' => 'NOT IN',
+	);
+
+	if ( empty( $args['tax_query'] ) || ! is_array( $args['tax_query'] ) ) {
+		$args['tax_query'] = array( $clause );
+		return $args;
+	}
+
+	$tax_query = $args['tax_query'];
+	unset( $tax_query['relation'] );
+	$clauses = array_values( $tax_query );
+
+	$args['tax_query'] = array_merge(
+		array( 'relation' => 'AND' ),
+		$clauses,
+		array( $clause )
+	);
+
+	return $args;
+}
+
+/**
+ * Posts layout cards on the regular article template.
+ *
+ * Always returns exactly $count posts when enough exist.
+ * With no category filter: any category except Jenside / Been & Seen.
+ * With categories selected: filter to those terms (exact count still required).
+ * Excludes the current article. Manual relationship picks win, then backfill.
+ *
+ * @param array|null $selected Selected WP_Post objects / IDs from ACF.
+ * @param int        $count    How many cards to show.
+ * @param array      $term_ids Optional category term IDs.
+ * @return WP_Post[]
+ */
+function travelseen_article_posts_layout_posts( $selected, $count = 4, $term_ids = array() ) {
+	$count    = max( 1, (int) $count );
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$exclude  = array();
+	$current  = is_singular( 'post' ) ? (int) get_queried_object_id() : 0;
+	if ( $current > 0 ) {
+		$exclude[] = $current;
+	}
+
+	$posts = array();
+	$seen  = array();
+
+	if ( is_array( $selected ) && $selected ) {
+		foreach ( $selected as $item ) {
+			$post = null;
+			if ( $item instanceof WP_Post ) {
+				$post = $item;
+			} elseif ( is_numeric( $item ) ) {
+				$post = get_post( (int) $item );
+			}
+			if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status ) {
+				continue;
+			}
+			if ( in_array( (int) $post->ID, $exclude, true ) ) {
+				continue;
+			}
+			// Manual picks: still skip Jenside / Been & Seen when no category filter.
+			if ( ! $term_ids ) {
+				if ( travelseen_post_has_latest_from_jen( $post->ID ) || travelseen_post_has_been_seen( $post->ID ) ) {
+					continue;
+				}
+			}
+			if ( isset( $seen[ $post->ID ] ) ) {
+				continue;
+			}
+			$seen[ (int) $post->ID ] = true;
+			$posts[]                 = $post;
+			if ( count( $posts ) >= $count ) {
+				return $posts;
+			}
+		}
+	}
+
+	$needed = $count - count( $posts );
+	if ( $needed <= 0 ) {
+		return $posts;
+	}
+
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $needed,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	$not_in = array_merge( $exclude, array_map( 'intval', array_keys( $seen ) ) );
+	if ( $not_in ) {
+		$query_args['post__not_in'] = array_values( array_unique( $not_in ) );
+	}
+
+	if ( $term_ids ) {
+		$query_args['category__in'] = $term_ids;
+		// Don't strip Jen/Been & Seen when the editor explicitly chose those categories.
+		if ( ! travelseen_term_ids_are_latest_from_jen( $term_ids ) ) {
+			$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+		}
+	} else {
+		$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+		$query_args = travelseen_query_args_exclude_been_seen( $query_args );
+	}
+
+	$query = new WP_Query( $query_args );
+	if ( ! empty( $query->posts ) ) {
+		foreach ( $query->posts as $post ) {
+			if ( ! ( $post instanceof WP_Post ) || isset( $seen[ $post->ID ] ) ) {
+				continue;
+			}
+			$seen[ (int) $post->ID ] = true;
+			$posts[]                 = $post;
+			if ( count( $posts ) >= $count ) {
+				break;
+			}
+		}
+	}
+
+	return $posts;
+}
+
+/**
  * Drop Latest from Jen posts from a list (pinned/relationship picks).
  *
  * @param WP_Post[] $posts Posts.
