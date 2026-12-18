@@ -154,6 +154,12 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 			<?php
 
 		elseif ( 'cta' === $layout ) :
+			// Default shown; only hide when explicitly off (legacy rows with no value stay visible).
+			$show_cta = get_sub_field( 'show_cta' );
+			if ( null !== $show_cta && '' !== $show_cta && ! $show_cta ) {
+				continue;
+			}
+
 			$eyebrow           = get_sub_field( 'eyebrow', false );
 			$heading           = get_sub_field( 'heading', false );
 			$lead              = get_sub_field( 'lead', false );

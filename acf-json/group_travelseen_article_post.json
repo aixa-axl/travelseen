@@ -319,6 +319,26 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_ts_article_cta_show",
+                            "label": "Show this layout",
+                            "name": "show_cta",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn off to hide the CTA / disclosure block on the article without deleting it. Default is shown.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "Shown",
+                            "ui_off_text": "Hidden"
+                        },
+                        {
                             "key": "field_ts_article_cta_eyebrow",
                             "label": "Eyebrow",
                             "name": "eyebrow",
@@ -511,5 +531,5 @@
     "description": "Article fields for standard posts (not Been & Seen). Hero uses the featured image; flexible blocks build the body.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797600000
+    "modified": 1766068800
 }
