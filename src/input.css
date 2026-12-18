@@ -3748,18 +3748,13 @@
     align-self: flex-start;
   }
 
-  /* Article template — CTA stays edge to edge; inner sides match article text. */
+  /* Article template — CTA edge to edge (no side inset) */
   .ts-article__cta-shell {
     width: 100vw;
     max-width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     padding: 0;
-  }
-
-  .ts-article__cta-shell .ts-bs-article__cta {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
   }
 
   @media (min-width: 768px) {
@@ -3775,11 +3770,6 @@
       gap: 2.5rem;
       min-height: 20rem;
       padding: 1.5rem;
-    }
-
-    .ts-article__cta-shell .ts-bs-article__cta {
-      padding-left: 2.5rem;
-      padding-right: 2.5rem;
     }
 
     .ts-bs-article__cta-top {
@@ -3846,11 +3836,6 @@
     .ts-bs-article__cta {
       min-height: 20.25rem; /* 324 */
       padding: 1.5rem;
-    }
-
-    .ts-article__cta-shell .ts-bs-article__cta {
-      padding-left: 2.5rem;
-      padding-right: 2.5rem;
     }
 
     .ts-bs-article__cta-copy {
