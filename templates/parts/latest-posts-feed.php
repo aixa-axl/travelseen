@@ -22,6 +22,10 @@ $feed_posts = array_values(
 	)
 );
 
+if ( function_exists( 'travelseen_posts_without_featured' ) ) {
+	$feed_posts = travelseen_posts_without_featured( $feed_posts );
+}
+
 if ( ! $feed_posts ) {
 	return;
 }
@@ -50,6 +54,9 @@ if ( isset( $term ) && $term instanceof WP_Term ) {
 if ( $show_featured ) {
 	$featured = array_shift( $feed_posts );
 	$rest     = $feed_posts;
+	if ( $featured instanceof WP_Post ) {
+		travelseen_remember_featured_post( $featured );
+	}
 }
 
 /**

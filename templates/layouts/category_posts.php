@@ -139,6 +139,8 @@ if ( 'last_30_days' === $feed_source ) {
 			$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
 		}
 
+		$query_args = travelseen_query_args_exclude_featured( $query_args );
+
 		$query = new WP_Query( $query_args );
 		foreach ( $query->posts as $post ) {
 			if ( $post instanceof WP_Post ) {
@@ -148,6 +150,8 @@ if ( 'last_30_days' === $feed_source ) {
 		wp_reset_postdata();
 	}
 }
+
+$posts = travelseen_posts_without_featured( $posts );
 
 if ( ! $posts ) {
 	return;

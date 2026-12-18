@@ -827,6 +827,84 @@ function travelseen_query_args_exclude_been_seen( $args ) {
 }
 
 /**
+ * Remember a post already featured higher on this page.
+ *
+ * @param int|WP_Post $post Post ID or object.
+ */
+function travelseen_remember_featured_post( $post ) {
+	$post_id = ( $post instanceof WP_Post ) ? (int) $post->ID : (int) $post;
+	if ( $post_id <= 0 ) {
+		return;
+	}
+
+	$ids = travelseen_featured_post_ids();
+	if ( ! in_array( $post_id, $ids, true ) ) {
+		$GLOBALS['travelseen_featured_post_ids'][] = $post_id;
+	}
+}
+
+/**
+ * Post IDs already featured on this request.
+ *
+ * @return int[]
+ */
+function travelseen_featured_post_ids() {
+	if ( empty( $GLOBALS['travelseen_featured_post_ids'] ) || ! is_array( $GLOBALS['travelseen_featured_post_ids'] ) ) {
+		$GLOBALS['travelseen_featured_post_ids'] = array();
+	}
+
+	return array_values( array_unique( array_map( 'intval', $GLOBALS['travelseen_featured_post_ids'] ) ) );
+}
+
+/**
+ * Drop posts that were already featured higher on the page.
+ *
+ * @param WP_Post[] $posts Posts.
+ * @return WP_Post[]
+ */
+function travelseen_posts_without_featured( $posts ) {
+	$ids = travelseen_featured_post_ids();
+	if ( ! $ids || ! is_array( $posts ) ) {
+		return is_array( $posts ) ? $posts : array();
+	}
+
+	$filtered = array();
+	foreach ( $posts as $post ) {
+		if ( ! ( $post instanceof WP_Post ) ) {
+			continue;
+		}
+		if ( in_array( (int) $post->ID, $ids, true ) ) {
+			continue;
+		}
+		$filtered[] = $post;
+	}
+
+	return $filtered;
+}
+
+/**
+ * Exclude posts already featured higher on the page from a WP_Query.
+ *
+ * @param array $args WP_Query args.
+ * @return array
+ */
+function travelseen_query_args_exclude_featured( $args ) {
+	$ids = travelseen_featured_post_ids();
+	if ( ! $ids ) {
+		return $args;
+	}
+
+	$existing = array();
+	if ( ! empty( $args['post__not_in'] ) ) {
+		$existing = array_map( 'intval', (array) $args['post__not_in'] );
+	}
+
+	$args['post__not_in'] = array_values( array_unique( array_merge( $existing, $ids ) ) );
+
+	return $args;
+}
+
+/**
  * Posts layout cards on the regular article template.
  *
  * Always returns exactly $count posts when enough exist.
@@ -901,6 +979,8 @@ function travelseen_article_posts_layout_posts( $selected, $count = 4, $term_ids
 	if ( $not_in ) {
 		$query_args['post__not_in'] = array_values( array_unique( $not_in ) );
 	}
+
+	$query_args = travelseen_query_args_exclude_featured( $query_args );
 
 	if ( $term_ids ) {
 		$query_args['category__in'] = $term_ids;
@@ -1399,9 +1479,17 @@ function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
 
 	$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
 	$query_args = travelseen_query_args_exclude_been_seen( $query_args );
+	$query_args = travelseen_query_args_exclude_featured( $query_args );
 
 	if ( is_singular( 'post' ) ) {
-		$query_args['post__not_in'] = array( (int) get_queried_object_id() );
+		$query_args['post__not_in'] = array_values(
+			array_unique(
+				array_merge(
+					isset( $query_args['post__not_in'] ) ? (array) $query_args['post__not_in'] : array(),
+					array( (int) get_queried_object_id() )
+				)
+			)
+		);
 	}
 
 	$query = new WP_Query( $query_args );
@@ -1462,6 +1550,7 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 		if ( $is_edit_tags ) {
 			$posts = travelseen_posts_without_been_seen( $posts );
 		}
+		$posts = travelseen_posts_without_featured( $posts );
 		return $posts;
 	}
 
@@ -1485,6 +1574,7 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 
 		$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
 		$query_args = travelseen_query_args_exclude_been_seen( $query_args );
+		$query_args = travelseen_query_args_exclude_featured( $query_args );
 
 		$query = new WP_Query( $query_args );
 		$posts = array();
@@ -1537,6 +1627,8 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 		if ( $is_edit_tags ) {
 			$query_args = travelseen_query_args_exclude_been_seen( $query_args );
 		}
+
+		$query_args = travelseen_query_args_exclude_featured( $query_args );
 
 		$query = new WP_Query( $query_args );
 
@@ -1617,6 +1709,7 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), 
 		if ( 'post_tag' === $taxonomy ) {
 			$args = travelseen_query_args_exclude_been_seen( $args );
 		}
+		$args = travelseen_query_args_exclude_featured( $args );
 		return $args;
 	};
 

@@ -75,6 +75,10 @@ if ( ! $image_url && ! $title && ! $excerpt ) {
 	return;
 }
 
+if ( $post_id ) {
+	travelseen_remember_featured_post( $post_id );
+}
+
 $logo_url = travelseen_image_url( $logo, 'full' );
 if ( ! $logo_url ) {
 	$logo_url = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';

@@ -49,6 +49,8 @@ if ( $is_article_posts ) {
 	$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
 }
 
+$posts = travelseen_posts_without_featured( $posts );
+
 if ( ! $posts ) {
 	return;
 }
