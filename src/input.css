@@ -3595,6 +3595,17 @@
     color: #f1fafd;
   }
 
+  .ts-bs-article__cta-tag-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ts-bs-article__cta-tag-link:hover,
+  .ts-bs-article__cta-tag-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .ts-bs-article__cta-copy {
     display: flex;
     flex-direction: column;

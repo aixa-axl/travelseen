@@ -180,7 +180,7 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 			$cta_class      = 'ts-bs-article__cta' . ( $has_disclosure ? '' : ' ts-bs-article__cta--no-disclosure' );
 
 			$post_id = get_the_ID();
-			$tags    = travelseen_post_topic_labels( $post_id, 0 );
+			$topics  = travelseen_post_topic_items( $post_id, 0 );
 			?>
 			<div class="ts-bs-article__block ts-bs-article__cta-shell">
 				<section class="<?php echo esc_attr( $cta_class ); ?>" aria-label="<?php esc_attr_e( 'Plan your trip', 'travelseen' ); ?>">
@@ -219,16 +219,25 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 							<?php endif; ?>
 						</div>
 
-						<?php if ( $tags ) : ?>
+						<?php if ( $topics ) : ?>
 							<p class="ts-bs-article__cta-tags">
 								<?php
 								$i = 0;
-								foreach ( $tags as $label ) :
+								foreach ( $topics as $topic ) :
+									$name = isset( $topic['name'] ) ? (string) $topic['name'] : '';
+									$url  = isset( $topic['url'] ) ? (string) $topic['url'] : '';
+									if ( '' === $name ) {
+										continue;
+									}
 									if ( $i > 0 ) {
 										echo '<span class="sr-only">, </span>';
 									}
-									?>
-									<span><?php echo esc_html( $label ); ?></span>
+									if ( '' !== $url ) :
+										?>
+										<a class="ts-bs-article__cta-tag-link" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a>
+									<?php else : ?>
+										<span><?php echo esc_html( $name ); ?></span>
+									<?php endif; ?>
 									<?php
 									++$i;
 								endforeach;
