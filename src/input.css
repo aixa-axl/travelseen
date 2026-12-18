@@ -4836,26 +4836,21 @@
 
 .ts-subscribe-popup__close {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: auto;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.75rem;
-  padding: 0;
+  width: auto;
+  height: auto;
+  padding: 0.25rem;
   margin: 0;
   border: 0;
-  background: #0c1535;
+  background: transparent;
   cursor: pointer;
   appearance: none;
-}
-
-.ts-subscribe-popup--no-bg .ts-subscribe-popup__close {
-  top: 0;
-  left: auto;
-  right: 0;
 }
 
 .ts-subscribe-popup__card {
