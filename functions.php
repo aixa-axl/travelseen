@@ -586,7 +586,7 @@ function travelseen_format_inline( $text ) {
 
 /**
  * Render post titles with *emphasis* segments as italic IvyOra.
- * Italic segments get `ts-title-em` so CSS can put them on the next line.
+ * Italic segments get `ts-title-em`; CSS puts that on the next line for post titles only.
  * Also supports **bold** (same rules as travelseen_format_inline).
  *
  * @param string $title Raw post title.

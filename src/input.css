@@ -46,13 +46,18 @@
   }
 
   /**
-   * Title italics (*phrase*) always start on the next line, sitewide.
-   * Body / standfirst copy keeps italics inline.
+   * Post title italics (*phrase*) start on the next line.
+   * Section headings, page titles, and body copy stay inline.
    */
-  h1 em.ts-title-em,
-  h2 em.ts-title-em,
-  h3 em.ts-title-em,
-  h4 em.ts-title-em {
+  .ts-article-intro__title em,
+  .ts-bs-post-intro__title em,
+  .ts-category-posts__featured-title em,
+  .ts-category-posts__card-title em,
+  .ts-been-seen__title em,
+  .ts-bs-home__title em,
+  .ts-trending-card h3 em,
+  .ts-jenside-card-link h3 em,
+  [data-edit-section] h3 em {
     display: block;
     font-style: italic;
   }
@@ -1293,6 +1298,7 @@
   }
 
   .ts-category-posts__featured-title em {
+    display: block;
     font-style: italic;
   }
 
@@ -1376,6 +1382,7 @@
   }
 
   .ts-category-posts__card-title em {
+    display: block;
     font-style: italic;
   }
 
