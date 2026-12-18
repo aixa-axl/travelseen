@@ -157,7 +157,7 @@
                             "name": "width",
                             "aria-label": "",
                             "type": "select",
-                            "instructions": "Inset = centered article photo. Full = edge-to-edge band.",
+                            "instructions": "Inset = centered article photo. Full width = wide band within the page. Edge to edge = no white sides (viewport bleed).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -167,7 +167,8 @@
                             },
                             "choices": {
                                 "inset": "Inset",
-                                "full": "Full width"
+                                "full": "Full width",
+                                "edge": "Edge to edge"
                             },
                             "default_value": "inset",
                             "return_format": "value",

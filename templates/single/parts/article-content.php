@@ -124,7 +124,13 @@ $ts_article_body_columns = static function ( $body ) use ( $ts_article_body_html
 			$url     = travelseen_image_url( $image, 'full' );
 			$alt     = travelseen_image_alt( $image );
 			$caption = is_string( $caption ) ? trim( $caption ) : '';
-			$width   = ( 'full' === $width ) ? 'full' : 'inset';
+			if ( 'edge' === $width ) {
+				$width = 'edge';
+			} elseif ( 'full' === $width ) {
+				$width = 'full';
+			} else {
+				$width = 'inset';
+			}
 			if ( ! $url ) {
 				continue;
 			}
