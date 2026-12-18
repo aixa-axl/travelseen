@@ -2,7 +2,7 @@
 /**
  * Single post template.
  *
- * Been & Seen posts use the diary template; other posts use a simple article.
+ * Been & Seen posts use the diary template; other posts use the article template.
  *
  * @package TravelSeen
  */

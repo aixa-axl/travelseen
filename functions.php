@@ -475,8 +475,8 @@ function travelseen_trust_logo_url( $image, $fallback ) {
  * True when the header should sit over a dark/photo hero.
  *
  * Categories: Category-hero navy band.
- * Pages: first flexible section is hero / jenside_hero / work_with_us_hero.
- * Posts: Been & Seen diary singles use a full-bleed photo hero.
+ * Pages: first flexible section is hero / jenside_hero / work_with_us_hero / meet_author.
+ * Posts: diary and standard articles use a full-bleed photo hero when a featured image is set.
  *
  * @return bool
  */
@@ -486,7 +486,8 @@ function travelseen_header_overlays_hero() {
 		return false;
 	}
 
-	if ( is_singular( 'post' ) && travelseen_post_has_been_seen( get_queried_object_id() ) ) {
+	// All single posts with a featured image get the transparent header over the hero.
+	if ( is_singular( 'post' ) ) {
 		return (bool) has_post_thumbnail( get_queried_object_id() );
 	}
 
