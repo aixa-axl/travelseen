@@ -3515,9 +3515,38 @@
     font-weight: 400;
   }
 
+  /* No disclosure block — keep CTA link at the bottom of the navy panel */
+  .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-top {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-copy {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-action {
+    margin-top: auto;
+  }
+
+  /* Article template — CTA edge to edge (no side inset) */
+  .ts-article__cta-shell {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0;
+  }
+
   @media (min-width: 768px) {
     .ts-bs-article__cta-shell {
       padding: 2.5rem 2.5rem;
+    }
+
+    .ts-article__cta-shell {
+      padding: 0;
     }
 
     .ts-bs-article__cta {
@@ -3531,6 +3560,14 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 2rem;
+    }
+
+    .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-top {
+      align-items: stretch;
+    }
+
+    .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-copy {
+      align-self: stretch;
     }
 
     .ts-bs-article__cta-tags {
@@ -3569,6 +3606,10 @@
   @media (min-width: 1280px) {
     .ts-bs-article__cta-shell {
       padding: 2.5rem 7.5rem; /* 40 / 120 — Figma */
+    }
+
+    .ts-article__cta-shell {
+      padding: 0;
     }
 
     .ts-bs-article__cta {

@@ -176,7 +176,10 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 				continue;
 			}
 
-			$tags   = array();
+			$has_disclosure = ( '' !== $disclosure_title || '' !== $disclosure_text );
+			$cta_class      = 'ts-bs-article__cta' . ( $has_disclosure ? '' : ' ts-bs-article__cta--no-disclosure' );
+
+			$tags    = array();
 			$post_id = get_the_ID();
 			$cats    = get_the_category( $post_id );
 			if ( is_array( $cats ) ) {
@@ -198,7 +201,7 @@ if ( ! function_exists( 'have_rows' ) || ! have_rows( 'bs_sections' ) ) {
 			}
 			?>
 			<div class="ts-bs-article__block ts-bs-article__cta-shell">
-				<section class="ts-bs-article__cta" aria-label="<?php esc_attr_e( 'Plan your trip', 'travelseen' ); ?>">
+				<section class="<?php echo esc_attr( $cta_class ); ?>" aria-label="<?php esc_attr_e( 'Plan your trip', 'travelseen' ); ?>">
 					<div class="ts-bs-article__cta-top">
 						<div class="ts-bs-article__cta-copy">
 							<?php if ( '' !== $eyebrow ) : ?>
