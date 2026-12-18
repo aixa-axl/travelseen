@@ -107,68 +107,70 @@ $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
 >
 	<div class="ts-subscribe-popup__backdrop" data-subscribe-close></div>
 
-	<?php if ( $image_url ) : ?>
-		<img
-			src="<?php echo esc_url( $image_url ); ?>"
-			alt="<?php echo esc_attr( $image_alt ); ?>"
-			class="ts-subscribe-popup__bg"
-			width="1440"
-			height="900"
-			decoding="async"
-		/>
-	<?php endif; ?>
+	<div class="ts-subscribe-popup__stage">
+		<?php if ( $image_url ) : ?>
+			<img
+				src="<?php echo esc_url( $image_url ); ?>"
+				alt="<?php echo esc_attr( $image_alt ); ?>"
+				class="ts-subscribe-popup__bg"
+				width="1190"
+				height="747"
+				decoding="async"
+			/>
+		<?php endif; ?>
 
-	<div class="ts-subscribe-popup__dialog" role="document">
-		<button type="button" class="ts-subscribe-popup__close" data-subscribe-close>
-			<span class="sr-only"><?php esc_html_e( 'Close subscribe form', 'travelseen' ); ?></span>
-			<img src="<?php echo esc_url( $close_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
-		</button>
+		<div class="ts-subscribe-popup__dialog" role="document">
+			<button type="button" class="ts-subscribe-popup__close" data-subscribe-close>
+				<span class="sr-only"><?php esc_html_e( 'Close subscribe form', 'travelseen' ); ?></span>
+				<img src="<?php echo esc_url( $close_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
+			</button>
 
-		<div class="ts-subscribe-popup__card">
-			<div class="ts-subscribe-popup__copy">
-				<?php if ( $eyebrow ) : ?>
-					<p class="ts-subscribe-popup__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
-				<?php endif; ?>
-
-				<h2 id="ts-subscribe-popup-title" class="ts-subscribe-popup__heading">
-					<span class="ts-subscribe-popup__heading-line ts-subscribe-popup__heading-line--lg">
-						<?php echo travelseen_format_inline( $heading_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</span>
-					<?php if ( $heading_2 ) : ?>
-						<span class="ts-subscribe-popup__heading-line ts-subscribe-popup__heading-line--md">
-							<?php echo travelseen_format_inline( $heading_2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</span>
+			<div class="ts-subscribe-popup__card">
+				<div class="ts-subscribe-popup__copy">
+					<?php if ( $eyebrow ) : ?>
+						<p class="ts-subscribe-popup__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
 					<?php endif; ?>
-				</h2>
 
-				<?php if ( $paragraphs ) : ?>
-					<div class="ts-subscribe-popup__text">
-						<?php foreach ( $paragraphs as $paragraph ) : ?>
-							<p><?php echo nl2br( esc_html( $paragraph ) ); ?></p>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-			</div>
+					<h2 id="ts-subscribe-popup-title" class="ts-subscribe-popup__heading">
+						<span class="ts-subscribe-popup__heading-line ts-subscribe-popup__heading-line--lg">
+							<?php echo travelseen_format_inline( $heading_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</span>
+						<?php if ( $heading_2 ) : ?>
+							<span class="ts-subscribe-popup__heading-line ts-subscribe-popup__heading-line--md">
+								<?php echo travelseen_format_inline( $heading_2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</span>
+						<?php endif; ?>
+					</h2>
 
-			<div class="ts-subscribe-popup__form">
-				<?php if ( $crm_embed ) : ?>
-					<div class="ts-newsletter-embed ts-subscribe-popup__embed">
-						<?php echo $crm_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reach CRM embed from ACF (editors only). ?>
-					</div>
-				<?php endif; ?>
+					<?php if ( $paragraphs ) : ?>
+						<div class="ts-subscribe-popup__text">
+							<?php foreach ( $paragraphs as $paragraph ) : ?>
+								<p><?php echo nl2br( esc_html( $paragraph ) ); ?></p>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</div>
 
-				<?php if ( $privacy_html ) : ?>
-					<p class="ts-subscribe-popup__privacy">
-						<?php echo $privacy_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_html / esc_url above. ?>
-					</p>
-				<?php endif; ?>
+				<div class="ts-subscribe-popup__form">
+					<?php if ( $crm_embed ) : ?>
+						<div class="ts-newsletter-embed ts-subscribe-popup__embed">
+							<?php echo $crm_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reach CRM embed from ACF (editors only). ?>
+						</div>
+					<?php endif; ?>
 
-				<?php if ( $show_social ) : ?>
-					<div class="ts-subscribe-popup__social">
-						<p class="ts-subscribe-popup__social-label"><?php esc_html_e( 'Follow us', 'travelseen' ); ?></p>
-						<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-6 p-0', 18 ); ?>
-					</div>
-				<?php endif; ?>
+					<?php if ( $privacy_html ) : ?>
+						<p class="ts-subscribe-popup__privacy">
+							<?php echo $privacy_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_html / esc_url above. ?>
+						</p>
+					<?php endif; ?>
+
+					<?php if ( $show_social ) : ?>
+						<div class="ts-subscribe-popup__social">
+							<p class="ts-subscribe-popup__social-label"><?php esc_html_e( 'Follow us', 'travelseen' ); ?></p>
+							<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-6 p-0', 18 ); ?>
+						</div>
+					<?php endif; ?>
+				</div>
 			</div>
 		</div>
 	</div>

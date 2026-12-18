@@ -4765,7 +4765,8 @@
 }
 
 /**
- * Site-wide Subscribe popup — navy card over full-bleed image (Figma 6329:22082).
+ * Site-wide Subscribe popup — navy card on a contained beach stage (Figma 6329:22082).
+ * Backdrop dims the site; the image only fills the centred stage around the card.
  */
 .ts-subscribe-popup {
   position: fixed;
@@ -4774,7 +4775,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1rem;
+  padding: 1rem;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -4791,12 +4792,24 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: rgba(12, 21, 53, 0.35);
+  background: rgba(12, 21, 53, 0.55);
   cursor: pointer;
 }
 
 .ts-subscribe-popup--no-bg .ts-subscribe-popup__backdrop {
   background: rgba(12, 21, 53, 0.72);
+}
+
+.ts-subscribe-popup__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 74.375rem); /* ~1190 Figma artboard */
+  max-height: calc(100vh - 2rem);
+  padding: 1.5rem 1rem;
+  overflow: auto;
 }
 
 .ts-subscribe-popup__bg {
@@ -4817,7 +4830,7 @@
   display: flex;
   width: 100%;
   max-width: 28.25rem; /* 452 */
-  max-height: calc(100vh - 3rem);
+  max-height: calc(100vh - 4rem);
   overflow: auto;
 }
 
@@ -5043,7 +5056,22 @@
 
 @media (min-width: 768px) {
   .ts-subscribe-popup {
-    padding: 3.8rem 6.5rem; /* ~61 / 104 */
+    padding: 1.5rem;
+  }
+
+  .ts-subscribe-popup__stage {
+    /* Card 452 + Figma padding ~104 / 61 → beach frames the navy panel */
+    width: min(100%, 41.25rem); /* 452 + 104*2 ≈ 660; allow a touch more beach */
+    max-width: 74.375rem;
+    min-height: 40.5rem; /* ~ card 519 + 61*2 */
+    padding: 3.8rem 6.5rem; /* 61 / 104 */
+    overflow: hidden;
+  }
+
+  .ts-subscribe-popup--no-bg .ts-subscribe-popup__stage {
+    width: auto;
+    min-height: 0;
+    padding: 0;
   }
 
   .ts-subscribe-popup__card {
@@ -5086,5 +5114,11 @@
     min-width: 8.5rem;
     min-height: 42px;
     margin: 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ts-subscribe-popup__stage {
+    width: min(100% - 3rem, 74.375rem); /* fuller beach frame like Figma artboard */
   }
 }
