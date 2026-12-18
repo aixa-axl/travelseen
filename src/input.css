@@ -50,7 +50,7 @@
    * Title = IvyOra page heading; H2/H3 = display subtitles; body = Inter.
    */
   .ts-legal__inner {
-    align-items: flex-start;
+    align-items: center;
     gap: 2rem;
   }
 
@@ -63,6 +63,7 @@
     font-weight: 400;
     line-height: 1.15;
     color: #0c1535;
+    text-align: left;
   }
 
   .ts-legal__title em {
