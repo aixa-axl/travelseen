@@ -2,13 +2,15 @@
 /**
  * Default single post (non Been & Seen).
  *
- * Hero uses the featured image. Article ACF body + shared page layouts
- * (Meet the author, Posts, Newsletter, etc.) follow in later sections.
+ * Hero (featured image) → intro → flexible article body → shared page layouts
+ * (Meet the author, Posts, Newsletter, etc.).
  *
  * @package TravelSeen
  */
 
 include TRAVELSEEN_DIR . '/templates/single/parts/article-hero.php';
+include TRAVELSEEN_DIR . '/templates/single/parts/article-intro.php';
+include TRAVELSEEN_DIR . '/templates/single/parts/article-content.php';
 
 if ( function_exists( 'have_rows' ) && have_rows( 'page_sections' ) ) :
 	while ( have_rows( 'page_sections' ) ) :

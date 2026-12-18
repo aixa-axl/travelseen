@@ -69,7 +69,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Optional. Centered IvyOra above the body. Press Enter for a new line. Wrap italic words in *asterisks*.",
+                            "instructions": "Optional. Leave empty for the opening two-column body (tablet/desktop). With a heading, body stays a single centered column. Press Enter for a new line. Wrap italic words in *asterisks*.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -89,7 +89,7 @@
                             "name": "body",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*, e.g. a true *Mediterranean* treasure.",
+                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*. Lines starting with “Best for:” are bolded automatically.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
