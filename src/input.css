@@ -46,23 +46,6 @@
   }
 
   /**
-   * Post title italics (*phrase*) start on the next line.
-   * Section headings, page titles, and body copy stay inline.
-   */
-  .ts-article-intro__title em,
-  .ts-bs-post-intro__title em,
-  .ts-category-posts__featured-title em,
-  .ts-category-posts__card-title em,
-  .ts-been-seen__title em,
-  .ts-bs-home__title em,
-  .ts-trending-card h3 em,
-  .ts-jenside-card-link h3 em,
-  [data-edit-section] h3 em {
-    display: block;
-    font-style: italic;
-  }
-
-  /**
    * Legal text — Privacy / Terms style pages.
    * Title = IvyOra page heading; H2/H3 = display subtitles; body = Inter.
    */
@@ -1298,7 +1281,6 @@
   }
 
   .ts-category-posts__featured-title em {
-    display: block;
     font-style: italic;
   }
 
@@ -1382,7 +1364,6 @@
   }
 
   .ts-category-posts__card-title em {
-    display: block;
     font-style: italic;
   }
 
@@ -2891,9 +2872,7 @@
     font-size: 1.75rem; /* 28 */
   }
 
-  /* Italic title segment always on its own line (all breakpoints). */
   .ts-article-intro__title em {
-    display: block;
     font-style: italic;
   }
 
@@ -3305,7 +3284,6 @@
   }
 
   .ts-bs-post-intro__title em {
-    display: block;
     font-style: italic;
   }
 
