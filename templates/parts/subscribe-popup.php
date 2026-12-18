@@ -119,12 +119,12 @@ $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
 			/>
 		<?php endif; ?>
 
-		<div class="ts-subscribe-popup__dialog" role="document">
-			<button type="button" class="ts-subscribe-popup__close" data-subscribe-close>
-				<span class="sr-only"><?php esc_html_e( 'Close subscribe form', 'travelseen' ); ?></span>
-				<img src="<?php echo esc_url( $close_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
-			</button>
+		<button type="button" class="ts-subscribe-popup__close" data-subscribe-close>
+			<span class="sr-only"><?php esc_html_e( 'Close subscribe form', 'travelseen' ); ?></span>
+			<img src="<?php echo esc_url( $close_icon ); ?>" alt="" width="20" height="20" class="block size-5" />
+		</button>
 
+		<div class="ts-subscribe-popup__dialog" role="document">
 			<div class="ts-subscribe-popup__card">
 				<div class="ts-subscribe-popup__copy">
 					<?php if ( $eyebrow ) : ?>
