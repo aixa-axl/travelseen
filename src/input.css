@@ -3515,20 +3515,28 @@
     font-weight: 400;
   }
 
-  /* No disclosure block — keep CTA link at the bottom of the navy panel */
+  /*
+   * No disclosure block — push “Explore with…” to the bottom of the panel.
+   * Categories stay top-right (do not stretch with the copy column).
+   */
   .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-top {
     flex: 1 1 auto;
     min-height: 0;
+    align-items: flex-start;
   }
 
   .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-copy {
     flex: 1 1 auto;
+    align-self: stretch;
     min-height: 0;
-    height: 100%;
   }
 
   .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-action {
     margin-top: auto;
+  }
+
+  .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-tags {
+    align-self: flex-start;
   }
 
   /* Article template — CTA edge to edge (no side inset) */
@@ -3563,11 +3571,15 @@
     }
 
     .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-top {
-      align-items: stretch;
+      align-items: flex-start;
     }
 
     .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-copy {
       align-self: stretch;
+    }
+
+    .ts-bs-article__cta--no-disclosure .ts-bs-article__cta-tags {
+      align-self: flex-start;
     }
 
     .ts-bs-article__cta-tags {
