@@ -983,17 +983,105 @@ function travelseen_posts_without_been_seen( $posts ) {
 }
 
 /**
+ * Category that the current listing “belongs” to (archive or landing page).
+ *
+ * @return WP_Term|null
+ */
+function travelseen_current_listing_category() {
+	static $cached = false;
+	static $term   = null;
+
+	if ( false !== $cached ) {
+		return $term;
+	}
+	$cached = true;
+
+	if ( is_category() ) {
+		$queried = get_queried_object();
+		if ( $queried instanceof WP_Term && 'category' === $queried->taxonomy ) {
+			$term = $queried;
+			return $term;
+		}
+	}
+
+	if ( ! is_page() ) {
+		return null;
+	}
+
+	$page_id   = (int) get_queried_object_id();
+	$page_slug = (string) get_post_field( 'post_name', $page_id );
+	if ( $page_id <= 0 ) {
+		return null;
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => false,
+		)
+	);
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return null;
+	}
+
+	foreach ( $terms as $candidate ) {
+		if ( ! ( $candidate instanceof WP_Term ) ) {
+			continue;
+		}
+		$landing = travelseen_get_category_landing_page( $candidate );
+		if ( $landing instanceof WP_Post && (int) $landing->ID === $page_id ) {
+			$term = $candidate;
+			return $term;
+		}
+		if ( $page_slug && ( sanitize_title( $candidate->slug ) === $page_slug || sanitize_title( $candidate->name ) === $page_slug ) ) {
+			$term = $candidate;
+			return $term;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Whether a category is the listing term or sits under it.
+ *
+ * @param WP_Term          $term     Post category.
+ * @param WP_Term|int|null $priority Listing category.
+ * @return bool
+ */
+function travelseen_category_matches_listing( $term, $priority ) {
+	if ( ! ( $term instanceof WP_Term ) ) {
+		return false;
+	}
+	if ( $priority instanceof WP_Term ) {
+		$priority_id = (int) $priority->term_id;
+	} else {
+		$priority_id = (int) $priority;
+	}
+	if ( $priority_id <= 0 ) {
+		return false;
+	}
+	if ( (int) $term->term_id === $priority_id ) {
+		return true;
+	}
+
+	$ancestors = get_ancestors( (int) $term->term_id, 'category' );
+	return in_array( $priority_id, array_map( 'intval', $ancestors ), true );
+}
+
+/**
  * Topic items for a post (name + optional archive URL).
  *
- * Order: Jen category (when present) → other categories → tags (deduped).
+ * Order: listing category (when viewing that category) → Jen → other categories → tags.
  * Categories include a term archive URL; tags do not.
  *
- * @param int  $post_id            Post ID.
- * @param int  $limit              Max items (0 = all). Cards use 3.
- * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
+ * @param int               $post_id            Post ID.
+ * @param int               $limit              Max items (0 = all). Cards use 3.
+ * @param bool              $exclude_been_seen  When true, omit the Been & Seen category.
+ * @param WP_Term|int|null  $priority_term      Category to list first (category pages).
  * @return array<int, array{name: string, url: string, taxonomy: string}>
  */
-function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
+function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_seen = false, $priority_term = null ) {
 	$post_id = (int) $post_id;
 	$limit   = max( 0, (int) $limit );
 	$seen    = array();
@@ -1033,12 +1121,15 @@ function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_se
 		);
 	};
 
-	$jen_cats   = array();
-	$other_cats = array();
-	$cats       = get_the_category( $post_id );
+	$priority_cats = array();
+	$jen_cats      = array();
+	$other_cats    = array();
+	$cats          = get_the_category( $post_id );
 	if ( is_array( $cats ) ) {
 		foreach ( $cats as $term ) {
-			if ( travelseen_is_latest_from_jen_term( $term ) ) {
+			if ( travelseen_category_matches_listing( $term, $priority_term ) ) {
+				$priority_cats[] = $term;
+			} elseif ( travelseen_is_latest_from_jen_term( $term ) ) {
 				$jen_cats[] = $term;
 			} else {
 				$other_cats[] = $term;
@@ -1046,7 +1137,23 @@ function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_se
 		}
 	}
 
-	// Jen first, then other categories, then tags.
+	// Exact listing category ahead of child categories of that listing.
+	if ( $priority_cats ) {
+		$priority_id = ( $priority_term instanceof WP_Term ) ? (int) $priority_term->term_id : (int) $priority_term;
+		usort(
+			$priority_cats,
+			static function ( $a, $b ) use ( $priority_id ) {
+				$a_exact = ( $a instanceof WP_Term && (int) $a->term_id === $priority_id ) ? 0 : 1;
+				$b_exact = ( $b instanceof WP_Term && (int) $b->term_id === $priority_id ) ? 0 : 1;
+				return $a_exact - $b_exact;
+			}
+		);
+	}
+
+	// Listing category first, then Jen, then other categories, then tags.
+	foreach ( $priority_cats as $term ) {
+		$add( $term );
+	}
 	foreach ( $jen_cats as $term ) {
 		$add( $term );
 	}
@@ -1076,9 +1183,9 @@ function travelseen_post_topic_items( $post_id = 0, $limit = 0, $exclude_been_se
  * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
  * @return string[] Display names in order.
  */
-function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_seen = false ) {
+function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_seen = false, $priority_term = null ) {
 	$names = array();
-	foreach ( travelseen_post_topic_items( $post_id, $limit, $exclude_been_seen ) as $item ) {
+	foreach ( travelseen_post_topic_items( $post_id, $limit, $exclude_been_seen, $priority_term ) as $item ) {
 		if ( ! empty( $item['name'] ) ) {
 			$names[] = $item['name'];
 		}
@@ -1089,14 +1196,16 @@ function travelseen_post_topic_labels( $post_id = 0, $limit = 0, $exclude_been_s
 
 /**
  * Card topic line, e.g. "— Jen, Travel, Lifestyle".
- * Jen first when present, then other categories, then tags; max 3.
+ * On a category listing, that category leads. Otherwise Jen, then other
+ * categories, then tags. Max 3.
  *
- * @param int  $post_id            Post ID.
- * @param bool $exclude_been_seen  When true, omit the Been & Seen category.
+ * @param int              $post_id            Post ID.
+ * @param bool             $exclude_been_seen  When true, omit the Been & Seen category.
+ * @param WP_Term|int|null $priority_term      Category to list first.
  * @return string
  */
-function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = false ) {
-	$names = travelseen_post_topic_labels( $post_id, 3, $exclude_been_seen );
+function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = false, $priority_term = null ) {
+	$names = travelseen_post_topic_labels( $post_id, 3, $exclude_been_seen, $priority_term );
 	if ( ! $names ) {
 		return '';
 	}

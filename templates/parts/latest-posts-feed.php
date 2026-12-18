@@ -39,6 +39,14 @@ $featured       = null;
 $rest           = $feed_posts;
 $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
 
+// On a category listing, that category leads the card topic line.
+$label_term = null;
+if ( isset( $term ) && $term instanceof WP_Term ) {
+	$label_term = $term;
+} elseif ( function_exists( 'travelseen_current_listing_category' ) ) {
+	$label_term = travelseen_current_listing_category();
+}
+
 if ( $show_featured ) {
 	$featured = array_shift( $feed_posts );
 	$rest     = $feed_posts;
@@ -71,7 +79,7 @@ $ts_cat_label_text = static function ( $label ) {
 			$feat_url            = get_permalink( $feat_id );
 			$feat_title          = get_the_title( $feat_id );
 			$feat_been_seen_logo = travelseen_post_has_been_seen( $feat_id );
-			$feat_cat            = $ts_cat_label_text( travelseen_post_category_label( $feat_id, $feat_been_seen_logo ) );
+			$feat_cat            = $ts_cat_label_text( travelseen_post_category_label( $feat_id, $feat_been_seen_logo, $label_term ) );
 			$feat_by             = travelseen_post_byline( $feat_id );
 			$feat_date           = get_the_date( 'F j, Y', $feat_id );
 			$feat_excerpt        = get_the_excerpt( $feat_id );
@@ -146,7 +154,7 @@ $ts_cat_label_text = static function ( $label ) {
 					$post_id             = $post->ID;
 					$permalink           = get_permalink( $post_id );
 					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
-					$cat_label           = $ts_cat_label_text( travelseen_post_category_label( $post_id, $show_been_seen_logo ) );
+					$cat_label           = $ts_cat_label_text( travelseen_post_category_label( $post_id, $show_been_seen_logo, $label_term ) );
 					$byline              = travelseen_post_byline( $post_id );
 					$date                = get_the_date( 'F j, Y', $post_id );
 					$title               = get_the_title( $post_id );
