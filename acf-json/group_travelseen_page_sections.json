@@ -903,7 +903,7 @@
                             "name": "heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Wrap italic words in *asterisks*. Leave blank for \u201cThe *latest* from {author}\u201d or \u201cThe *latest* in {category}\u201d.",
+                            "instructions": "Wrap italic words in *asterisks*. Leave blank for \u201cThe *latest* from {author}\u201d or \u201cThe *latest* in {category}\u201d. For Last 30 days, blank defaults to \u201c*Trending*\u201d.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -918,6 +918,32 @@
                             "append": ""
                         },
                         {
+                            "key": "field_ts_category_posts_feed_source",
+                            "label": "Feed source",
+                            "name": "feed_source",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Category / author = normal Category Posts behaviour. Last 30 days = Trending page auto feed. Hide any post via its sidebar \u201cExclude from Trending\u201d toggle.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "manual": "Category / author",
+                                "last_30_days": "Last 30 days (Trending)"
+                            },
+                            "default_value": "manual",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
                             "key": "field_ts_category_posts_category",
                             "label": "Category",
                             "name": "category",
@@ -925,7 +951,15 @@
                             "type": "taxonomy",
                             "instructions": "Optional. Filter auto-loaded posts to this category. Leave empty to use Author only (or all posts).",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ts_category_posts_feed_source",
+                                        "operator": "!=",
+                                        "value": "last_30_days"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
@@ -950,7 +984,15 @@
                             "type": "user",
                             "instructions": "Optional. Filter auto-loaded posts to this author (e.g. author profile pages). Works with Co-Authors Plus when active.",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ts_category_posts_feed_source",
+                                        "operator": "!=",
+                                        "value": "last_30_days"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
@@ -969,7 +1011,7 @@
                             "name": "posts_per_page",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many posts to show (includes the featured story when it is enabled). Enter 0 for all.",
+                            "instructions": "How many posts to show (includes the featured story when it is enabled). Enter 0 for all matching posts.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1013,7 +1055,15 @@
                             "type": "relationship",
                             "instructions": "Optional. Leave empty to auto-load from Category and/or Author. When featured is on, the first post is featured.",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ts_category_posts_feed_source",
+                                        "operator": "!=",
+                                        "value": "last_30_days"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
                                 "width": "",
                                 "class": "",
@@ -1803,32 +1853,6 @@
                             "placeholder": ""
                         },
                         {
-                            "key": "field_ts_trending_feed_source",
-                            "label": "Feed source",
-                            "name": "feed_source",
-                            "aria-label": "",
-                            "type": "select",
-                            "instructions": "Manual / categories = existing Posts layout behaviour. Last 30 days = auto feed of recent posts (use on the Trending page). Hide any post via its sidebar “Exclude from Trending” toggle.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "50",
-                                "class": "",
-                                "id": ""
-                            },
-                            "choices": {
-                                "manual": "Manual / categories",
-                                "last_30_days": "Last 30 days (Trending page)"
-                            },
-                            "default_value": "manual",
-                            "return_format": "value",
-                            "multiple": 0,
-                            "allow_null": 0,
-                            "ui": 1,
-                            "ajax": 0,
-                            "placeholder": ""
-                        },
-                        {
                             "key": "field_ts_trending_posts",
                             "label": "Posts",
                             "name": "posts",
@@ -1836,15 +1860,7 @@
                             "type": "relationship",
                             "instructions": "Optional. Leave empty to auto-show the latest post in each category. Wrap italic title words in *asterisks* on the post title, e.g. Why *Sani Marina* is\u2026",
                             "required": 0,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_ts_trending_feed_source",
-                                        "operator": "!=",
-                                        "value": "last_30_days"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
                                 "class": "",
@@ -1876,7 +1892,7 @@
                             "name": "posts_count",
                             "aria-label": "",
                             "type": "number",
-                            "instructions": "How many cards to show. Manual mode default 4 (max 12). Last 30 days default 24 (max 48). On article posts in manual mode this is exact.",
+                            "instructions": "How many cards to show (default 4). On article posts this is exact (3 shows 3). With no category, auto picks exclude Jenside and Been & Seen. With Fill container width on, e.g. 3 posts share the full row equally.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1886,7 +1902,7 @@
                             },
                             "default_value": 4,
                             "min": 1,
-                            "max": 48,
+                            "max": 12,
                             "placeholder": "4",
                             "step": 1,
                             "prepend": "",
@@ -1920,15 +1936,7 @@
                             "type": "taxonomy",
                             "instructions": "Only used when Posts is empty. Pick categories (e.g. Hotels, Trends, People) to show the latest post from each. Leave empty to use the most recently active categories. Choose Been & Seen to show the Been & Seen logo on each card.",
                             "required": 0,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_ts_trending_feed_source",
-                                        "operator": "!=",
-                                        "value": "last_30_days"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
                                 "class": "",
@@ -3599,5 +3607,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766067000
+    "modified": 1766067600
 }

@@ -2,11 +2,8 @@
 /**
  * Layout: Posts (card grid / carousel).
  *
- * Fields: heading, heading_emphasis, subtitle, heading_align, feed_source,
- * posts, posts_count, categories, fill_width.
- *
- * Feed source “last_30_days” = Trending page auto feed (respects per-post
- * Exclude from Trending). Otherwise manual / categories behaviour.
+ * Fields: heading, heading_emphasis, subtitle, heading_align, posts,
+ * posts_count, categories, fill_width.
  *
  * @package TravelSeen
  */
@@ -15,22 +12,13 @@ $heading          = get_sub_field( 'heading' );
 $heading_emphasis = get_sub_field( 'heading_emphasis' );
 $subtitle         = get_sub_field( 'subtitle' );
 $heading_align    = get_sub_field( 'heading_align' );
-$feed_source      = get_sub_field( 'feed_source' );
 $selected         = get_sub_field( 'posts' );
 $posts_count      = get_sub_field( 'posts_count' );
 $categories       = get_sub_field( 'categories' );
 $fill_width       = get_sub_field( 'fill_width' );
 
-if ( is_array( $feed_source ) ) {
-	$feed_source = isset( $feed_source['value'] ) ? $feed_source['value'] : (string) reset( $feed_source );
-}
-$feed_source = is_string( $feed_source ) ? sanitize_key( $feed_source ) : 'manual';
-if ( ! in_array( $feed_source, array( 'manual', 'last_30_days' ), true ) ) {
-	$feed_source = 'manual';
-}
-
 if ( '' === $posts_count || null === $posts_count ) {
-	$posts_count = ( 'last_30_days' === $feed_source ) ? 24 : 4;
+	$posts_count = 4;
 }
 
 if ( '' === $fill_width || null === $fill_width ) {
@@ -48,18 +36,14 @@ if ( is_array( $categories ) ) {
 	}
 }
 
-if ( 'last_30_days' === $feed_source ) {
-	$posts = travelseen_trending_last_days_posts( (int) $posts_count, 30 );
-} else {
-	// Regular article singles: always exact card count (3 → 3, 4 → 4).
-	// No category → any topic except Jenside / Been & Seen.
-	$is_article_posts = is_singular( 'post' ) && ! travelseen_post_has_been_seen( (int) get_queried_object_id() );
+// Regular article singles: always exact card count (3 → 3, 4 → 4).
+// No category → any topic except Jenside / Been & Seen.
+$is_article_posts = is_singular( 'post' ) && ! travelseen_post_has_been_seen( (int) get_queried_object_id() );
 
-	if ( $is_article_posts ) {
-		$posts = travelseen_article_posts_layout_posts( $selected, (int) $posts_count, $term_ids );
-	} else {
-		$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
-	}
+if ( $is_article_posts ) {
+	$posts = travelseen_article_posts_layout_posts( $selected, (int) $posts_count, $term_ids );
+} else {
+	$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
 }
 
 if ( ! $posts ) {

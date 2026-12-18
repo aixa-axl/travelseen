@@ -1104,8 +1104,14 @@ function travelseen_post_byline( $post_id = 0 ) {
  * @return WP_Post[]
  */
 function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
-	$count = max( 1, min( 48, (int) $count ) );
-	$days  = max( 1, (int) $days );
+	// 0 or negative → all matching posts in the window.
+	$count = (int) $count;
+	if ( $count <= 0 ) {
+		$count = -1;
+	} else {
+		$count = min( 100, $count );
+	}
+	$days = max( 1, (int) $days );
 
 	$after = gmdate( 'Y-m-d H:i:s', time() - ( $days * DAY_IN_SECONDS ) );
 
