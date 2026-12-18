@@ -4795,6 +4795,10 @@
   cursor: pointer;
 }
 
+.ts-subscribe-popup--no-bg .ts-subscribe-popup__backdrop {
+  background: rgba(12, 21, 53, 0.72);
+}
+
 .ts-subscribe-popup__bg {
   position: absolute;
   inset: 0;

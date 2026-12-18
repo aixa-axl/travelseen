@@ -95,7 +95,7 @@ $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
 ?>
 <div
 	id="ts-subscribe-popup"
-	class="ts-subscribe-popup"
+	class="ts-subscribe-popup<?php echo $image_url ? '' : ' ts-subscribe-popup--no-bg'; ?>"
 	role="dialog"
 	aria-modal="true"
 	aria-labelledby="ts-subscribe-popup-title"
