@@ -29,6 +29,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      scroll-padding-top: 8.5rem;
+    }
   }
 
   body {
@@ -2592,9 +2599,20 @@
    * Desktop is xl (1280px). Below that the compact header is used.
    */
   .ts-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     color: #fff;
     background-color: #0c1535;
+  }
+
+  .admin-bar .ts-header {
+    top: 32px;
+  }
+
+  @media screen and (max-width: 782px) {
+    .admin-bar .ts-header {
+      top: 46px;
+    }
   }
 
   .ts-header__bar {
@@ -2607,10 +2625,38 @@
   }
 
   .ts-header--mob-overlay {
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     left: 0;
+  }
+
+  .admin-bar .ts-header--mob-overlay {
+    top: 46px;
+  }
+
+  @media screen and (min-width: 783px) {
+    .admin-bar .ts-header--mob-overlay {
+      top: 32px;
+    }
+  }
+
+  .ts-header--mob-overlay.is-scrolled {
+    color: #fff;
+    background-color: #0c1535;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .ts-header--mob-overlay.is-scrolled::before {
+    display: none;
+  }
+
+  .ts-header--mob-dark.ts-header--mob-overlay.is-scrolled .ts-header__bar--mob .ts-header__mark {
+    filter: none;
+  }
+
+  .ts-header--mob-solid.is-scrolled {
+    box-shadow: 0 1px 0 rgba(12, 21, 53, 0.08);
   }
 
   .ts-header--mob-solid-white {
@@ -2647,21 +2693,59 @@
 
   @media (min-width: 1280px) {
     .ts-header--mob-overlay {
-      position: relative;
+      position: sticky;
+    }
+
+    .ts-header--mob-overlay.is-scrolled {
+      color: inherit;
+      background-color: transparent;
+      box-shadow: none;
     }
 
     .ts-header--desk-overlay {
-      position: absolute;
+      position: fixed;
       top: 0;
       right: 0;
       left: 0;
       background-color: transparent;
     }
 
+    .admin-bar .ts-header--desk-overlay {
+      top: 32px;
+    }
+
+    .ts-header--desk-overlay.is-scrolled {
+      color: #fff;
+      background-color: #0c1535;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .ts-header--desk-overlay.is-scrolled::before {
+      display: none;
+    }
+
+    .ts-header--desk-dark.ts-header--desk-overlay.is-scrolled .ts-header__bar--desk .ts-header__mark,
+    .ts-header--desk-dark.ts-header--desk-overlay.is-scrolled .ts-header__bar--desk ul img {
+      filter: none;
+    }
+
+    .ts-header--desk-dark.ts-header--desk-overlay.is-scrolled .ts-header__bar--desk .ts-subscribe-btn {
+      border-color: #fff;
+    }
+
+    .ts-header--desk-solid.is-scrolled {
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
     .ts-header--desk-solid {
-      position: relative;
+      position: sticky;
+      top: 0;
       background-color: #0c1535;
       color: #fff;
+    }
+
+    .admin-bar .ts-header--desk-solid {
+      top: 32px;
     }
 
     .ts-header--desk-solid-white {

@@ -727,4 +727,17 @@
       }
     }
   })();
+
+  /**
+   * Keep the header pinned, and switch overlay nav to a solid bar once the page moves.
+   */
+  const header = document.querySelector('header.ts-header');
+  if (header) {
+    const updateHeaderScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+
+    updateHeaderScroll();
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  }
 })();
