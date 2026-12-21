@@ -109,7 +109,7 @@
                             "name": "body",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paragraphs. Use a blank line between paragraphs. *italics* and **bold**. Lines starting with “Best for” are bolded automatically.",
+                            "instructions": "Paragraphs. Use a blank line between paragraphs. *italics* and **bold**. Links use [label](https://example.com). Lines starting with “Best for” are bolded automatically.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {

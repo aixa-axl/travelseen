@@ -89,7 +89,7 @@
                             "name": "body",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*, e.g. a true *Mediterranean* treasure.",
+                            "instructions": "Paragraphs. Use a blank line between paragraphs. Wrap italic words in *asterisks*, e.g. a true *Mediterranean* treasure. Links use [label](https://example.com).",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {

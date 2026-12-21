@@ -636,9 +636,10 @@ function travelseen_header_overlays_hero() {
 }
 
 /**
- * Render inline *italic* and **bold** markers as safe HTML.
+ * Render inline *italic*, **bold**, and [label](url) markers as safe HTML.
  *
- * Process **bold** first so it is not treated as italic asterisks.
+ * Links are pulled out first so asterisks inside a label still format.
+ * Process **bold** before *italic* so bold is not treated as italic.
  *
  * @param string $text Raw text.
  * @return string Safe HTML.
@@ -649,7 +650,18 @@ function travelseen_format_inline( $text ) {
 		return '';
 	}
 
-	$parts  = preg_split( '/(\*\*[^*]+\*\*|\*[^*]+\*)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$links = array();
+	$text  = preg_replace_callback(
+		'/\[([^\[\]]+)\]\(([^)\s]+)\)/',
+		static function ( $matches ) use ( &$links ) {
+			$key           = '%%TSLINK' . count( $links ) . '%%';
+			$links[ $key ] = array( $matches[1], $matches[2] );
+			return $key;
+		},
+		$text
+	);
+
+	$parts  = preg_split( '/(\*\*[^*]+\*\*|\*[^*]+\*)/', (string) $text, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$output = '';
 
 	foreach ( (array) $parts as $part ) {
@@ -665,6 +677,13 @@ function travelseen_format_inline( $text ) {
 			continue;
 		}
 		$output .= esc_html( $part );
+	}
+
+	foreach ( $links as $key => $link ) {
+		$url   = esc_url( $link[1] );
+		$label = travelseen_format_inline( $link[0] );
+		$html  = '' !== $url ? '<a href="' . $url . '">' . $label . '</a>' : $label;
+		$output = str_replace( $key, $html, $output );
 	}
 
 	return $output;

@@ -3387,6 +3387,15 @@
     font-weight: 700;
   }
 
+  .ts-article__body a,
+  .ts-article__col a,
+  .ts-bs-article__body a,
+  .ts-bs-article__cta-body a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .ts-article__best-for {
     margin-top: 1.5rem !important;
   }
