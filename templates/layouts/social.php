@@ -8,7 +8,7 @@
  */
 
 $heading          = get_sub_field( 'heading' );
-$heading_emphasis = get_sub_field( 'heading_emphasis' );
+$heading_emphasis = travelseen_heading_emphasis( get_sub_field( 'heading_emphasis' ) );
 $shortcode        = get_sub_field( 'shortcode' );
 
 $shortcode = is_string( $shortcode ) ? trim( $shortcode ) : '';

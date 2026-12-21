@@ -29,7 +29,7 @@ $image_alt = travelseen_image_alt( $image );
 $crm_embed = is_string( $crm_embed ) ? trim( $crm_embed ) : '';
 $eyebrow   = is_string( $eyebrow ) ? trim( $eyebrow ) : '';
 $heading   = is_string( $heading ) ? trim( $heading ) : '';
-$heading_emphasis = is_string( $heading_emphasis ) ? trim( $heading_emphasis ) : '';
+$heading_emphasis = travelseen_heading_emphasis( $heading_emphasis );
 $text      = is_string( $text ) ? trim( $text ) : '';
 
 if ( is_array( $variation ) ) {

@@ -9,7 +9,7 @@
  */
 
 $heading_prefix   = get_sub_field( 'heading_prefix' );
-$heading_emphasis = get_sub_field( 'heading_emphasis' );
+$heading_emphasis = travelseen_heading_emphasis( get_sub_field( 'heading_emphasis' ) );
 $heading_suffix   = get_sub_field( 'heading_suffix' );
 $portrait         = get_sub_field( 'portrait' );
 $eyebrow          = get_sub_field( 'eyebrow' );

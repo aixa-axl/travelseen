@@ -12,7 +12,7 @@
  */
 
 $heading          = get_sub_field( 'heading' );
-$heading_emphasis = get_sub_field( 'heading_emphasis' );
+$heading_emphasis = travelseen_heading_emphasis( get_sub_field( 'heading_emphasis' ) );
 $subtitle         = get_sub_field( 'subtitle' );
 $heading_align    = get_sub_field( 'heading_align' );
 $selected         = get_sub_field( 'posts' );
@@ -85,7 +85,7 @@ $header_classes = ( 'left' === $heading_align )
 							<span><?php echo esc_html( $heading ); ?></span>
 						<?php endif; ?>
 						<?php if ( $heading_emphasis ) : ?>
-							<em class="font-display text-[32px] not-italic italic xl:text-[32px]"><?php echo esc_html( $heading_emphasis ); ?></em>
+							<em class="font-display italic"><?php echo esc_html( $heading_emphasis ); ?></em>
 						<?php endif; ?>
 					</h2>
 				<?php endif; ?>

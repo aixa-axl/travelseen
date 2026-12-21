@@ -24,7 +24,7 @@ if ( ! $image_url ) {
 }
 
 $heading_prefix   = is_string( $heading_prefix ) ? $heading_prefix : '';
-$heading_emphasis = is_string( $heading_emphasis ) ? $heading_emphasis : '';
+$heading_emphasis = travelseen_heading_emphasis( $heading_emphasis );
 $heading_suffix   = is_string( $heading_suffix ) ? trim( $heading_suffix ) : '';
 $edition          = is_string( $edition ) ? trim( $edition ) : '';
 

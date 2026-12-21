@@ -161,6 +161,20 @@ function travelseen_image_alt( $image ) {
 }
 
 /**
+ * Heading italic text. The field is already italic, so wrapping asterisks are removed.
+ *
+ * @param mixed $text Heading italic field value.
+ * @return string
+ */
+function travelseen_heading_emphasis( $text ) {
+	$text = is_string( $text ) ? trim( $text ) : '';
+	if ( preg_match( '/^\*(.+)\*$/s', $text, $matches ) ) {
+		$text = trim( $matches[1] );
+	}
+	return $text;
+}
+
+/**
  * Print site logo from options, theme SVG fallback, or site name text.
  *
  * @param int|array|false $image Image field value.
