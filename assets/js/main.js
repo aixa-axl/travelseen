@@ -747,12 +747,13 @@
       const y = window.scrollY;
       const delta = y - lastY;
 
-      header.classList.toggle('is-scrolled', y > 12);
-
       if (menuIsOpen() || y <= 12) {
         header.classList.remove('is-nav-hidden');
+        header.classList.remove('is-scrolled');
         downDistance = 0;
       } else if (delta < 0) {
+        // Solid bar is only for scrolling back up.
+        header.classList.add('is-scrolled');
         header.classList.remove('is-nav-hidden');
         downDistance = 0;
       } else if (delta > 0) {
@@ -765,6 +766,10 @@
       lastY = y;
       ticking = false;
     };
+
+    if (window.scrollY > 12) {
+      header.classList.add('is-scrolled');
+    }
 
     updateHeaderScroll();
     window.addEventListener(
@@ -780,6 +785,9 @@
 
     header.addEventListener('focusin', function () {
       header.classList.remove('is-nav-hidden');
+      if (window.scrollY > 12) {
+        header.classList.add('is-scrolled');
+      }
     });
   }
 })();
