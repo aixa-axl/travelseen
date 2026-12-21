@@ -1540,7 +1540,7 @@
                             "name": "specialists",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Brand / specialist cards. Desktop shows two across; mobile stacks.",
+                            "instructions": "Brand / specialist cards. Desktop shows three across; tablet shows two; mobile stacks.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

@@ -3,7 +3,7 @@
  * Theme header — desktop / tablet / mobile from TravelSeen Figma.
  *
  * Options (Header & Footer → Header / Subscribe popup):
- * header_logo, header_tagline, header_nav_links, header_button,
+ * header_logo, header_nav_links, header_button,
  * header_social, header_menu_tagline; subscribe_popup_* opens from Subscribe.
  *
  * @package TravelSeen
@@ -11,12 +11,8 @@
 
 $logo         = function_exists( 'get_field' ) ? get_field( 'header_logo', 'option' ) : null;
 $button       = function_exists( 'get_field' ) ? get_field( 'header_button', 'option' ) : null;
-$tagline      = function_exists( 'get_field' ) ? get_field( 'header_tagline', 'option' ) : '';
 $menu_tagline = function_exists( 'get_field' ) ? get_field( 'header_menu_tagline', 'option' ) : '';
 
-if ( ! $tagline ) {
-	$tagline = __( 'For the love of travel', 'travelseen' );
-}
 if ( ! $menu_tagline ) {
 	$menu_tagline = __( 'A little escapism to your inbox.', 'travelseen' );
 }
@@ -59,9 +55,8 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 		</div>
 
 		<div class="flex flex-col items-center justify-center gap-5">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-center gap-1 no-underline">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-center no-underline">
 				<?php travelseen_the_logo( $logo, 'ts-header__mark h-[31px] w-[200px] max-w-[200px] object-contain', 'desktop' ); ?>
-				<span class="font-display text-sm italic leading-tight"><?php echo esc_html( $tagline ); ?></span>
 			</a>
 			<nav aria-label="<?php esc_attr_e( 'Header menu', 'travelseen' ); ?>">
 				<?php travelseen_the_header_nav( 'm-0 flex list-none flex-wrap items-center justify-center gap-6 p-0' ); ?>
@@ -75,9 +70,8 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 
 	<!-- Mobile / tablet (< xl) -->
 	<div class="ts-header__bar ts-header__bar--mob mx-auto flex max-w-site items-start justify-between p-4 xl:hidden">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start gap-1 no-underline">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start no-underline">
 			<?php travelseen_the_logo( $logo, 'ts-header__mark h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
-			<span class="font-display text-xs italic leading-tight"><?php echo esc_html( $tagline ); ?></span>
 		</a>
 
 		<button
@@ -100,9 +94,8 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 		aria-hidden="true"
 	>
 		<div class="flex items-start justify-between p-4">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start gap-1 no-underline" data-menu-close>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start no-underline" data-menu-close>
 				<?php travelseen_the_logo( $logo, 'h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
-				<span class="font-display text-xs italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
 			</a>
 			<button type="button" class="inline-flex items-center justify-center p-0" data-menu-close>
 				<span class="sr-only"><?php esc_html_e( 'Close menu', 'travelseen' ); ?></span>

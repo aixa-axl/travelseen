@@ -38,26 +38,6 @@
             "preview_size": "medium"
         },
         {
-            "key": "field_ts_header_tagline",
-            "label": "Tagline",
-            "name": "header_tagline",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Under the logo. Defaults to “For the love of travel”.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "For the love of travel",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_ts_header_social",
             "label": "Social links",
             "name": "header_social",

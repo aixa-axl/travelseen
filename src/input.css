@@ -2317,7 +2317,7 @@
 
   /**
    * Travel is in our DNA — ice band, intro copy + specialist brand cards.
-   * Mobile: stacked. Tablet+: two-up cards.
+   * Mobile: stacked. Tablet: two-up cards. Desktop: three across.
    */
   .ts-travel-dna {
     width: 100%;
@@ -2550,6 +2550,14 @@
 
     .ts-travel-dna__heading {
       font-size: 2.25rem; /* 36 */
+    }
+
+    .ts-travel-dna__specialists {
+      max-width: none;
+    }
+
+    .ts-travel-dna__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .ts-travel-dna__specialists-heading {

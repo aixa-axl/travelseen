@@ -3,7 +3,7 @@
  * Layout: Travel is in our DNA.
  *
  * Ice band with intro copy + travel specialist brand cards.
- * Mobile: stacked. Tablet/desktop: two-up cards.
+ * Mobile: stacked. Tablet: two-up cards. Desktop: three across.
  *
  * Fields: heading, text, specialists_heading, specialists
  * (image, title, text, link).
