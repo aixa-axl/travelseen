@@ -138,7 +138,7 @@ $header_classes = ( 'left' === $heading_align )
 							<?php endif; ?>
 						</div>
 
-						<div class="flex flex-col gap-1">
+						<div class="flex flex-col gap-2">
 							<?php if ( $cat_label && ! $show_been_seen_logo ) : ?>
 								<p class="m-0 font-sans text-xs font-bold leading-normal text-primary">
 									<?php echo esc_html( $cat_label ); ?>
@@ -150,7 +150,7 @@ $header_classes = ( 'left' === $heading_align )
 							</h3>
 
 							<?php if ( $byline || $date || $show_been_seen_logo ) : ?>
-								<div class="ts-trending-meta mt-1 flex items-start justify-between gap-3">
+								<div class="ts-trending-meta flex items-start justify-between gap-3">
 									<div class="min-w-0 flex-1 font-sans text-xs leading-[1.2] text-muted xl:text-sm">
 										<?php if ( $byline ) : ?>
 											<p class="m-0"><?php echo esc_html( $byline ); ?></p>

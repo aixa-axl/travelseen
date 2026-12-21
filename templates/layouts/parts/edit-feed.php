@@ -122,7 +122,7 @@ $rest     = $feed_posts;
 							/>
 						<?php endif; ?>
 					</div>
-					<div class="flex flex-col gap-1">
+					<div class="flex flex-col gap-2">
 						<?php if ( $cat_label ) : ?>
 							<p class="m-0 font-sans text-xs font-bold leading-normal text-primary">
 								<?php echo esc_html( $cat_label ); ?>
