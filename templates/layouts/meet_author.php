@@ -47,9 +47,10 @@ if ( '' === $portrait_alt && '' !== $name ) {
 }
 
 $has_copy = ( '' !== $eyebrow || '' !== $name || '' !== $role || $has_bio || $show_link );
+$is_hero  = is_page() && function_exists( 'get_row_index' ) && 1 === (int) get_row_index();
 ?>
 <section
-	class="ts-meet-author relative w-full overflow-hidden bg-primary text-primary"
+	class="ts-meet-author relative w-full overflow-hidden bg-primary text-primary<?php echo $is_hero ? ' ts-meet-author--hero' : ''; ?>"
 	aria-label="<?php esc_attr_e( 'Meet the author', 'travelseen' ); ?>"
 >
 	<img
@@ -58,7 +59,7 @@ $has_copy = ( '' !== $eyebrow || '' !== $name || '' !== $role || $has_bio || $sh
 		class="absolute inset-0 size-full object-cover"
 	/>
 
-	<div class="relative z-10 flex items-center justify-center px-6 py-20 md:px-10 md:py-24 xl:px-[120px] xl:py-[120px]">
+	<div class="relative z-10 flex items-center justify-center px-6 py-20 md:px-10 md:py-24 xl:px-[120px] xl:py-[120px]<?php echo $is_hero ? ' min-h-[100vh]' : ''; ?>">
 		<div class="ts-meet-author__card flex w-[260px] flex-col gap-4 bg-white p-4 md:w-auto md:max-w-[640px] md:flex-row md:items-stretch md:gap-5 md:p-5 xl:max-w-none xl:gap-6 xl:p-6">
 			<?php if ( $portrait_url ) : ?>
 				<div class="ts-meet-author__portrait relative aspect-square w-full shrink-0 overflow-hidden md:aspect-[228/269] md:w-[200px] xl:w-[238px]">

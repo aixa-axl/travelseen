@@ -2834,22 +2834,23 @@
    * Been & Seen single post — full-bleed photo hero (header overlays).
    * Mobile ~592px, tablet mid, desktop ~501px (Figma Anassa diary).
    */
-  /* Post heroes (Been & Seen + standard article) — same frame heights */
-  .ts-bs-post-hero__frame,
-  .ts-article-hero__frame {
+  .ts-bs-post-hero__frame {
     height: 592px;
   }
 
+  /* Standard article hero — full viewport. Been & Seen keeps the diary heights. */
+  .ts-article-hero__frame {
+    height: 100vh;
+  }
+
   @media (min-width: 768px) {
-    .ts-bs-post-hero__frame,
-    .ts-article-hero__frame {
+    .ts-bs-post-hero__frame {
       height: 540px;
     }
   }
 
   @media (min-width: 1280px) {
-    .ts-bs-post-hero__frame,
-    .ts-article-hero__frame {
+    .ts-bs-post-hero__frame {
       height: 501px;
     }
   }
@@ -3934,7 +3935,7 @@
    * Tablet/desktop: title bottom-left, edition bottom-right.
    */
   .ts-jenside-hero__frame {
-    height: 664px;
+    height: 100vh;
   }
 
   .ts-jenside-hero__content {
@@ -3951,10 +3952,6 @@
   }
 
   @media (min-width: 768px) {
-    .ts-jenside-hero__frame {
-      height: 700px;
-    }
-
     .ts-jenside-hero__content {
       position: relative;
       justify-content: flex-end;
@@ -3976,10 +3973,6 @@
   }
 
   @media (min-width: 1280px) {
-    .ts-jenside-hero__frame {
-      height: 729px;
-    }
-
     .ts-jenside-hero__content {
       padding: 1.25rem 1.9375rem 2.5rem;
     }
@@ -4256,6 +4249,11 @@
     .ts-travel-truths__feed {
       align-self: center;
     }
+  }
+
+  /* Author profile pages use Meet the author as the opening hero. */
+  .ts-meet-author--hero {
+    min-height: 100vh;
   }
 
   .ts-meet-author__bio > p {

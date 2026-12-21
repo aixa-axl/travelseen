@@ -28,7 +28,7 @@ $slide_count = count( $slides );
 	aria-roledescription="carousel"
 	aria-label="<?php esc_attr_e( 'Featured stories', 'travelseen' ); ?>"
 >
-	<div class="relative h-[100svh] min-h-[560px] md:h-[640px] md:min-h-0 xl:h-[766px]">
+	<div class="relative h-[100vh]">
 		<?php
 		foreach ( $slides as $index => $slide ) :
 			$image    = isset( $slide['image'] ) ? $slide['image'] : null;
