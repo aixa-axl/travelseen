@@ -63,7 +63,11 @@ if ( '' === $excerpt && $post_id ) {
 }
 
 $cta_url    = ! empty( $link['url'] ) ? $link['url'] : '';
-$cta_label  = ! empty( $link['title'] ) ? $link['title'] : __( 'Read the travel diary →', 'travelseen' );
+$cta_label  = ! empty( $link['title'] ) ? $link['title'] : __( 'Read the travel diary', 'travelseen' );
+$cta_label  = trim( preg_replace( '/\s*(?:→|->)\s*$/u', '', $cta_label ) );
+if ( '' === $cta_label ) {
+	$cta_label = __( 'Read the travel diary', 'travelseen' );
+}
 $cta_target = ! empty( $link['target'] ) ? $link['target'] : '';
 $cta_rel    = '_blank' === $cta_target ? 'noopener noreferrer' : '';
 
@@ -129,7 +133,7 @@ $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 	/>
 
 	<?php if ( $has_copy ) : ?>
-		<div class="ts-bs-home__panel pointer-events-none relative z-10">
+		<div class="ts-bs-home__panel pointer-events-none">
 			<?php if ( '' !== $title ) : ?>
 				<h2 class="ts-bs-home__title m-0 font-display font-normal text-primary transition group-hover:opacity-70">
 					<?php echo travelseen_format_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
@@ -150,9 +154,11 @@ $has_copy = ( '' !== $title || '' !== $author || '' !== $excerpt || $cta_url );
 				<?php endif; ?>
 
 				<?php if ( $cta_url ) : ?>
-					<p class="ts-bs-home__cta m-0 font-sans font-normal text-primary transition group-hover:opacity-70">
-						<span><?php echo esc_html( $cta_label ); ?></span>
-					</p>
+					<a
+						class="ts-subscribe-btn ts-bs-home__cta"
+						href="<?php echo esc_url( $cta_url ); ?>"
+						<?php echo $link_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped attrs. ?>
+					><?php echo esc_html( $cta_label ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>
