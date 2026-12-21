@@ -51,7 +51,7 @@ if ( ! $copyright ) {
 	$copyright = 'TravelSeen';
 }
 
-$menu_link_utils = ' [&>li>a]:font-sans [&>li>a]:text-xs [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline xl:[&>li>a]:text-sm xl:[&>li>a]:leading-normal';
+$menu_link_utils = ' [&>li>a]:font-sans [&>li>a]:text-xs [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline xl:[&>li>a]:text-sm xl:[&>li>a]:leading-normal';
 $col_list        = 'm-0 flex list-none flex-wrap items-center justify-center gap-4 p-0 md:justify-start xl:flex-col xl:items-start xl:gap-3';
 ?>
 </main>

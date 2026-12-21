@@ -50,7 +50,7 @@ $has_copy = ( '' !== $heading || '' !== $text || ( $cta_url && '' !== $cta_label
 
 						<?php if ( $cta_url && '' !== $cta_label ) : ?>
 							<a
-								class="inline-block font-sans text-sm leading-normal text-primary no-underline transition hover:opacity-80 xl:text-base"
+								class="ts-text-cta inline-block font-sans text-sm leading-normal text-primary no-underline xl:text-base"
 								href="<?php echo esc_url( $cta_url ); ?>"
 								<?php echo $cta_target ? ' target="' . esc_attr( $cta_target ) . '"' : ''; ?>
 								<?php echo $cta_rel ? ' rel="' . esc_attr( $cta_rel ) . '"' : ''; ?>

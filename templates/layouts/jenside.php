@@ -123,7 +123,7 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 						<?php if ( $cta_url ) : ?>
 							<p class="m-0 text-right font-sans text-base leading-none">
 								<a
-									class="text-secondary no-underline transition hover:opacity-80"
+									class="ts-text-cta text-secondary no-underline"
 									href="<?php echo esc_url( $cta_url ); ?>"
 									<?php echo $cta_target ? ' target="' . esc_attr( $cta_target ) . '"' : ''; ?>
 									<?php echo $cta_rel ? ' rel="' . esc_attr( $cta_rel ) . '"' : ''; ?>

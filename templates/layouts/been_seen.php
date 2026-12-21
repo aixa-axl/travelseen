@@ -177,7 +177,7 @@ if ( $cta_rel ) {
 				<?php if ( $cta_url ) : ?>
 					<p class="ts-been-seen__cta m-0 font-sans font-normal">
 						<a
-							class="text-primary no-underline transition hover:opacity-70"
+							class="ts-text-cta text-primary no-underline"
 							href="<?php echo esc_url( $cta_url ); ?>"
 							<?php echo $link_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped attrs. ?>
 						><?php echo esc_html( $cta_label ); ?></a>

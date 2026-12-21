@@ -467,7 +467,7 @@ function travelseen_the_header_nav( $class, $link_class = 'ts-nav-link-desktop' 
 
 	travelseen_the_menu(
 		'header',
-		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline'
+		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline'
 	);
 }
 

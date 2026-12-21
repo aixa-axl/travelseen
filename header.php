@@ -113,7 +113,7 @@ $header_class = $overlay
 						++$index;
 						?>
 						<li class="<?php echo esc_attr( $border ); ?> border-secondary/80 border-solid">
-							<a class="block px-2 py-6 font-display text-base leading-none text-white no-underline" href="<?php echo esc_url( $link['url'] ); ?>">
+							<a class="ts-nav-link block px-2 py-6" href="<?php echo esc_url( $link['url'] ); ?>">
 								<?php echo esc_html( ! empty( $link['title'] ) ? $link['title'] : $link['url'] ); ?>
 							</a>
 						</li>
@@ -127,7 +127,7 @@ $header_class = $overlay
 					array(
 						'theme_location' => 'header',
 						'container'      => false,
-						'menu_class'     => 'm-0 flex list-none flex-col p-0 [&>li]:border-b [&>li]:border-secondary/80 [&>li]:border-solid [&>li:first-child]:border-t [&>li>a]:block [&>li>a]:px-2 [&>li>a]:py-6 [&>li>a]:font-display [&>li>a]:text-base [&>li>a]:leading-none [&>li>a]:text-white [&>li>a]:no-underline',
+						'menu_class'     => 'm-0 flex list-none flex-col p-0 [&>li]:border-b [&>li]:border-secondary/80 [&>li]:border-solid [&>li:first-child]:border-t [&>li>a]:block [&>li>a]:px-2 [&>li>a]:py-6 [&>li>a]:font-display [&>li>a]:text-base [&>li>a]:leading-none [&>li>a]:text-white [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline',
 						'fallback_cb'    => false,
 						'depth'          => 1,
 					)

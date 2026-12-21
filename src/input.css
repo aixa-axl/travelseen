@@ -749,8 +749,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .ts-wwu-cta__link:hover {
-    opacity: 0.8;
+  .ts-wwu-cta__link:hover,
+  .ts-wwu-cta__link:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
   }
 
   @media (min-width: 768px) {
@@ -990,8 +994,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .ts-wwu-intro__cta:hover {
-    opacity: 0.75;
+  .ts-wwu-intro__cta:hover,
+  .ts-wwu-intro__cta:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
   }
 
   .ts-wwu-intro__media {
@@ -2204,8 +2212,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .ts-contributors__link:hover {
-    opacity: 0.7;
+  .ts-contributors__link:hover,
+  .ts-contributors__link:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
   }
 
   @media (min-width: 768px) {
@@ -2452,8 +2464,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .ts-travel-dna__card-link:hover {
-    opacity: 0.7;
+  .ts-travel-dna__card-link:hover,
+  .ts-travel-dna__card-link:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
   }
 
   @media (min-width: 768px) {
@@ -2550,6 +2566,23 @@
     @apply font-sans text-sm font-semibold uppercase leading-tight tracking-normal text-white no-underline;
   }
 
+  .ts-nav-link:hover,
+  .ts-nav-link:focus-visible,
+  .ts-nav-link-desktop:hover,
+  .ts-nav-link-desktop:focus-visible {
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Text CTAs such as “Explore the Jenside Track →”. */
+  .ts-text-cta:hover,
+  .ts-text-cta:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
+  }
+
   .ts-subscribe-btn {
     @apply inline-flex cursor-pointer items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 font-sans text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
   }
@@ -2560,7 +2593,13 @@
   }
 
   .ts-footer-link {
-    @apply font-sans text-xs uppercase leading-tight text-white no-underline transition hover:opacity-80 xl:text-sm xl:leading-normal;
+    @apply font-sans text-xs uppercase leading-tight text-white no-underline xl:text-sm xl:leading-normal;
+  }
+
+  .ts-footer-link:hover,
+  .ts-footer-link:focus-visible {
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
   }
 
   .ts-trending-track {
@@ -3778,8 +3817,18 @@
     text-decoration: none;
   }
 
-  .ts-bs-article__cta-link:hover {
-    opacity: 0.85;
+  .ts-bs-article__cta-link:hover,
+  .ts-bs-article__cta-link:focus-visible {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+    opacity: 1;
+  }
+
+  .ts-bs-article__cta-link--static:hover,
+  .ts-bs-article__cta-link--static:focus-visible {
+    font-weight: 400;
+    text-decoration-line: none;
   }
 
   .ts-bs-article__cta-link--static {

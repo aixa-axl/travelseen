@@ -116,7 +116,7 @@ $is_hero  = is_page() && function_exists( 'get_row_index' ) && 1 === (int) get_r
 						<p class="ts-meet-author__link m-0 self-end">
 							<a
 								href="<?php echo esc_url( $link_url ); ?>"
-								class="inline-flex items-center gap-1 font-sans text-xs leading-normal text-primary no-underline transition hover:opacity-80 xl:text-sm"
+								class="ts-text-cta inline-flex items-center gap-1 font-sans text-xs leading-normal text-primary no-underline xl:text-sm"
 							>
 								<span><?php echo esc_html( $link_label ); ?></span>
 								<span aria-hidden="true">→</span>
