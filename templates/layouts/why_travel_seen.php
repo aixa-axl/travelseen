@@ -43,8 +43,10 @@ $has_copy = ( '' !== $heading || '' !== $subtitle || $paragraphs );
 if ( ! $image_url && ! $has_copy ) {
 	return;
 }
+
+$is_about_hero = is_page( 'about-us' );
 ?>
-<section class="ts-why-ts bg-primary text-primary" aria-label="<?php esc_attr_e( 'Why Travel Seen', 'travelseen' ); ?>">
+<section class="ts-why-ts bg-primary text-primary<?php echo $is_about_hero ? ' ts-why-ts--about-hero' : ''; ?>" aria-label="<?php esc_attr_e( 'Why Travel Seen', 'travelseen' ); ?>">
 	<div class="ts-why-ts__shell">
 		<div class="ts-why-ts__panel">
 			<?php if ( $image_url ) : ?>

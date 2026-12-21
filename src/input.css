@@ -612,6 +612,41 @@
     }
   }
 
+  /* About Us only — Why Travel Seen is the page hero. Other pages keep the default height. */
+  .ts-why-ts--about-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .ts-why-ts--about-hero .ts-why-ts__shell {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .ts-why-ts--about-hero .ts-why-ts__panel {
+    flex: 1 1 auto;
+  }
+
+  @media (min-width: 1280px) {
+    .ts-why-ts--about-hero {
+      height: 100vh;
+    }
+
+    .ts-why-ts--about-hero .ts-why-ts__shell {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ts-why-ts--about-hero .ts-why-ts__panel {
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+    }
+  }
+
   /**
    * Start a conversation — full-bleed bg + centered navy card.
    * Title/text top; eyebrow + link bottom. Desktop card: 556×388.
@@ -1099,7 +1134,7 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 14.0625rem; /* ~225 mobile */
+    min-height: 50vh;
     padding: 5rem 1.5rem 2.5rem; /* clears absolute header */
   }
 
@@ -1144,7 +1179,6 @@
 
   @media (min-width: 768px) {
     .ts-wwu-hero {
-      min-height: 18rem;
       padding: 6.5rem 2.5rem 3rem;
     }
 
@@ -1163,7 +1197,6 @@
 
   @media (min-width: 1280px) {
     .ts-wwu-hero {
-      min-height: 23.5625rem; /* match category hero band */
       padding: 7.5rem 2.5rem 3.5rem;
     }
 
@@ -2830,29 +2863,14 @@
     text-underline-offset: 0.2em;
   }
 
-  /**
-   * Been & Seen single post — full-bleed photo hero (header overlays).
-   * Mobile ~592px, tablet mid, desktop ~501px (Figma Anassa diary).
-   */
+  /* Been & Seen single post — full-bleed photo hero (header overlays). */
   .ts-bs-post-hero__frame {
-    height: 592px;
+    height: 50vh;
   }
 
-  /* Standard article hero — full viewport. Been & Seen keeps the diary heights. */
+  /* Standard article hero. */
   .ts-article-hero__frame {
-    height: 100vh;
-  }
-
-  @media (min-width: 768px) {
-    .ts-bs-post-hero__frame {
-      height: 540px;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .ts-bs-post-hero__frame {
-      height: 501px;
-    }
+    height: 70vh;
   }
 
   /**
@@ -3859,7 +3877,7 @@
    * (Not a header-overlay hero — solid header sits above so mobile stays readable.)
    */
   .ts-been-seen-hero__band {
-    min-height: 180px;
+    min-height: 50vh;
     padding: 2.5rem 1.5rem;
   }
 
@@ -3883,7 +3901,6 @@
 
   @media (min-width: 768px) {
     .ts-been-seen-hero__band {
-      min-height: 360px;
       padding: 3.5rem 2rem;
     }
 
@@ -3907,7 +3924,6 @@
 
   @media (min-width: 1280px) {
     .ts-been-seen-hero__band {
-      min-height: 340px;
       padding: 4rem 2.5rem;
     }
 
@@ -4253,7 +4269,7 @@
 
   /* Author profile pages use Meet the author as the opening hero. */
   .ts-meet-author--hero {
-    min-height: 100vh;
+    min-height: 80vh;
   }
 
   .ts-meet-author__bio > p {
