@@ -117,16 +117,13 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 				?>
 				<ul class="m-0 flex list-none flex-col p-0">
 					<?php
-					$index = 0;
 					foreach ( $rows as $row ) :
 						$link = isset( $row['link'] ) ? $row['link'] : null;
 						if ( empty( $link['url'] ) ) {
 							continue;
 						}
-						$border = ( 0 === $index ) ? 'border-y' : 'border-b';
-						++$index;
 						?>
-						<li class="<?php echo esc_attr( $border ); ?> border-secondary/80 border-solid">
+						<li>
 							<a class="ts-nav-link block px-2 py-6" href="<?php echo esc_url( $link['url'] ); ?>">
 								<?php echo esc_html( ! empty( $link['title'] ) ? $link['title'] : $link['url'] ); ?>
 							</a>
@@ -141,7 +138,7 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 					array(
 						'theme_location' => 'header',
 						'container'      => false,
-						'menu_class'     => 'm-0 flex list-none flex-col p-0 [&>li]:border-b [&>li]:border-secondary/80 [&>li]:border-solid [&>li:first-child]:border-t [&>li>a]:block [&>li>a]:px-2 [&>li>a]:py-6 [&>li>a]:font-display [&>li>a]:text-base [&>li>a]:leading-none [&>li>a]:text-white [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline',
+						'menu_class'     => 'm-0 flex list-none flex-col p-0 [&>li>a]:block [&>li>a]:px-2 [&>li>a]:py-6 [&>li>a]:hover:underline [&>li>a]:focus-visible:underline',
 						'fallback_cb'    => false,
 						'depth'          => 1,
 					)
@@ -153,7 +150,7 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 		<div class="mt-auto flex flex-col gap-8 px-4 pb-10 pt-4">
 			<div class="flex flex-col gap-4">
 				<p class="m-0 font-sans text-xs font-semibold uppercase leading-normal text-white"><?php esc_html_e( 'Follow us', 'travelseen' ); ?></p>
-				<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 26 ); ?>
+				<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 20 ); ?>
 			</div>
 			<?php travelseen_the_subscribe_button( $button, 'ts-subscribe-btn w-full' ); ?>
 			<p class="m-0 text-center font-display text-xl italic leading-none text-white"><?php echo esc_html( $menu_tagline ); ?></p>

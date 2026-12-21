@@ -2566,7 +2566,19 @@
   }
 
   .ts-nav-link {
-    @apply font-display text-base leading-none text-white no-underline;
+    @apply font-display text-[20px] leading-none text-white no-underline;
+  }
+
+  [data-menu-panel] nav li {
+    border-bottom: 0.5px solid rgb(241 250 253 / 0.8);
+  }
+
+  [data-menu-panel] nav li:first-child {
+    border-top: 0.5px solid rgb(241 250 253 / 0.8);
+  }
+
+  [data-menu-panel] nav a {
+    @apply font-display text-[20px] leading-none text-white no-underline;
   }
 
   .ts-nav-link-desktop {
