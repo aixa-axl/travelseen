@@ -636,6 +636,29 @@ function travelseen_header_overlays_hero() {
 }
 
 /**
+ * Whether a formatted inline link leaves this site.
+ *
+ * Relative links, mailto links and tel links stay on the current page.
+ *
+ * @param string $url Sanitized URL.
+ * @return bool
+ */
+function travelseen_inline_link_leaves_site( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || preg_match( '/^(mailto:|tel:)/i', $url ) ) {
+		return false;
+	}
+
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( ! is_string( $host ) || '' === $host ) {
+		return false;
+	}
+
+	$site_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	return is_string( $site_host ) && '' !== $site_host && strtolower( $host ) !== strtolower( $site_host );
+}
+
+/**
  * Render inline *italic*, **bold**, and [label](url) markers as safe HTML.
  *
  * Links are pulled out first so asterisks inside a label still format.
@@ -682,7 +705,8 @@ function travelseen_format_inline( $text ) {
 	foreach ( $links as $key => $link ) {
 		$url   = esc_url( $link[1] );
 		$label = travelseen_format_inline( $link[0] );
-		$html  = '' !== $url ? '<a href="' . $url . '">' . $label . '</a>' : $label;
+		$attrs = travelseen_inline_link_leaves_site( $url ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+		$html  = '' !== $url ? '<a href="' . $url . '"' . $attrs . '>' . $label . '</a>' : $label;
 		$output = str_replace( $key, $html, $output );
 	}
 
