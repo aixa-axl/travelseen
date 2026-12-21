@@ -2563,7 +2563,7 @@
   }
 
   .ts-nav-link-desktop {
-    @apply font-sans text-sm font-semibold uppercase leading-tight tracking-normal text-white no-underline;
+    @apply font-sans text-sm font-semibold uppercase leading-tight tracking-normal text-inherit no-underline;
   }
 
   .ts-nav-link:hover,
@@ -2585,6 +2585,128 @@
 
   .ts-subscribe-btn {
     @apply inline-flex cursor-pointer items-center justify-center gap-2.5 border border-white bg-primary px-4 py-2 font-sans text-sm leading-normal text-white no-underline transition hover:bg-white hover:text-primary;
+  }
+
+  /**
+   * Header nav types from Figma: white or dark, optional navy fade.
+   * Desktop is xl (1280px). Below that the compact header is used.
+   */
+  .ts-header {
+    position: relative;
+    color: #fff;
+    background-color: #0c1535;
+  }
+
+  .ts-header__bar {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ts-header--mob-overlay {
+    background-color: transparent;
+  }
+
+  .ts-header--mob-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  .ts-header--mob-solid-white {
+    color: #0c1535;
+    background-color: #fff;
+  }
+
+  .ts-header--mob-dark {
+    color: #0c1535;
+  }
+
+  .ts-header--mob-dark .ts-header__bar--mob .ts-header__mark {
+    filter: brightness(0) saturate(100%) invert(8%) sepia(28%) saturate(1800%) hue-rotate(191deg) brightness(0.7);
+  }
+
+  .ts-header--mob-gradient::before,
+  .ts-header--desk-gradient::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: 100%;
+    pointer-events: none;
+    background-image: linear-gradient(180deg, rgba(12, 21, 53, 0.48) 0%, rgba(12, 21, 53, 0) 100%);
+  }
+
+  @media (max-width: 1279px) {
+    .ts-header--desk-gradient:not(.ts-header--mob-gradient)::before {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-header--mob-overlay {
+      position: relative;
+    }
+
+    .ts-header--desk-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      background-color: transparent;
+    }
+
+    .ts-header--desk-solid {
+      position: relative;
+      background-color: #0c1535;
+      color: #fff;
+    }
+
+    .ts-header--desk-solid-white {
+      color: #0c1535;
+      background-color: #fff;
+    }
+
+    .ts-header--mob-solid-white,
+    .ts-header--mob-dark {
+      color: #fff;
+      background-color: transparent;
+    }
+
+    .ts-header--desk-solid.ts-header--mob-solid-white {
+      background-color: #0c1535;
+    }
+
+    .ts-header--desk-dark {
+      color: #0c1535;
+    }
+
+    .ts-header--desk-white {
+      color: #fff;
+    }
+
+    .ts-header--desk-dark .ts-header__bar--desk .ts-header__mark,
+    .ts-header--desk-dark .ts-header__bar--desk ul img {
+      filter: brightness(0) saturate(100%) invert(8%) sepia(28%) saturate(1800%) hue-rotate(191deg) brightness(0.7);
+    }
+
+    .ts-header--desk-dark .ts-header__bar--desk .ts-subscribe-btn {
+      border-color: transparent;
+    }
+
+    .ts-header--mob-gradient::before {
+      display: none;
+    }
+
+    .ts-header--desk-gradient::before {
+      display: block;
+    }
+
+    .ts-header--desk-overlay + #main .ts-been-seen-hero__band {
+      padding-top: 7.5rem;
+    }
   }
 
   button.ts-subscribe-btn {

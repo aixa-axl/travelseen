@@ -23,10 +23,24 @@ if ( ! $menu_tagline ) {
 
 $menu_icon  = TRAVELSEEN_URI . '/assets/images/icons/menu.svg';
 $close_icon = TRAVELSEEN_URI . '/assets/images/icons/close.svg';
-$overlay    = travelseen_header_overlays_hero();
-$header_class = $overlay
-	? 'absolute inset-x-0 top-0 z-50 bg-transparent text-white'
-	: 'relative z-50 bg-primary text-white';
+$nav          = travelseen_header_nav_style();
+$header_class = 'ts-header z-50';
+$header_class .= ! empty( $nav['desk_overlay'] ) ? ' ts-header--desk-overlay' : ' ts-header--desk-solid';
+$header_class .= ! empty( $nav['mob_overlay'] ) ? ' ts-header--mob-overlay' : ' ts-header--mob-solid';
+$header_class .= 'dark' === $nav['desk_type'] ? ' ts-header--desk-dark' : ' ts-header--desk-white';
+$header_class .= 'dark' === $nav['mob_type'] ? ' ts-header--mob-dark' : ' ts-header--mob-white';
+if ( ! empty( $nav['desk_gradient'] ) ) {
+	$header_class .= ' ts-header--desk-gradient';
+}
+if ( ! empty( $nav['mob_gradient'] ) ) {
+	$header_class .= ' ts-header--mob-gradient';
+}
+if ( empty( $nav['desk_overlay'] ) && 'white' === $nav['desk_solid'] ) {
+	$header_class .= ' ts-header--desk-solid-white';
+}
+if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
+	$header_class .= ' ts-header--mob-solid-white';
+}
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -39,15 +53,15 @@ $header_class = $overlay
 
 <header class="<?php echo esc_attr( $header_class ); ?>">
 	<!-- Desktop (xl+) — tablet keeps the compact header + overlay menu -->
-	<div class="mx-auto hidden max-w-site items-start justify-between px-5 pb-1 pt-5 xl:flex">
+	<div class="ts-header__bar ts-header__bar--desk mx-auto hidden max-w-site items-start justify-between px-5 pb-1 pt-5 xl:flex">
 		<div class="flex w-[200px] shrink-0 flex-col items-start">
 			<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 16 ); ?>
 		</div>
 
 		<div class="flex flex-col items-center justify-center gap-5">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-center gap-1 no-underline">
-				<?php travelseen_the_logo( $logo, 'h-[31px] w-[200px] max-w-[200px] object-contain', 'desktop' ); ?>
-				<span class="font-display text-sm italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
+				<?php travelseen_the_logo( $logo, 'ts-header__mark h-[31px] w-[200px] max-w-[200px] object-contain', 'desktop' ); ?>
+				<span class="font-display text-sm italic leading-tight"><?php echo esc_html( $tagline ); ?></span>
 			</a>
 			<nav aria-label="<?php esc_attr_e( 'Header menu', 'travelseen' ); ?>">
 				<?php travelseen_the_header_nav( 'm-0 flex list-none flex-wrap items-center justify-center gap-6 p-0' ); ?>
@@ -60,10 +74,10 @@ $header_class = $overlay
 	</div>
 
 	<!-- Mobile / tablet (< xl) -->
-	<div class="mx-auto flex max-w-site items-start justify-between p-4 xl:hidden">
+	<div class="ts-header__bar ts-header__bar--mob mx-auto flex max-w-site items-start justify-between p-4 xl:hidden">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-start gap-1 no-underline">
-			<?php travelseen_the_logo( $logo, 'h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
-			<span class="font-display text-xs italic leading-tight text-white"><?php echo esc_html( $tagline ); ?></span>
+			<?php travelseen_the_logo( $logo, 'ts-header__mark h-[22px] w-[140px] max-w-[140px] object-contain', 'mobile' ); ?>
+			<span class="font-display text-xs italic leading-tight"><?php echo esc_html( $tagline ); ?></span>
 		</a>
 
 		<button
@@ -74,7 +88,7 @@ $header_class = $overlay
 			aria-expanded="false"
 		>
 			<span class="sr-only"><?php esc_html_e( 'Open menu', 'travelseen' ); ?></span>
-			<img src="<?php echo esc_url( $menu_icon ); ?>" alt="" width="24" height="24" class="block size-6" />
+			<img src="<?php echo esc_url( $menu_icon ); ?>" alt="" width="24" height="24" class="ts-header__mark block size-6" />
 		</button>
 	</div>
 

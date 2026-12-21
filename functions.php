@@ -467,7 +467,7 @@ function travelseen_the_header_nav( $class, $link_class = 'ts-nav-link-desktop' 
 
 	travelseen_the_menu(
 		'header',
-		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-white [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline'
+		$class . ' [&>li>a]:font-sans [&>li>a]:text-sm [&>li>a]:font-semibold [&>li>a]:uppercase [&>li>a]:leading-tight [&>li>a]:text-inherit [&>li>a]:no-underline [&>li>a]:hover:underline [&>li>a]:focus-visible:underline'
 	);
 }
 
@@ -516,37 +516,109 @@ function travelseen_trust_logo_url( $image, $fallback ) {
 }
 
 /**
- * True when the header should sit over a dark/photo hero.
+ * First page-section layout slug, or an empty string.
  *
- * Categories: Category-hero navy band.
- * Pages: first flexible section is hero / jenside_hero / work_with_us_hero / meet_author.
- * Posts: diary and standard articles use a full-bleed photo hero when a featured image is set.
- *
- * @return bool
+ * @return string
  */
-function travelseen_header_overlays_hero() {
-	// Category archives no longer use a navy hero (page-backed landings instead).
-	if ( ! is_singular() ) {
-		return false;
-	}
-
-	// All single posts with a featured image get the transparent header over the hero.
-	if ( is_singular( 'post' ) ) {
-		return (bool) has_post_thumbnail( get_queried_object_id() );
-	}
-
-	if ( ! function_exists( 'get_field' ) ) {
-		return false;
+function travelseen_first_page_layout() {
+	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
+		return '';
 	}
 
 	$sections = get_field( 'page_sections' );
 	if ( empty( $sections[0]['acf_fc_layout'] ) ) {
-		return false;
+		return '';
 	}
 
-	$layout = $sections[0]['acf_fc_layout'];
+	return (string) $sections[0]['acf_fc_layout'];
+}
 
-	return in_array( $layout, array( 'hero', 'jenside_hero', 'work_with_us_hero', 'meet_author' ), true );
+/**
+ * Header colour, overlay, and gradient for the current view.
+ *
+ * White / dark follows the Figma navigation types. Gradient is the navy fade
+ * on the white transparent nav, and is not used on every white header.
+ *
+ * @return array{
+ *   desk_overlay: bool,
+ *   mob_overlay: bool,
+ *   desk_type: string,
+ *   mob_type: string,
+ *   desk_gradient: bool,
+ *   mob_gradient: bool,
+ *   desk_solid: string,
+ *   mob_solid: string
+ * }
+ */
+function travelseen_header_nav_style() {
+	$style = array(
+		'desk_overlay'  => false,
+		'mob_overlay'   => false,
+		'desk_type'     => 'white',
+		'mob_type'      => 'white',
+		'desk_gradient' => false,
+		'mob_gradient'  => false,
+		'desk_solid'    => 'primary',
+		'mob_solid'     => 'primary',
+	);
+
+	$overlay_white = static function ( $gradient_desk, $gradient_mob ) use ( $style ) {
+		$style['desk_overlay']  = true;
+		$style['mob_overlay']   = true;
+		$style['desk_gradient'] = (bool) $gradient_desk;
+		$style['mob_gradient']  = (bool) $gradient_mob;
+		return $style;
+	};
+
+	if ( is_front_page() ) {
+		return $overlay_white( true, true );
+	}
+
+	if ( is_singular( 'post' ) && has_post_thumbnail( get_queried_object_id() ) ) {
+		$is_been_seen = function_exists( 'travelseen_post_has_been_seen' ) && travelseen_post_has_been_seen( get_queried_object_id() );
+		// Been & Seen articles use the gradient on both breakpoints. Standard articles use it on desktop only.
+		return $overlay_white( true, $is_been_seen );
+	}
+
+	$layout = travelseen_first_page_layout();
+
+	if ( in_array( $layout, array( 'hero', 'jenside_hero' ), true ) ) {
+		return $overlay_white( true, true );
+	}
+
+	if ( 'been_seen_hero' === $layout ) {
+		$style['desk_overlay'] = true;
+		$style['mob_type']     = 'dark';
+		$style['mob_solid']    = 'white';
+		return $style;
+	}
+
+	if ( 'meet_author' === $layout ) {
+		$style['desk_overlay'] = true;
+		$style['mob_overlay']  = true;
+		$style['desk_type']    = 'dark';
+		$style['mob_type']     = 'dark';
+		return $style;
+	}
+
+	if ( 'work_with_us_hero' === $layout ) {
+		// Work with us and Contact stay white with no mobile gradient. Category landings use the fade on both.
+		$plain_mobile = is_page( array( 'work-with-us', 'contact-us' ) );
+		return $overlay_white( true, ! $plain_mobile );
+	}
+
+	return $style;
+}
+
+/**
+ * True when the header should sit over a dark/photo hero on either breakpoint.
+ *
+ * @return bool
+ */
+function travelseen_header_overlays_hero() {
+	$style = travelseen_header_nav_style();
+
+	return ! empty( $style['desk_overlay'] ) || ! empty( $style['mob_overlay'] );
 }
 
 /**
