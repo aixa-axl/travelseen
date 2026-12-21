@@ -54,7 +54,7 @@ if ( empty( $nav['mob_overlay'] ) && 'white' === $nav['mob_solid'] ) {
 			<?php travelseen_the_social_icons( 'm-0 flex list-none items-center gap-3 p-0', 16 ); ?>
 		</div>
 
-		<div class="flex flex-col items-center justify-center gap-5">
+		<div class="flex flex-col items-center justify-center gap-[41px]">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col items-center no-underline">
 				<?php travelseen_the_logo( $logo, 'ts-header__mark h-[31px] w-[200px] max-w-[200px] object-contain', 'desktop' ); ?>
 			</a>
