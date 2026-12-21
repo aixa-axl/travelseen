@@ -1497,6 +1497,26 @@
     .ts-category-posts__card-title {
       font-size: 1.5rem; /* 24 */
     }
+
+    /* Desktop article cards: the whole card is 600px. */
+    .ts-category-posts__card {
+      height: 600px;
+    }
+
+    .ts-category-posts__card-link {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ts-category-posts__card-media {
+      flex: 1 1 auto;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+
+    .ts-category-posts__card-copy {
+      flex-shrink: 0;
+    }
   }
 
   /* Featured off: 3-column cards from tablet up, even with only 2 posts. */
@@ -2569,6 +2589,31 @@
 
   .ts-trending-image {
     @apply relative aspect-[4/5] w-full overflow-hidden bg-primary/10;
+  }
+
+  /* Desktop article cards: the whole card is 600px, image fills the rest. */
+  @media (min-width: 1280px) {
+    .ts-trending-card,
+    .ts-edit-card {
+      height: 600px;
+    }
+
+    .ts-trending-card > a,
+    .ts-edit-card > a {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ts-trending-card > a > div:last-child,
+    .ts-edit-card > a > div:last-child {
+      flex-shrink: 0;
+    }
+
+    .ts-trending-image {
+      flex: 1 1 auto;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
   }
 
   /**
