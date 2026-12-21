@@ -729,15 +729,57 @@
   })();
 
   /**
-   * Keep the header pinned, and switch overlay nav to a solid bar once the page moves.
+   * Keep the header available on scroll: hide it while scrolling down,
+   * and show it again as soon as the page moves up.
    */
   const header = document.querySelector('header.ts-header');
   if (header) {
+    let lastY = window.scrollY;
+    let downDistance = 0;
+    let ticking = false;
+
+    const menuIsOpen = function () {
+      const toggle = document.querySelector('[data-menu-toggle]');
+      return Boolean(toggle && toggle.getAttribute('aria-expanded') === 'true');
+    };
+
     const updateHeaderScroll = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
+      const y = window.scrollY;
+      const delta = y - lastY;
+
+      header.classList.toggle('is-scrolled', y > 12);
+
+      if (menuIsOpen() || y <= 12) {
+        header.classList.remove('is-nav-hidden');
+        downDistance = 0;
+      } else if (delta < 0) {
+        header.classList.remove('is-nav-hidden');
+        downDistance = 0;
+      } else if (delta > 0) {
+        downDistance += delta;
+        if (downDistance > 8) {
+          header.classList.add('is-nav-hidden');
+        }
+      }
+
+      lastY = y;
+      ticking = false;
     };
 
     updateHeaderScroll();
-    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeaderScroll);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    header.addEventListener('focusin', function () {
+      header.classList.remove('is-nav-hidden');
+    });
   }
 })();
