@@ -3069,8 +3069,8 @@
   .ts-bs-home__cta {
     position: relative;
     z-index: 30;
-    align-self: flex-end;
-    width: auto;
+    align-self: stretch;
+    width: 100%;
     pointer-events: auto;
     font-size: 0.875rem; /* 14 */
     line-height: 1.5;
@@ -3120,6 +3120,11 @@
     .ts-bs-home__excerpt {
       font-size: 0.875rem; /* 14 */
       line-height: 1.35;
+    }
+
+    .ts-bs-home__cta {
+      align-self: flex-end;
+      width: auto;
     }
   }
 
