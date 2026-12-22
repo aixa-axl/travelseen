@@ -1053,7 +1053,7 @@
                             "name": "show_view_all",
                             "aria-label": "",
                             "type": "true_false",
-                            "instructions": "Show the first 12 posts. When there are more, add a View all button that reveals the rest.",
+                            "instructions": "Show the featured story, then 12 cards. When there are more cards, add a View all button that reveals the rest. The featured story does not count toward the 12.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3647,5 +3647,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766400000
+    "modified": 1766401200
 }

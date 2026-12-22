@@ -5732,22 +5732,32 @@
 
 .ts-view-all__button {
   appearance: none;
-  background: transparent;
-  border: 0;
-  color: #0c1535;
+  background: #0c1535;
+  border: 1px solid #fff;
+  color: #fff;
   cursor: pointer;
   font-family: Inter, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  line-height: 1.4;
-  padding: 0;
+  line-height: 1.5;
+  padding: 0.5rem 1rem;
   text-decoration: none;
 }
 
-@media (min-width: 1280px) {
-  .ts-view-all__button {
-    font-size: 0.875rem;
-  }
+button.ts-view-all__button {
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ts-view-all__button:hover,
+.ts-view-all__button:focus-visible {
+  background: #fff;
+  border-color: #0c1535;
+  color: #0c1535;
+  font-weight: 400;
+  text-decoration: none;
 }
 
 .is-view-all-hidden {

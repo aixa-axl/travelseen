@@ -193,7 +193,7 @@ $header_classes = ( 'left' === $heading_align )
 
 		<?php if ( $can_view_all ) : ?>
 			<p class="ts-view-all">
-				<button class="ts-text-cta ts-view-all__button" type="button" data-view-all aria-expanded="false">
+				<button class="ts-subscribe-btn ts-view-all__button" type="button" data-view-all aria-expanded="false">
 					<?php esc_html_e( 'View all', 'travelseen' ); ?>
 				</button>
 			</p>

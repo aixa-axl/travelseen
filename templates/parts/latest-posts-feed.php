@@ -5,7 +5,7 @@
  * Used by category archives and the Category Posts page layout.
  * Expects: $heading (string), $posts (WP_Post[]).
  * Optional: $show_featured (bool, default true). When true, the first post is featured.
- * Optional: $show_view_all (bool). When true, show 12 posts, then a View all button for the rest.
+ * Optional: $show_view_all (bool). When true, show the featured story plus 12 cards, then a View all button for the rest.
  *
  * @package TravelSeen
  */
@@ -42,8 +42,6 @@ if ( ! isset( $show_featured ) || null === $show_featured || '' === $show_featur
 
 $show_view_all  = ! empty( $show_view_all );
 $view_all_limit = 12;
-$view_all_total = count( $feed_posts );
-$can_view_all   = $show_view_all && $view_all_total > $view_all_limit;
 
 $featured       = null;
 $rest           = $feed_posts;
@@ -64,6 +62,9 @@ if ( $show_featured ) {
 		travelseen_remember_featured_post( $featured );
 	}
 }
+
+// Featured story sits above the grid and does not count toward the 12 cards.
+$can_view_all = $show_view_all && count( $rest ) > $view_all_limit;
 
 /**
  * Strip leading em-dash from category labels (mark is drawn in CSS).
@@ -171,8 +172,7 @@ $ts_cat_label_text = static function ( $label ) {
 			<div class="<?php echo esc_attr( $grid_class ); ?>" role="list">
 				<?php foreach ( $rest as $rest_index => $post ) : ?>
 					<?php
-					$shown_before        = ( $featured instanceof WP_Post ? 1 : 0 ) + (int) $rest_index;
-					$hide_for_view_all   = $can_view_all && $shown_before >= $view_all_limit;
+					$hide_for_view_all   = $can_view_all && (int) $rest_index >= $view_all_limit;
 					$post_id             = $post->ID;
 					$permalink           = get_permalink( $post_id );
 					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
@@ -247,7 +247,7 @@ $ts_cat_label_text = static function ( $label ) {
 
 		<?php if ( $can_view_all ) : ?>
 			<p class="ts-view-all">
-				<button class="ts-text-cta ts-view-all__button" type="button" data-view-all aria-expanded="false">
+				<button class="ts-subscribe-btn ts-view-all__button" type="button" data-view-all aria-expanded="false">
 					<?php esc_html_e( 'View all', 'travelseen' ); ?>
 				</button>
 			</p>
