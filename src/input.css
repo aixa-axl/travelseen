@@ -4442,8 +4442,8 @@
     }
 
     /*
-     * Top: JS scales glyphs to full section width.
-     * Bottom “Track”: same font-size as top, right-aligned, own bottom band.
+     * Top and bottom “Track” share the 48px title size.
+     * Bottom stays right-aligned in its own bottom band.
      */
     .ts-jenside-wordmark-top,
     .ts-jenside-wordmark-bottom {
@@ -4470,7 +4470,7 @@
       left: -0.06em;
       right: 0;
       width: 100%;
-      font-size: 20cqi;
+      font-size: 48px;
       text-align: left;
     }
 
@@ -4479,7 +4479,7 @@
       left: auto;
       right: -0.04em;
       width: auto;
-      font-size: 20cqi;
+      font-size: 48px;
       text-align: right;
     }
 
