@@ -4438,7 +4438,7 @@
 
   @media (min-width: 1280px) {
     .ts-jenside-frame {
-      min-height: 1027px;
+      min-height: 0;
     }
 
     /*
@@ -4495,9 +4495,9 @@
     }
 
     .ts-jenside-shell {
-      min-height: 1027px;
-      /* Extra bottom padding reserves space for “Track” so content never overlaps it. */
-      padding: 282px 77px 220px 86px;
+      min-height: 0;
+      /* Padding follows the 10cqi titles, with a short gap before the content. */
+      padding: calc(10cqi * 1.1) 77px calc(10cqi * 0.92) 86px;
       gap: 0;
       max-width: none;
     }

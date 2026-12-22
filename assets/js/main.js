@@ -177,11 +177,16 @@
     }
 
     if (shell) {
-      const topHeight = top.offsetHeight || 0;
-      const bottomHeight = bottom ? bottom.offsetHeight || 0 : 0;
-      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 20) + 'px';
-      // Keep content clear of the right-aligned “Track” band.
-      shell.style.paddingBottom = Math.max(220, Math.ceil(bottomHeight * 0.7) + 40) + 'px';
+      const gap = 32;
+      const fontSize = parseFloat(window.getComputedStyle(top).fontSize) || 0;
+      const titleBottom = top.offsetTop + top.offsetHeight;
+      // Line box is shorter than the letters, so keep the descenders clear too.
+      shell.style.paddingTop = Math.ceil(titleBottom + fontSize * 0.16 + gap) + 'px';
+
+      if (bottom) {
+        const trackClearance = section.clientHeight - bottom.offsetTop;
+        shell.style.paddingBottom = Math.ceil(trackClearance + gap) + 'px';
+      }
     }
   };
 
