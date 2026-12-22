@@ -131,8 +131,8 @@
   });
 
   /**
-   * Jenside wordmarks — title size is fixed; bottom “Track”
-   * stays right-aligned in its own bottom band.
+   * Jenside wordmarks — size the title to the section cap
+   * (33% of the box height, and 275px) and keep both lines centred.
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -174,6 +174,37 @@
     top.style.fontSize = '';
     if (bottom) {
       bottom.style.fontSize = '';
+    }
+
+    const maxTextHeight = Math.min(section.clientHeight * 0.33, 275);
+    const maxTextWidth = section.clientWidth;
+    const fitLine = function (el) {
+      const fit = el.querySelector('.ts-jenside-wordmark-fit');
+      if (!fit || !maxTextHeight || !maxTextWidth) {
+        return 0;
+      }
+      el.style.fontSize = '100px';
+      const height = fit.getBoundingClientRect().height;
+      const width = fit.getBoundingClientRect().width;
+      if (!height || !width) {
+        return 0;
+      }
+      let size = 100 * (maxTextHeight / height);
+      const fittedWidth = width * (size / 100);
+      if (fittedWidth > maxTextWidth) {
+        size = size * (maxTextWidth / fittedWidth);
+      }
+      return size;
+    };
+
+    const topSize = fitLine(top);
+    const bottomSize = bottom ? fitLine(bottom) : topSize;
+    const size = Math.min(topSize || bottomSize, bottomSize || topSize);
+    if (size) {
+      top.style.fontSize = size + 'px';
+      if (bottom) {
+        bottom.style.fontSize = size + 'px';
+      }
     }
 
     if (shell) {

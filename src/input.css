@@ -4447,8 +4447,8 @@
     }
 
     /*
-     * Top and bottom “Track” share the 48px title size.
-     * Bottom stays right-aligned in its own bottom band.
+     * Title lines share one size, capped so the text is at most
+     * 33% of the section height and 275px. Both lines are centred.
      */
     .ts-jenside-wordmark-top,
     .ts-jenside-wordmark-bottom {
@@ -4462,7 +4462,7 @@
       font-family: "IvyOra Display", Georgia, serif;
       font-weight: 400;
       font-style: normal;
-      line-height: 0.78;
+      line-height: 1;
       letter-spacing: -0.04em;
       color: #f1fafd;
       white-space: nowrap;
@@ -4471,21 +4471,23 @@
     }
 
     .ts-jenside-wordmark-top {
-      top: -0.14em;
-      left: -0.06em;
+      top: 0;
+      left: 0;
       right: 0;
       width: 100%;
+      max-height: min(33%, 275px);
       font-size: 48px;
-      text-align: left;
+      text-align: center;
     }
 
     .ts-jenside-wordmark-bottom {
-      bottom: -0.12em;
-      left: auto;
-      right: -0.04em;
-      width: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-height: min(33%, 275px);
       font-size: 48px;
-      text-align: right;
+      text-align: center;
     }
 
     .ts-jenside-wordmark-fit {
