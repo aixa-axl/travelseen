@@ -131,8 +131,8 @@
   });
 
   /**
-   * Jenside wordmarks — top spans full section width; bottom “Track”
-   * matches that font-size, stays right-aligned in its own bottom band.
+   * Jenside wordmarks — title size comes from CSS; bottom “Track”
+   * stays right-aligned in its own bottom band.
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -174,22 +174,6 @@
     top.style.fontSize = '';
     if (bottom) {
       bottom.style.fontSize = '';
-    }
-
-    const target = section.clientWidth;
-    const textWidth = inner.getBoundingClientRect().width;
-    if (!target || !textWidth) {
-      return;
-    }
-
-    const computed = window.getComputedStyle(top);
-    const base = parseFloat(computed.fontSize) || 16;
-    const size = base * (target / textWidth) + 'px';
-
-    top.style.fontSize = size;
-    if (bottom) {
-      // Same size as top — do not stretch “Track” to full width.
-      bottom.style.fontSize = size;
     }
 
     if (shell) {
