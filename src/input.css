@@ -4505,8 +4505,8 @@
       box-sizing: border-box;
       height: 100%;
       min-height: 0;
-      /* Keep the 48px titles clear of the content inside the 100vh section. */
-      padding: 4.5rem 77px 4rem 86px;
+      /* Title bands are reserved by the wordmark fit so content stays between them. */
+      padding: calc(min(33vh, 275px) + 1rem) 77px calc(min(33vh, 275px) + 1rem) 86px;
       gap: 0;
       max-width: none;
     }
@@ -4572,6 +4572,10 @@
       height: 100%;
       max-height: 435px;
       min-height: 0;
+    }
+
+    .ts-jenside-card-link > div:not(.ts-jenside-card-image) {
+      flex-shrink: 0;
     }
 
     .ts-jenside-card-image {

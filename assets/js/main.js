@@ -199,17 +199,51 @@
 
     const topSize = fitLine(top);
     const bottomSize = bottom ? fitLine(bottom) : topSize;
-    const size = Math.min(topSize || bottomSize, bottomSize || topSize);
-    if (size) {
-      top.style.fontSize = size + 'px';
-      if (bottom) {
-        bottom.style.fontSize = size + 'px';
+    let size = Math.min(topSize || bottomSize, bottomSize || topSize);
+    const applySize = function (next) {
+      if (!next) {
+        return;
       }
-    }
+      top.style.fontSize = next + 'px';
+      if (bottom) {
+        bottom.style.fontSize = next + 'px';
+      }
+    };
+    applySize(size);
 
-    if (shell) {
-      shell.style.paddingTop = '';
-      shell.style.paddingBottom = '';
+    if (shell && size) {
+      const gap = 16;
+      const portrait = section.querySelector('.ts-jenside-portrait');
+      const intro = section.querySelector('.ts-jenside-intro');
+      let introNeed = 0;
+      if (intro) {
+        Array.prototype.forEach.call(intro.children, function (child) {
+          const style = window.getComputedStyle(child);
+          const margins = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+          if (child === portrait) {
+            introNeed += 200 + margins;
+            return;
+          }
+          introNeed += child.offsetHeight + margins;
+        });
+      }
+      let cardNeed = 0;
+      section.querySelectorAll('.ts-jenside-post-a, .ts-jenside-post-b').forEach(function (card) {
+        const copy = card.querySelector('h3') ? card.querySelector('h3').parentElement : null;
+        const marginTop = parseFloat(window.getComputedStyle(card).marginTop) || 0;
+        cardNeed = Math.max(cardNeed, marginTop + (copy ? copy.offsetHeight : 0) + 120);
+      });
+      const need = Math.max(introNeed, cardNeed);
+      const reserved = Math.ceil(top.offsetHeight) + Math.ceil(bottom ? bottom.offsetHeight : 0) + gap * 2;
+      const room = section.clientHeight - reserved;
+      if (need && room < need) {
+        const titleRoom = Math.max(0, (section.clientHeight - need - gap * 2) / 2);
+        const scale = titleRoom / Math.max(top.offsetHeight, 1);
+        size = Math.max(48, size * scale);
+        applySize(size);
+      }
+      shell.style.paddingTop = Math.ceil(top.offsetHeight) + gap + 'px';
+      shell.style.paddingBottom = Math.ceil(bottom ? bottom.offsetHeight : 0) + gap + 'px';
     }
   };
 
