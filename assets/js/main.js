@@ -131,8 +131,8 @@
   });
 
   /**
-   * Jenside wordmarks — top spans full section width; bottom “Track”
-   * matches that font-size, stays right-aligned in its own bottom band.
+   * Jenside wordmarks — title size is fixed; bottom “Track”
+   * stays right-aligned in its own bottom band.
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -176,28 +176,9 @@
       bottom.style.fontSize = '';
     }
 
-    const target = section.clientWidth;
-    const textWidth = inner.getBoundingClientRect().width;
-    if (!target || !textWidth) {
-      return;
-    }
-
-    const computed = window.getComputedStyle(top);
-    const base = parseFloat(computed.fontSize) || 16;
-    const size = base * (target / textWidth) + 'px';
-
-    top.style.fontSize = size;
-    if (bottom) {
-      // Same size as top — do not stretch “Track” to full width.
-      bottom.style.fontSize = size;
-    }
-
     if (shell) {
-      const topHeight = top.offsetHeight || 0;
-      const bottomHeight = bottom ? bottom.offsetHeight || 0 : 0;
-      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 20) + 'px';
-      // Keep content clear of the right-aligned “Track” band.
-      shell.style.paddingBottom = Math.max(220, Math.ceil(bottomHeight * 0.7) + 40) + 'px';
+      shell.style.paddingTop = '';
+      shell.style.paddingBottom = '';
     }
   };
 

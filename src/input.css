@@ -4437,13 +4437,18 @@
   }
 
   @media (min-width: 1280px) {
+    .ts-jenside {
+      height: 100vh;
+    }
+
     .ts-jenside-frame {
-      min-height: 1027px;
+      height: 100%;
+      min-height: 0;
     }
 
     /*
-     * Top: JS scales glyphs to full section width.
-     * Bottom “Track”: same font-size as top, right-aligned, own bottom band.
+     * Top and bottom “Track” share the 48px title size.
+     * Bottom stays right-aligned in its own bottom band.
      */
     .ts-jenside-wordmark-top,
     .ts-jenside-wordmark-bottom {
@@ -4470,7 +4475,7 @@
       left: -0.06em;
       right: 0;
       width: 100%;
-      font-size: 20cqi;
+      font-size: 48px;
       text-align: left;
     }
 
@@ -4479,7 +4484,7 @@
       left: auto;
       right: -0.04em;
       width: auto;
-      font-size: 20cqi;
+      font-size: 48px;
       text-align: right;
     }
 
@@ -4495,30 +4500,41 @@
     }
 
     .ts-jenside-shell {
-      min-height: 1027px;
-      /* Extra bottom padding reserves space for “Track” so content never overlaps it. */
-      padding: 282px 77px 220px 86px;
+      box-sizing: border-box;
+      height: 100%;
+      min-height: 0;
+      /* Keep the 48px titles clear of the content inside the 100vh section. */
+      padding: 4.5rem 77px 4rem 86px;
       gap: 0;
       max-width: none;
     }
 
     .ts-jenside-layout {
       display: flex;
+      flex: 1 1 auto;
       flex-direction: row;
       align-items: flex-start;
       width: 100%;
+      min-height: 0;
     }
 
     .ts-jenside-intro {
+      display: flex;
+      flex-direction: column;
       width: 338px;
+      height: 100%;
+      min-height: 0;
       flex-shrink: 0;
       gap: 0;
     }
 
     .ts-jenside-portrait {
       width: 338px;
-      height: 381px;
-      aspect-ratio: auto;
+      height: auto;
+      max-height: 381px;
+      aspect-ratio: 338 / 381;
+      flex: 0 1 381px;
+      min-height: 0;
       margin-bottom: 35px;
     }
 
@@ -4527,21 +4543,33 @@
     }
 
     .ts-jenside-post-a {
+      display: flex;
+      flex-direction: column;
       width: 331px;
+      height: calc(100% - 39px);
+      max-height: 435px;
+      min-height: 0;
       flex-shrink: 0;
       margin-left: 67px;
       margin-top: 39px;
     }
 
     .ts-jenside-post-b {
+      display: flex;
+      flex-direction: column;
       width: 331px;
+      height: calc(100% - 39px);
+      max-height: 435px;
+      min-height: 0;
       flex-shrink: 0;
       margin-left: 50px;
       margin-top: 39px;
     }
 
     .ts-jenside-card-link {
-      height: 435px;
+      height: 100%;
+      max-height: 435px;
+      min-height: 0;
     }
 
     .ts-jenside-card-image {
