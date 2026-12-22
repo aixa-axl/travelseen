@@ -131,8 +131,8 @@
   });
 
   /**
-   * Jenside wordmarks — size the title to the section cap
-   * (33% of the box height, and 275px) and keep both lines centred.
+   * Jenside wordmarks — title size is fixed; bottom “Track”
+   * stays right-aligned in its own bottom band.
    */
   const fitJensideWordmarks = function () {
     const section = document.querySelector('.ts-jenside');
@@ -176,74 +176,12 @@
       bottom.style.fontSize = '';
     }
 
-    const maxTextHeight = Math.min(section.clientHeight * 0.33, 275);
-    const maxTextWidth = section.clientWidth;
-    const fitLine = function (el) {
-      const fit = el.querySelector('.ts-jenside-wordmark-fit');
-      if (!fit || !maxTextHeight || !maxTextWidth) {
-        return 0;
-      }
-      el.style.fontSize = '100px';
-      const height = fit.getBoundingClientRect().height;
-      const width = fit.getBoundingClientRect().width;
-      if (!height || !width) {
-        return 0;
-      }
-      let size = 100 * (maxTextHeight / height);
-      const fittedWidth = width * (size / 100);
-      if (fittedWidth > maxTextWidth) {
-        size = size * (maxTextWidth / fittedWidth);
-      }
-      return size;
-    };
-
-    const topSize = fitLine(top);
-    const bottomSize = bottom ? fitLine(bottom) : topSize;
-    let size = Math.min(topSize || bottomSize, bottomSize || topSize);
-    const applySize = function (next) {
-      if (!next) {
-        return;
-      }
-      top.style.fontSize = next + 'px';
-      if (bottom) {
-        bottom.style.fontSize = next + 'px';
-      }
-    };
-    applySize(size);
-
-    if (shell && size) {
-      const gap = 16;
-      const portrait = section.querySelector('.ts-jenside-portrait');
-      const intro = section.querySelector('.ts-jenside-intro');
-      let introNeed = 0;
-      if (intro) {
-        Array.prototype.forEach.call(intro.children, function (child) {
-          const style = window.getComputedStyle(child);
-          const margins = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
-          if (child === portrait) {
-            introNeed += 200 + margins;
-            return;
-          }
-          introNeed += child.offsetHeight + margins;
-        });
-      }
-      let cardNeed = 0;
-      section.querySelectorAll('.ts-jenside-post-a, .ts-jenside-post-b').forEach(function (card) {
-        const copy = card.querySelector('h3') ? card.querySelector('h3').parentElement : null;
-        const marginTop = parseFloat(window.getComputedStyle(card).marginTop) || 0;
-        cardNeed = Math.max(cardNeed, marginTop + (copy ? copy.offsetHeight : 0) + 120);
-      });
-      const need = Math.max(introNeed, cardNeed);
-      const reserved = Math.ceil(top.offsetHeight) + Math.ceil(bottom ? bottom.offsetHeight : 0) + gap * 2;
-      const room = section.clientHeight - reserved;
-      if (need && room < need) {
-        const titleRoom = Math.max(0, (section.clientHeight - need - gap * 2) / 2);
-        const scale = titleRoom / Math.max(top.offsetHeight, 1);
-        size = Math.max(48, size * scale);
-        applySize(size);
-      }
-      shell.style.paddingTop = Math.ceil(top.offsetHeight) + gap + 'px';
-      shell.style.paddingBottom = Math.ceil(bottom ? bottom.offsetHeight : 0) + gap + 'px';
+    if (shell) {
+      const topHeight = top.offsetHeight || 0;
+      const bottomHeight = bottom ? bottom.offsetHeight || 0 : 0;
+      shell.style.paddingTop = Math.max(282, Math.ceil(topHeight) + 20) + 'px';
+      // Keep content clear of the right-aligned “Track” band.
+      shell.style.paddingBottom = Math.max(220, Math.ceil(bottomHeight * 0.7) + 40) + 'px';
     }
   };
 
