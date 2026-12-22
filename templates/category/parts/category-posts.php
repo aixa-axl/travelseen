@@ -16,7 +16,8 @@ if ( ! ( $term instanceof WP_Term ) ) {
 $term_id = (int) $term->term_id;
 
 /* translators: %s: category name */
-$heading = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
+$heading       = sprintf( __( 'The *latest* in %s', 'travelseen' ), strtolower( $term->name ) );
+$show_view_all = true;
 
 $query_args = array(
 	'post_type'           => 'post',

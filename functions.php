@@ -1650,7 +1650,11 @@ function travelseen_trending_last_days_posts( $count = 24, $days = 30 ) {
  * @return WP_Post[]
  */
 function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), $taxonomy = 'category' ) {
-	$count    = max( 1, (int) $count );
+	$count = (int) $count;
+	// 0 or negative returns every matching post, used by View all.
+	if ( $count <= 0 ) {
+		$count = -1;
+	}
 	$taxonomy = sanitize_key( (string) $taxonomy );
 	if ( ! $taxonomy ) {
 		$taxonomy = 'category';
@@ -1670,7 +1674,7 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
 					$posts[] = $post;
 				}
 			}
-			if ( count( $posts ) >= $count ) {
+			if ( $count > 0 && count( $posts ) >= $count ) {
 				break;
 			}
 		}
@@ -1785,7 +1789,10 @@ function travelseen_trending_posts( $selected, $count = 4, $term_ids = array(), 
  * @return WP_Post[]
  */
 function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), $taxonomy = 'category' ) {
-	$count      = max( 1, (int) $count );
+	$count = (int) $count;
+	if ( $count <= 0 ) {
+		$count = -1;
+	}
 	$taxonomy   = sanitize_key( (string) $taxonomy );
 	if ( ! $taxonomy ) {
 		$taxonomy = 'category';
@@ -1874,14 +1881,15 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), 
 		}
 
 		arsort( $dated, SORT_NUMERIC );
-		$term_ids = array_slice( array_keys( $dated ), 0, $count );
+		$dated_ids = array_keys( $dated );
+		$term_ids  = ( $count > 0 ) ? array_slice( $dated_ids, 0, $count ) : $dated_ids;
 	}
 
 	$posts = array();
 	$seen  = array();
 
 	foreach ( $term_ids as $term_id ) {
-		if ( count( $posts ) >= $count ) {
+		if ( $count > 0 && count( $posts ) >= $count ) {
 			break;
 		}
 		if ( $jen_ids && in_array( (int) $term_id, $jen_ids, true ) ) {

@@ -7,7 +7,7 @@
  * or use Last 30 days (Trending) feed: any post from the last 30 days
  * (Trending category/tag optional), minus Exclude from Trending / Jenside / Been & Seen.
  *
- * Fields: heading, feed_source, category, author, posts, posts_per_page, show_featured.
+ * Fields: heading, feed_source, category, author, posts, posts_per_page, show_featured, show_view_all.
  *
  * @package TravelSeen
  */
@@ -19,6 +19,7 @@ $author         = get_sub_field( 'author' );
 $selected       = get_sub_field( 'posts' );
 $posts_per_page = get_sub_field( 'posts_per_page' );
 $show_featured  = get_sub_field( 'show_featured' );
+$show_view_all  = (bool) get_sub_field( 'show_view_all' );
 
 $heading = is_string( $heading ) ? trim( $heading ) : '';
 
@@ -85,7 +86,7 @@ if ( '' === $heading ) {
 $posts = array();
 
 if ( 'last_30_days' === $feed_source ) {
-	if ( '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
+	if ( $show_view_all || '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
 		$per_page = -1;
 	} else {
 		$per_page = (int) $posts_per_page;
@@ -107,7 +108,8 @@ if ( 'last_30_days' === $feed_source ) {
 
 	if ( ! $posts ) {
 		// Empty / 0 / null → all matching posts (WP uses -1).
-		if ( '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
+		// View all needs the full list so the first 12 can be shown and the rest revealed.
+		if ( $show_view_all || '' === $posts_per_page || null === $posts_per_page || false === $posts_per_page ) {
 			$per_page = -1;
 		} else {
 			$per_page = (int) $posts_per_page;

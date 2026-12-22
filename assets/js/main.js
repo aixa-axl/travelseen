@@ -791,3 +791,30 @@
     });
   }
 })();
+
+/**
+ * Reveal the rest of a listing after View all.
+ */
+(function () {
+  document.querySelectorAll('[data-view-all]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const root = button.closest('[data-view-all-root]');
+      if (!root) {
+        return;
+      }
+
+      root.querySelectorAll('[data-view-all-item]').forEach(function (item) {
+        item.classList.remove('is-view-all-hidden');
+        item.removeAttribute('hidden');
+      });
+
+      button.setAttribute('aria-expanded', 'true');
+      const wrap = button.closest('.ts-view-all');
+      if (wrap) {
+        wrap.hidden = true;
+      } else {
+        button.hidden = true;
+      }
+    });
+  });
+})();

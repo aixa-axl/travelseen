@@ -3,7 +3,7 @@
  * Layout: Posts (card grid / carousel).
  *
  * Fields: heading, heading_emphasis, subtitle, heading_align, posts,
- * posts_count, categories, fill_width.
+ * posts_count, categories, fill_width, show_view_all.
  *
  * With Posts empty and no Categories: shows the N most recent posts
  * (excluding Jenside / Been & Seen) and updates as new posts publish.
@@ -19,6 +19,7 @@ $selected         = get_sub_field( 'posts' );
 $posts_count      = get_sub_field( 'posts_count' );
 $categories       = get_sub_field( 'categories' );
 $fill_width       = get_sub_field( 'fill_width' );
+$show_view_all    = ! is_singular( 'post' ) && (bool) get_sub_field( 'show_view_all' );
 
 if ( '' === $posts_count || null === $posts_count ) {
 	$posts_count = 3;
@@ -45,6 +46,8 @@ $is_article_posts = is_singular( 'post' ) && ! travelseen_post_has_been_seen( (i
 
 if ( $is_article_posts ) {
 	$posts = travelseen_article_posts_layout_posts( $selected, (int) $posts_count, $term_ids );
+} elseif ( $show_view_all ) {
+	$posts = travelseen_trending_posts( $selected, -1, $term_ids );
 } else {
 	$posts = travelseen_trending_posts( $selected, (int) $posts_count, $term_ids );
 }
@@ -54,6 +57,9 @@ $posts = travelseen_posts_without_featured( $posts );
 if ( ! $posts ) {
 	return;
 }
+
+$view_all_limit = 12;
+$can_view_all   = $show_view_all && count( $posts ) > $view_all_limit;
 
 $card_count = count( $posts );
 // Always a 3-column track so 2 posts stay card-sized (not stretched).
@@ -75,7 +81,7 @@ $header_classes = ( 'left' === $heading_align )
 	? 'flex w-full flex-col items-center gap-1 self-stretch text-center text-primary xl:items-start xl:text-left'
 	: 'flex flex-col items-center gap-1 text-center text-primary';
 ?>
-<section class="bg-white text-primary">
+<section class="bg-white text-primary"<?php echo $can_view_all ? ' data-view-all-root' : ''; ?>>
 	<div class="ts-section gap-10<?php echo 'left' === $heading_align ? ' xl:items-stretch' : ''; ?>">
 		<?php if ( $heading || $heading_emphasis || $subtitle ) : ?>
 			<header class="<?php echo esc_attr( $header_classes ); ?>">
@@ -104,8 +110,9 @@ $header_classes = ( 'left' === $heading_align )
 			role="list"
 		>
 			<?php
-			foreach ( $posts as $post ) :
+			foreach ( $posts as $post_index => $post ) :
 				setup_postdata( $post );
+				$hide_for_view_all = $can_view_all && (int) $post_index >= $view_all_limit;
 				$post_id   = $post->ID;
 				$permalink = get_permalink( $post_id );
 				$cat_label = travelseen_post_category_label( $post_id );
@@ -124,7 +131,7 @@ $header_classes = ( 'left' === $heading_align )
 					$show_been_seen_logo = true;
 				}
 				?>
-				<article class="ts-trending-card<?php echo $show_been_seen_logo ? ' ts-trending-card--been-seen' : ''; ?>" role="listitem">
+				<article class="ts-trending-card<?php echo $show_been_seen_logo ? ' ts-trending-card--been-seen' : ''; ?><?php echo $hide_for_view_all ? ' is-view-all-hidden' : ''; ?>" role="listitem"<?php echo $hide_for_view_all ? ' data-view-all-item hidden' : ''; ?>>
 					<a class="group flex h-full flex-col gap-3.5 text-inherit no-underline" href="<?php echo esc_url( $permalink ); ?>">
 						<div class="ts-trending-image">
 							<?php if ( $thumb_url ) : ?>
@@ -183,5 +190,13 @@ $header_classes = ( 'left' === $heading_align )
 			wp_reset_postdata();
 			?>
 		</div>
+
+		<?php if ( $can_view_all ) : ?>
+			<p class="ts-view-all">
+				<button class="ts-text-cta ts-view-all__button" type="button" data-view-all aria-expanded="false">
+					<?php esc_html_e( 'View all', 'travelseen' ); ?>
+				</button>
+			</p>
+		<?php endif; ?>
 	</div>
 </section>

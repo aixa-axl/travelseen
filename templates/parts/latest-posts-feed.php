@@ -5,6 +5,7 @@
  * Used by category archives and the Category Posts page layout.
  * Expects: $heading (string), $posts (WP_Post[]).
  * Optional: $show_featured (bool, default true). When true, the first post is featured.
+ * Optional: $show_view_all (bool). When true, show 12 posts, then a View all button for the rest.
  *
  * @package TravelSeen
  */
@@ -39,6 +40,11 @@ if ( ! isset( $show_featured ) || null === $show_featured || '' === $show_featur
 	$show_featured = (bool) $show_featured;
 }
 
+$show_view_all  = ! empty( $show_view_all );
+$view_all_limit = 12;
+$view_all_total = count( $feed_posts );
+$can_view_all   = $show_view_all && $view_all_total > $view_all_limit;
+
 $featured       = null;
 $rest           = $feed_posts;
 $been_seen_logo = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
@@ -70,7 +76,7 @@ $ts_cat_label_text = static function ( $label ) {
 	return preg_replace( '/^—\s*/u', '', $label );
 };
 ?>
-<section class="ts-category-posts bg-white text-primary" aria-label="<?php esc_attr_e( 'Latest articles', 'travelseen' ); ?>">
+<section class="ts-category-posts bg-white text-primary" aria-label="<?php esc_attr_e( 'Latest articles', 'travelseen' ); ?>"<?php echo $can_view_all ? ' data-view-all-root' : ''; ?>>
 	<div class="ts-category-posts__inner">
 		<?php if ( '' !== $heading ) : ?>
 			<header class="ts-category-posts__header">
@@ -163,8 +169,10 @@ $ts_cat_label_text = static function ( $label ) {
 			}
 			?>
 			<div class="<?php echo esc_attr( $grid_class ); ?>" role="list">
-				<?php foreach ( $rest as $post ) : ?>
+				<?php foreach ( $rest as $rest_index => $post ) : ?>
 					<?php
+					$shown_before        = ( $featured instanceof WP_Post ? 1 : 0 ) + (int) $rest_index;
+					$hide_for_view_all   = $can_view_all && $shown_before >= $view_all_limit;
 					$post_id             = $post->ID;
 					$permalink           = get_permalink( $post_id );
 					$show_been_seen_logo = travelseen_post_has_been_seen( $post_id );
@@ -180,7 +188,7 @@ $ts_cat_label_text = static function ( $label ) {
 						$thumb_alt = $title;
 					}
 					?>
-					<article class="ts-category-posts__card<?php echo $show_been_seen_logo ? ' ts-category-posts__card--been-seen' : ''; ?>" role="listitem">
+					<article class="ts-category-posts__card<?php echo $show_been_seen_logo ? ' ts-category-posts__card--been-seen' : ''; ?><?php echo $hide_for_view_all ? ' is-view-all-hidden' : ''; ?>" role="listitem"<?php echo $hide_for_view_all ? ' data-view-all-item hidden' : ''; ?>>
 						<a class="ts-category-posts__card-link group" href="<?php echo esc_url( $permalink ); ?>">
 							<div class="ts-category-posts__card-media">
 								<?php if ( $thumb_url ) : ?>
@@ -235,6 +243,14 @@ $ts_cat_label_text = static function ( $label ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
+		<?php endif; ?>
+
+		<?php if ( $can_view_all ) : ?>
+			<p class="ts-view-all">
+				<button class="ts-text-cta ts-view-all__button" type="button" data-view-all aria-expanded="false">
+					<?php esc_html_e( 'View all', 'travelseen' ); ?>
+				</button>
+			</p>
 		<?php endif; ?>
 	</div>
 </section>

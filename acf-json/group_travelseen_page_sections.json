@@ -1048,6 +1048,26 @@
                             "ui_off_text": "No"
                         },
                         {
+                            "key": "field_ts_category_posts_show_view_all",
+                            "label": "View all",
+                            "name": "show_view_all",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Show the first 12 posts. When there are more, add a View all button that reveals the rest.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "On",
+                            "ui_off_text": "Off"
+                        },
+                        {
                             "key": "field_ts_category_posts_posts",
                             "label": "Posts",
                             "name": "posts",
@@ -1924,6 +1944,26 @@
                             },
                             "message": "",
                             "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "On",
+                            "ui_off_text": "Off"
+                        },
+                        {
+                            "key": "field_ts_trending_show_view_all",
+                            "label": "View all",
+                            "name": "show_view_all",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Show the first 12 cards. When there are more, add a View all button that reveals the rest.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
                             "ui": 1,
                             "ui_on_text": "On",
                             "ui_off_text": "Off"
@@ -3607,5 +3647,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766074920
+    "modified": 1766400000
 }

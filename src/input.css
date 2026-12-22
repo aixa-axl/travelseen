@@ -5718,3 +5718,38 @@
     width: min(100% - 3rem, 74.375rem); /* fuller beach frame like Figma artboard */
   }
 }
+
+.ts-view-all {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
+
+.ts-view-all[hidden] {
+  display: none !important;
+}
+
+.ts-view-all__button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #0c1535;
+  cursor: pointer;
+  font-family: Inter, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 0;
+  text-decoration: none;
+}
+
+@media (min-width: 1280px) {
+  .ts-view-all__button {
+    font-size: 0.875rem;
+  }
+}
+
+.is-view-all-hidden {
+  display: none !important;
+}
