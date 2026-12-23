@@ -30,11 +30,28 @@ if ( is_array( $phones ) ) {
 		}
 		$slide_eyebrow = isset( $row['eyebrow'] ) && is_string( $row['eyebrow'] ) ? trim( $row['eyebrow'] ) : '';
 		$slide_heading = isset( $row['heading'] ) && is_string( $row['heading'] ) ? trim( $row['heading'] ) : '';
-		$slides[]      = array(
+		$slide_title = '' !== $slide_heading ? $slide_heading : $heading;
+		$layout      = 'default';
+		$layout_key  = strtolower( $slide_title );
+		if ( false !== strpos( $layout_key, 'newsletter' ) ) {
+			$layout = 'newsletter';
+		} elseif ( false !== strpos( $layout_key, 'podcast' ) ) {
+			$layout = 'podcast';
+		} elseif ( false !== strpos( $layout_key, 'content trip' ) || false !== strpos( $layout_key, 'creator' ) ) {
+			$layout = 'trips';
+		} elseif ( false !== strpos( $layout_key, 'event' ) ) {
+			$layout = 'events';
+		} elseif ( false !== strpos( $layout_key, 'social' ) ) {
+			$layout = 'social';
+		} elseif ( false !== strpos( $layout_key, 'editorial' ) ) {
+			$layout = 'editorial';
+		}
+		$slides[] = array(
 			'url'     => $url,
 			'alt'     => travelseen_image_alt( $row['image'] ),
 			'eyebrow' => '' !== $slide_eyebrow ? $slide_eyebrow : $eyebrow,
-			'heading' => '' !== $slide_heading ? $slide_heading : $heading,
+			'heading' => $slide_title,
+			'layout'  => $layout,
 		);
 	}
 }
@@ -98,7 +115,7 @@ $slide_count = count( $slides );
 				<div class="ts-wwu-editorial__viewport" data-wwu-phones-track>
 					<?php foreach ( $slides as $index => $slide ) : ?>
 						<figure
-							class="ts-wwu-editorial__slide<?php echo 0 === $index ? ' is-active' : ''; ?>"
+							class="ts-wwu-editorial__slide ts-wwu-editorial__slide--<?php echo esc_attr( $slide['layout'] ); ?><?php echo 0 === $index ? ' is-active' : ''; ?>"
 							data-wwu-phones-slide
 							data-index="<?php echo esc_attr( (string) $index ); ?>"
 							<?php echo 0 === $index ? '' : ' hidden'; ?>

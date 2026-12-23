@@ -222,7 +222,7 @@
     width: 100%;
     max-width: 80rem;
     margin: 0 auto;
-    padding: 2rem 1.5rem 1.5rem;
+    padding: 2rem 1.5rem; /* 32 / 24 — mobile Figma */
   }
 
   .ts-wwu-editorial__header {
@@ -335,119 +335,137 @@
     background: #fff;
   }
 
+  /* Tablet and desktop: Figma 1280×766 stage, scaled to the available width. */
   @media (min-width: 768px) {
-    .ts-wwu-editorial__inner {
-      gap: 1.75rem;
-      padding: 2.5rem 1.25rem 2rem;
-    }
-
-    .ts-wwu-editorial__header {
-      max-width: 28rem;
-      gap: 0.625rem;
-      min-height: 6.5625rem; /* 105 — room for a two-line heading */
-    }
-
-    .ts-wwu-editorial__eyebrow {
-      font-size: 0.875rem; /* 14 */
-    }
-
-    .ts-wwu-editorial__heading {
-      font-size: 2rem;
-    }
-
-    .ts-wwu-editorial__viewport {
-      max-width: 42rem;
-    }
-
-    .ts-wwu-editorial__pager {
-      gap: 0.5rem; /* 8 */
-    }
-  }
-
-  @media (min-width: 1280px) {
     .ts-wwu-editorial__inner {
       position: relative;
       display: block;
-      min-height: 47.875rem; /* 766 */
+      width: 100%;
       max-width: 80rem;
-      padding: 3.125rem 2.5rem 2.5rem; /* 50 / 40 */
+      aspect-ratio: 1280 / 766;
+      min-height: 0;
+      padding: 0;
     }
 
-    /* White title on navy */
     .ts-wwu-editorial__header {
       position: absolute;
-      top: 3.125rem; /* 50 */
-      left: 2.5rem; /* 40 */
+      top: 6.527%; /* 50 / 766 */
+      left: 3.125%; /* 40 / 1280 */
       z-index: 2;
       align-items: flex-start;
       width: auto;
-      max-width: 22.5rem; /* 360 */
+      max-width: none;
       min-height: 0;
-      gap: 1.25rem; /* 20 */
-      padding: 0;
-      background: transparent;
+      gap: 1.25rem;
       text-align: left;
-      color: #fff;
     }
 
     .ts-wwu-editorial__eyebrow {
-      font-size: 0.875rem; /* 14 */
-      color: #fff;
+      font-size: clamp(0.75rem, 1.1vw, 0.875rem);
     }
 
     .ts-wwu-editorial__heading {
-      font-size: 2rem; /* 32 */
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
       line-height: 1;
-      color: #fff;
+      white-space: nowrap;
     }
 
-    .ts-wwu-editorial__showcase {
-      position: absolute;
-      top: 7.5rem; /* ~120 */
-      right: 0;
-      left: 27rem; /* clears title card */
-      align-items: flex-end;
-      gap: 1rem;
-      width: auto;
-    }
-
+    .ts-wwu-editorial__showcase,
     .ts-wwu-editorial__viewport {
+      position: absolute;
+      inset: 0;
+      width: auto;
       max-width: none;
-      width: 100%;
-      height: 38.875rem; /* 622 — fits the 766px band with the pager */
-      overflow: hidden;
+      height: auto;
     }
 
     .ts-wwu-editorial__slide {
-      min-height: 0;
-      height: 100%;
-      max-height: 100%;
+      position: absolute;
+      display: block;
+      height: auto;
     }
 
     .ts-wwu-editorial__slide-img {
       width: 100%;
-      height: auto;
-      max-height: 100%;
+      height: 100%;
       object-fit: contain;
       object-position: center;
     }
 
+    .ts-wwu-editorial__slide--editorial {
+      top: 15.666%;
+      left: 33.828%;
+      width: 66.172%;
+      height: 78.721%;
+    }
+
+    .ts-wwu-editorial__slide--social {
+      top: 25.196%;
+      left: 9.844%;
+      width: 80.313%;
+      height: 56.397%;
+    }
+
+    .ts-wwu-editorial__slide--events {
+      top: 5.875%;
+      left: 32.422%;
+      width: 63.125%;
+      height: 84.465%;
+    }
+
+    .ts-wwu-editorial__slide--trips {
+      top: 16.580%;
+      left: 33.828%;
+      width: 66.172%;
+      height: 76.893%;
+    }
+
+    .ts-wwu-editorial__slide--podcast {
+      top: 7.311%;
+      left: 33.203%;
+      width: 61.094%;
+      height: 81.723%;
+    }
+
+    .ts-wwu-editorial__slide--newsletter {
+      top: 0;
+      left: 34.531%;
+      width: 65.469%;
+      height: 116.841%;
+    }
+
     .ts-wwu-editorial__pager {
+      position: absolute;
+      top: 93.342%; /* 715 / 766 */
+      right: 4.453%; /* (1280 - 971 - 252) / 1280 */
+      left: auto;
+      z-index: 2;
       justify-content: flex-end;
-      width: 100%;
-      padding-right: 2.5rem;
-      max-width: 100%;
+      gap: 0.5rem;
+      width: auto;
     }
 
     .ts-wwu-editorial__dot {
-      width: 1.8125rem; /* 29 */
+      width: 1.8125rem;
       height: 0.5rem;
-      background: rgba(241, 250, 253, 0.4);
     }
 
     .ts-wwu-editorial__dot.is-active {
-      width: 3.0625rem; /* 49 */
-      background: #fff;
+      width: 3.0625rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ts-wwu-editorial__header {
+      gap: 1.25rem; /* 20 */
+    }
+
+    .ts-wwu-editorial__eyebrow {
+      font-size: 0.875rem; /* 14 */
+    }
+
+    .ts-wwu-editorial__heading {
+      font-size: 2rem; /* 32 */
     }
   }
 
