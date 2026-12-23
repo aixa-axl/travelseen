@@ -654,6 +654,15 @@
       min-height: 0;
       max-height: none;
     }
+
+    .ts-why-ts--about-hero .ts-why-ts__copy {
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .ts-why-ts--about-hero .ts-why-ts__text {
+      margin-top: 0;
+    }
   }
 
   /**
