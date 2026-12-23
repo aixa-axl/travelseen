@@ -4606,8 +4606,8 @@
 
     .ts-jenside-shell {
       min-height: 0;
-      /* Padding follows the 10cqi titles, with a short gap before the content. */
-      padding: calc(10cqi * 1.1) 77px calc(10cqi * 0.92) 86px;
+      /* Top padding follows the 10cqi title, with a short gap before the content. */
+      padding: calc(10cqi * 1.1) 77px 5rem 86px;
       gap: 0;
       max-width: none;
     }

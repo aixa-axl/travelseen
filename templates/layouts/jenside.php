@@ -79,11 +79,8 @@ if ( ! $has_heading && ! $portrait_url && ! $bio && ! $posts ) {
 	<?php if ( $has_heading ) : ?>
 		<p class="ts-jenside-wordmark-top" aria-hidden="true">
 			<span class="ts-jenside-wordmark-fit">
-				<span><?php echo esc_html( $heading_prefix ); ?></span><em><?php echo esc_html( $heading_emphasis ); ?></em>
+				<span><?php echo esc_html( $heading_prefix ); ?></span><em><?php echo esc_html( $heading_emphasis ); ?></em><span><?php echo esc_html( $heading_suffix ); ?></span>
 			</span>
-		</p>
-		<p class="ts-jenside-wordmark-bottom" aria-hidden="true">
-			<span class="ts-jenside-wordmark-fit"><?php echo esc_html( trim( $heading_suffix ) ); ?></span>
 		</p>
 	<?php endif; ?>
 
