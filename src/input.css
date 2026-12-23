@@ -640,6 +640,8 @@
   @media (min-width: 1280px) {
     .ts-why-ts--about-hero {
       height: 100vh;
+      min-height: 0;
+      max-height: 900px;
     }
 
     .ts-why-ts--about-hero .ts-why-ts__shell {
