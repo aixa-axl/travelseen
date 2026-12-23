@@ -4,7 +4,9 @@
  *
  * Fields: heading, subtitle, tags, posts, posts_count.
  * Topic nav filters the feed in-place (WordPress tags).
- * Default panel: latest post per topic (first is featured).
+ * Default panel: latest unused post per topic (first is featured).
+ * If shared latest posts leave the row short, fill with the next
+ * most recent posts from those topics.
  * Filtered panel: latest posts from the selected tag.
  *
  * @package TravelSeen
@@ -33,6 +35,18 @@ $term_ids    = travelseen_term_ids_from_field( $tags );
 $nav_terms   = travelseen_edit_nav_terms( $term_ids, 'post_tag' );
 
 $default_posts = travelseen_trending_posts( $selected, $posts_count, $term_ids, 'post_tag' );
+
+// Manual picks stay as chosen. Auto feeds prefer each tag's latest post,
+// then fill to the post count only when no other tag has an unused latest post.
+if ( ( ! is_array( $selected ) || ! $selected ) && count( $default_posts ) < $posts_count ) {
+	$fill_term_ids = $term_ids;
+	if ( ! $fill_term_ids ) {
+		foreach ( $nav_terms as $term ) {
+			$fill_term_ids[] = (int) $term->term_id;
+		}
+	}
+	$default_posts = travelseen_edit_backfill_posts( $default_posts, $posts_count, $fill_term_ids );
+}
 
 $filter_feeds = array();
 foreach ( $nav_terms as $term ) {

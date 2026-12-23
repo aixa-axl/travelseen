@@ -1954,6 +1954,87 @@ function travelseen_latest_posts_per_category( $count = 4, $term_ids = array(), 
 }
 
 /**
+ * Fill The TravelSeen Edit default feed up to $count.
+ *
+ * The unfiltered feed prefers the latest unused post from each tag.
+ * A later post is added only when every tag's latest post is already
+ * shown, or belongs to a tag that has no other unused latest post,
+ * and the row is still short of $count.
+ *
+ * @param WP_Post[] $posts    Posts already chosen for the default feed.
+ * @param int       $count    Target number of posts.
+ * @param int[]     $term_ids Tag term IDs used by the Edit feed.
+ * @return WP_Post[]
+ */
+function travelseen_edit_backfill_posts( $posts, $count, $term_ids ) {
+	$count    = max( 1, (int) $count );
+	$term_ids = array_values( array_filter( array_map( 'intval', (array) $term_ids ) ) );
+	$filled   = array();
+	$seen     = array();
+
+	if ( is_array( $posts ) ) {
+		foreach ( $posts as $post ) {
+			if ( ! ( $post instanceof WP_Post ) || isset( $seen[ $post->ID ] ) ) {
+				continue;
+			}
+			$seen[ (int) $post->ID ] = true;
+			$filled[]                = $post;
+			if ( count( $filled ) >= $count ) {
+				return $filled;
+			}
+		}
+	}
+
+	$needed = $count - count( $filled );
+	if ( $needed <= 0 || ! $term_ids ) {
+		return $filled;
+	}
+
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $needed,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+		'post__not_in'        => array_map( 'intval', array_keys( $seen ) ),
+		'tax_query'           => array(
+			array(
+				'taxonomy' => 'post_tag',
+				'field'    => 'term_id',
+				'terms'    => $term_ids,
+			),
+		),
+	);
+
+	if ( is_singular( 'post' ) ) {
+		$query_args['post__not_in'][] = (int) get_queried_object_id();
+		$query_args['post__not_in']   = array_values( array_unique( array_map( 'intval', $query_args['post__not_in'] ) ) );
+	}
+
+	$query_args = travelseen_query_args_exclude_latest_from_jen( $query_args );
+	$query_args = travelseen_query_args_exclude_been_seen( $query_args );
+	$query_args = travelseen_query_args_exclude_featured( $query_args );
+
+	$query = new WP_Query( $query_args );
+	if ( ! empty( $query->posts ) ) {
+		foreach ( $query->posts as $post ) {
+			if ( ! ( $post instanceof WP_Post ) || isset( $seen[ $post->ID ] ) ) {
+				continue;
+			}
+			$seen[ (int) $post->ID ] = true;
+			$filled[]                = $post;
+			if ( count( $filled ) >= $count ) {
+				break;
+			}
+		}
+	}
+
+	return $filled;
+}
+
+/**
  * Whether a category term is the Been & Seen brand category.
  *
  * Matches common slugs/names: been-seen, been_seen, been-and-seen, "Been & Seen".
