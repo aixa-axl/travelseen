@@ -6,14 +6,17 @@ on:
       - main
   workflow_dispatch:
 
-# SFTP deploy (port 2222) — works while WP Engine SSH Gateway is offline.
-#
-# Required repository secrets:
-#   WPE_SFTP_USERNAME  — Users & SFTP → SFTP username
-#   WPE_SFTP_PASSWORD  — that user's password
+# Deploys run one at a time so two pushes can't overlap.
+concurrency:
+  group: wpe-deploy
+  cancel-in-progress: false
+
+# Required repository secret:
+#   WPE_SSH_PRIVATE_KEY — private key authorised on both WP Engine environments
+#                         (travelseen1stg and travelseen1)
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,47 +32,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Tailwind CSS
-        run: npm run build
-
-      - name: Prepare deploy package
-        run: |
-          set -euo pipefail
-          rm -rf .deploy-tmp
-          mkdir -p .deploy-tmp
-          rsync -a \
-            --exclude-from=.deployignore \
-            --exclude '.deploy-tmp' \
-            --exclude '.ftp-deploy-sync-state.json' \
-            ./ .deploy-tmp/
-
-      - name: Install lftp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-
-      - name: Deploy via SFTP
+      - name: Install SSH key
         env:
-          SFTP_HOST: travelseen1stg.sftp.wpengine.com
-          SFTP_PORT: '2222'
-          SFTP_USER: ${{ secrets.WPE_SFTP_USERNAME }}
-          SFTP_PASS: ${{ secrets.WPE_SFTP_PASSWORD }}
-          REMOTE_DIR: /wp-content/themes/travelseen
+          WPE_SSH_PRIVATE_KEY: ${{ secrets.WPE_SSH_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-
-          if [ -z "${SFTP_USER:-}" ] || [ -z "${SFTP_PASS:-}" ]; then
-            echo "Missing WPE_SFTP_USERNAME or WPE_SFTP_PASSWORD secret"
+          if [ -z "${WPE_SSH_PRIVATE_KEY:-}" ]; then
+            echo "Missing WPE_SSH_PRIVATE_KEY secret"
             exit 1
           fi
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$WPE_SSH_PRIVATE_KEY" > "$HOME/.ssh/wpe_deploy"
+          chmod 600 "$HOME/.ssh/wpe_deploy"
+          echo "WPE_SSH_KEY=$HOME/.ssh/wpe_deploy" >> "$GITHUB_ENV"
 
-          echo "Deploying .deploy-tmp → sftp://${SFTP_HOST}:${SFTP_PORT}${REMOTE_DIR}"
-
-          lftp -u "${SFTP_USER},${SFTP_PASS}" "sftp://${SFTP_HOST}:${SFTP_PORT}" -e "
-            set sftp:auto-confirm yes
-            set net:max-retries 3
-            set net:timeout 20
-            # WP Engine SFTP allows file transfer but not chmod — skip perms.
-            mirror --reverse --delete --verbose --parallel=4 --no-perms .deploy-tmp ${REMOTE_DIR}
-            bye
-          "
-
-          echo "Deploy complete."
+      - name: Deploy to staging and production
+        run: scripts/deploy.sh all

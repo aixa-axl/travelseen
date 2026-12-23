@@ -494,6 +494,10 @@
 
     let index = 0;
     let touchStartX = 0;
+    let timer = null;
+    const AUTO_MS = 5000;
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const show = function (next) {
       index = ((next % slides.length) + slides.length) % slides.length;
@@ -525,10 +529,28 @@
       });
     };
 
+    const stopAuto = function () {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startAuto = function () {
+      if (reducedMotion || document.hidden) {
+        return;
+      }
+      stopAuto();
+      timer = window.setInterval(function () {
+        show(index + 1);
+      }, AUTO_MS);
+    };
+
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
         const i = parseInt(dot.getAttribute('data-index') || '0', 10);
         show(i);
+        startAuto();
       });
     });
 
@@ -539,6 +561,7 @@
           return;
         }
         touchStartX = event.changedTouches[0].clientX;
+        stopAuto();
       },
       { passive: true }
     );
@@ -547,16 +570,36 @@
       'touchend',
       function (event) {
         if (!event.changedTouches || !event.changedTouches[0]) {
+          startAuto();
           return;
         }
         const dx = event.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) < 40) {
-          return;
+        if (Math.abs(dx) >= 40) {
+          show(index + (dx < 0 ? 1 : -1));
         }
-        show(index + (dx < 0 ? 1 : -1));
+        startAuto();
       },
       { passive: true }
     );
+
+    root.addEventListener('mouseenter', stopAuto);
+    root.addEventListener('mouseleave', startAuto);
+    root.addEventListener('focusin', stopAuto);
+    root.addEventListener('focusout', function () {
+      if (!root.contains(document.activeElement)) {
+        startAuto();
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopAuto();
+      } else {
+        startAuto();
+      }
+    });
+
+    startAuto();
   });
 
   /**

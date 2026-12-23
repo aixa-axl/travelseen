@@ -1,0 +1,17 @@
+---
+description: Deploying TravelSeen theme changes to WP Engine
+alwaysApply: true
+---
+
+# Deploying
+
+After any theme change, deploy to **both** WP Engine environments with:
+
+```bash
+scripts/deploy.sh all   # staging (travelseen1stg) + production (travelseen1)
+```
+
+- `scripts/deploy.sh prd` or `scripts/deploy.sh stg` targets a single environment.
+- The script runs `npm run build`, uploads only files whose checksum differs (respecting `.deployignore`), runs `php -l` on changed PHP files and flushes the WP cache.
+- Production: https://travelseen1.wpenginepowered.com/ — Staging: https://travelseen1stg.wpenginepowered.com/
+- Theme files only. Content changes (ACF field values, media) live in each site's database and must be applied to production separately, e.g. with `wp` over SSH.
