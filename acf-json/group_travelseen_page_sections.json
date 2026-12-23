@@ -1779,6 +1779,26 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_ts_intro_heading",
+                            "label": "Title",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional. Leave empty to hide. Wrap italic words in *asterisks*.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
                             "key": "field_ts_intro_text",
                             "label": "Body text",
                             "name": "text",
@@ -3689,5 +3709,5 @@
     "description": "Flexible layouts shared by pages, diary posts.",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766401200
+    "modified": 1798032500
 }
