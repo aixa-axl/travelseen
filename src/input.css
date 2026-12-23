@@ -4580,7 +4580,7 @@
       left: -0.06em;
       right: 0;
       width: 100%;
-      font-size: 10cqi;
+      font-size: 12cqi;
       text-align: left;
     }
 
@@ -4606,8 +4606,8 @@
 
     .ts-jenside-shell {
       min-height: 0;
-      /* Top padding follows the 10cqi title, with a short gap before the content. */
-      padding: calc(10cqi * 1.1) 77px 5rem 86px;
+      /* Top padding follows the 12cqi title, with a short gap before the content. */
+      padding: calc(12cqi * 1.1) 77px 5rem 86px;
       gap: 0;
       max-width: none;
     }
