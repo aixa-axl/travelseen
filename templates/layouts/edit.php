@@ -44,7 +44,7 @@ if ( ! $default_posts && ! $heading && ! $subtitle && ! $nav_terms ) {
 }
 ?>
 <section class="bg-white text-primary" data-edit-section>
-	<div class="ts-section !items-stretch gap-7 xl:gap-20 xl:pb-20 xl:pt-5">
+	<div class="ts-section !items-stretch gap-7 xl:gap-20 xl:pb-20 xl:pt-10">
 		<header class="flex w-full flex-col items-center gap-3.5 text-center xl:flex-row xl:items-end xl:justify-between xl:gap-6 xl:text-left">
 			<div class="flex w-full flex-col gap-1 xl:w-auto">
 				<?php if ( $heading ) : ?>
