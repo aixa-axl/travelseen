@@ -28,9 +28,13 @@ if ( is_array( $phones ) ) {
 		if ( ! $url ) {
 			continue;
 		}
-		$slides[] = array(
-			'url' => $url,
-			'alt' => travelseen_image_alt( $row['image'] ),
+		$slide_eyebrow = isset( $row['eyebrow'] ) && is_string( $row['eyebrow'] ) ? trim( $row['eyebrow'] ) : '';
+		$slide_heading = isset( $row['heading'] ) && is_string( $row['heading'] ) ? trim( $row['heading'] ) : '';
+		$slides[]      = array(
+			'url'     => $url,
+			'alt'     => travelseen_image_alt( $row['image'] ),
+			'eyebrow' => '' !== $slide_eyebrow ? $slide_eyebrow : $eyebrow,
+			'heading' => '' !== $slide_heading ? $slide_heading : $heading,
 		);
 	}
 }
@@ -47,15 +51,44 @@ $slide_count = count( $slides );
 	<?php echo $slide_count > 1 ? ' data-wwu-phones' : ''; ?>
 >
 	<div class="ts-wwu-editorial__inner">
-		<?php if ( '' !== $eyebrow || '' !== $heading ) : ?>
+		<?php
+		$has_slide_copy = false;
+		foreach ( $slides as $slide ) {
+			if ( '' !== $slide['eyebrow'] || '' !== $slide['heading'] ) {
+				$has_slide_copy = true;
+				break;
+			}
+		}
+		?>
+		<?php if ( $has_slide_copy || '' !== $eyebrow || '' !== $heading ) : ?>
 			<header class="ts-wwu-editorial__header">
-				<?php if ( '' !== $eyebrow ) : ?>
-					<p class="ts-wwu-editorial__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
-				<?php endif; ?>
-				<?php if ( '' !== $heading ) : ?>
-					<h2 class="ts-wwu-editorial__heading">
-						<?php echo travelseen_format_title( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-					</h2>
+				<?php if ( $slides ) : ?>
+					<?php foreach ( $slides as $index => $slide ) : ?>
+						<div
+							class="ts-wwu-editorial__header-item<?php echo 0 === $index ? ' is-active' : ''; ?>"
+							data-wwu-phones-copy
+							data-index="<?php echo esc_attr( (string) $index ); ?>"
+							<?php echo 0 === $index ? '' : ' hidden'; ?>
+						>
+							<?php if ( '' !== $slide['eyebrow'] ) : ?>
+								<p class="ts-wwu-editorial__eyebrow"><?php echo esc_html( $slide['eyebrow'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( '' !== $slide['heading'] ) : ?>
+								<h2 class="ts-wwu-editorial__heading">
+									<?php echo travelseen_format_title( $slide['heading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+								</h2>
+							<?php endif; ?>
+						</div>
+					<?php endforeach; ?>
+				<?php else : ?>
+					<?php if ( '' !== $eyebrow ) : ?>
+						<p class="ts-wwu-editorial__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
+					<?php endif; ?>
+					<?php if ( '' !== $heading ) : ?>
+						<h2 class="ts-wwu-editorial__heading">
+							<?php echo travelseen_format_title( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+						</h2>
+					<?php endif; ?>
 				<?php endif; ?>
 			</header>
 		<?php endif; ?>

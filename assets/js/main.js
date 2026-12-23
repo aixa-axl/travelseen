@@ -485,6 +485,7 @@
    */
   document.querySelectorAll('[data-wwu-phones]').forEach(function (root) {
     const slides = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-slide]'));
+    const copies = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-copy]'));
     const dots = Array.prototype.slice.call(root.querySelectorAll('[data-wwu-phones-dot]'));
 
     if (slides.length < 2 || dots.length < 2) {
@@ -504,6 +505,16 @@
           slide.removeAttribute('hidden');
         } else {
           slide.setAttribute('hidden', '');
+        }
+      });
+
+      copies.forEach(function (copy, i) {
+        const active = i === index;
+        copy.classList.toggle('is-active', active);
+        if (active) {
+          copy.removeAttribute('hidden');
+        } else {
+          copy.setAttribute('hidden', '');
         }
       });
 

@@ -279,8 +279,17 @@
     width: 100%;
   }
 
-  .ts-wwu-editorial__slide[hidden] {
+  .ts-wwu-editorial__slide[hidden],
+  .ts-wwu-editorial__header-item[hidden] {
     display: none !important;
+  }
+
+  .ts-wwu-editorial__header-item {
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+    gap: inherit;
+    width: 100%;
   }
 
   .ts-wwu-editorial__slide-img {
@@ -351,7 +360,7 @@
       padding: 3.125rem 2.5rem 2.5rem; /* 50 / 40 */
     }
 
-    /* White title card — Figma Frame 293 */
+    /* White title on navy */
     .ts-wwu-editorial__header {
       position: absolute;
       top: 3.125rem; /* 50 */
@@ -361,21 +370,21 @@
       width: auto;
       max-width: 22.5rem; /* 360 */
       gap: 1.25rem; /* 20 */
-      padding: 1.25rem; /* 20 */
-      background: #fff;
+      padding: 0;
+      background: transparent;
       text-align: left;
-      color: #0c1535;
+      color: #fff;
     }
 
     .ts-wwu-editorial__eyebrow {
       font-size: 0.875rem; /* 14 */
-      color: #0c1535;
+      color: #fff;
     }
 
     .ts-wwu-editorial__heading {
       font-size: 2rem; /* 32 */
       line-height: 1;
-      color: #0c1535;
+      color: #fff;
     }
 
     .ts-wwu-editorial__showcase {

@@ -600,6 +600,48 @@
                             "rows_per_page": 20,
                             "sub_fields": [
                                 {
+                                    "key": "field_ts_wwu_ed_phone_eyebrow",
+                                    "label": "Eyebrow",
+                                    "name": "eyebrow",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional. Leave blank to use the section Eyebrow above.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "How we can work together",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_wwu_ed_phones"
+                                },
+                                {
+                                    "key": "field_ts_wwu_ed_phone_heading",
+                                    "label": "Heading",
+                                    "name": "heading",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional. Wrap italic words in *asterisks*. Leave blank to use the section Heading above.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "Editorial and storytelling",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_ts_wwu_ed_phones"
+                                },
+                                {
                                     "key": "field_ts_wwu_ed_phone_image",
                                     "label": "Image",
                                     "name": "image",
