@@ -66,8 +66,12 @@ $card_count = count( $posts );
 $cols       = 3;
 $fill_width = (bool) $fill_width;
 
-$section_been_seen = travelseen_categories_include_been_seen( $categories );
-$been_seen_logo    = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
+$section_been_seen    = travelseen_categories_include_been_seen( $categories );
+$been_seen_logo       = TRAVELSEEN_URI . '/assets/images/logo-been-seen.png';
+$is_homepage_trending = is_front_page() && (
+	'trending' === get_row_layout()
+	|| 0 === strcasecmp( trim( (string) $heading . ' ' . (string) $heading_emphasis ), 'Trending now' )
+);
 
 $track_class = 'ts-trending-track w-full';
 if ( $fill_width ) {
@@ -115,7 +119,9 @@ $header_classes = ( 'left' === $heading_align )
 				$hide_for_view_all = $can_view_all && (int) $post_index >= $view_all_limit;
 				$post_id   = $post->ID;
 				$permalink = get_permalink( $post_id );
-				$cat_label = travelseen_post_category_label( $post_id );
+				$cat_label = $is_homepage_trending
+					? travelseen_post_tag_label( $post_id )
+					: travelseen_post_category_label( $post_id );
 				$byline    = travelseen_post_byline( $post_id );
 				$date      = get_the_date( 'F j, Y', $post_id );
 				$title     = get_the_title( $post_id );

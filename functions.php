@@ -1421,6 +1421,45 @@ function travelseen_post_category_label( $post_id = 0, $exclude_been_seen = fals
 }
 
 /**
+ * Card tag-only line, e.g. "— Travel, Style".
+ *
+ * @param int $post_id Post ID.
+ * @param int $limit   Max tags (0 = all). Cards use 3.
+ * @return string
+ */
+function travelseen_post_tag_label( $post_id = 0, $limit = 3 ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$tags = get_the_tags( $post_id );
+	if ( ! is_array( $tags ) || ! $tags ) {
+		return '';
+	}
+
+	$names = array();
+	foreach ( $tags as $term ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+		$name = trim( (string) $term->name );
+		if ( '' !== $name && ! in_array( $name, $names, true ) ) {
+			$names[] = $name;
+		}
+		if ( $limit > 0 && count( $names ) >= $limit ) {
+			break;
+		}
+	}
+
+	if ( ! $names ) {
+		return '';
+	}
+
+	return '— ' . implode( ', ', $names );
+}
+
+/**
  * Apply an author filter to WP_Query args.
  *
  * Uses Co-Authors Plus author taxonomy when that plugin is active;
