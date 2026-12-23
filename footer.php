@@ -122,7 +122,7 @@ $col_list        = 'm-0 flex list-none flex-wrap items-center justify-center gap
 				</div>
 			</div>
 			<p class="m-0 font-sans text-xs uppercase leading-tight text-white xl:text-sm">
-				&copy; <?php echo esc_html( sprintf( 'Copyright %s {%s}', $copyright, gmdate( 'Y' ) ) ); ?>
+				&copy; <?php echo esc_html( sprintf( 'Copyright %s %s', $copyright, gmdate( 'Y' ) ) ); ?>
 			</p>
 		</div>
 	</div>
