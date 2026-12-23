@@ -107,7 +107,7 @@ $slide_count = count( $slides );
 								src="<?php echo esc_url( $slide['url'] ); ?>"
 								alt="<?php echo esc_attr( $slide['alt'] ); ?>"
 								class="ts-wwu-editorial__slide-img"
-								loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"
+								loading="eager"
 								decoding="async"
 							/>
 						</figure>
