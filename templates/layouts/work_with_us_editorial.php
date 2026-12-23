@@ -120,13 +120,30 @@ $slide_count = count( $slides );
 							data-index="<?php echo esc_attr( (string) $index ); ?>"
 							<?php echo 0 === $index ? '' : ' hidden'; ?>
 						>
-							<img
-								src="<?php echo esc_url( $slide['url'] ); ?>"
-								alt="<?php echo esc_attr( $slide['alt'] ); ?>"
-								class="ts-wwu-editorial__slide-img"
-								loading="eager"
-								decoding="async"
-							/>
+							<?php if ( 'newsletter' === $slide['layout'] ) : ?>
+								<img
+									src="<?php echo esc_url( TRAVELSEEN_URI . '/assets/images/wwu-newsletter-site.png' ); ?>"
+									alt=""
+									class="ts-wwu-editorial__news-site"
+									loading="eager"
+									decoding="async"
+								/>
+								<img
+									src="<?php echo esc_url( TRAVELSEEN_URI . '/assets/images/wwu-newsletter-phone.png' ); ?>"
+									alt="<?php echo esc_attr( $slide['alt'] ); ?>"
+									class="ts-wwu-editorial__news-phone"
+									loading="eager"
+									decoding="async"
+								/>
+							<?php else : ?>
+								<img
+									src="<?php echo esc_url( $slide['url'] ); ?>"
+									alt="<?php echo esc_attr( $slide['alt'] ); ?>"
+									class="ts-wwu-editorial__slide-img"
+									loading="eager"
+									decoding="async"
+								/>
+							<?php endif; ?>
 						</figure>
 					<?php endforeach; ?>
 				</div>
