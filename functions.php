@@ -2234,6 +2234,29 @@ function travelseen_redirect_category_landing_pages() {
 add_action( 'template_redirect', 'travelseen_redirect_category_landing_pages' );
 
 /**
+ * Old exclusive offers lived at /holidays/{slug}/. Send those URLs to the posts.
+ */
+function travelseen_redirect_legacy_holiday_urls() {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	if ( ! is_string( $path ) || ! preg_match( '#^/holidays/([^/]+)/?$#', $path, $matches ) ) {
+		return;
+	}
+
+	$post = get_page_by_path( $matches[1], OBJECT, 'post' );
+	if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status ) {
+		return;
+	}
+
+	wp_safe_redirect( get_permalink( $post ), 301 );
+	exit;
+}
+add_action( 'template_redirect', 'travelseen_redirect_legacy_holiday_urls' );
+
+/**
  * “View” row action on Categories list → live landing URL.
  *
  * @param array   $actions Row actions.
