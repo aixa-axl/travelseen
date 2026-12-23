@@ -641,14 +641,12 @@
     .ts-why-ts--about-hero {
       height: 100vh;
       min-height: 0;
-      max-height: 900px;
+      max-height: 800px;
     }
 
     .ts-why-ts--about-hero .ts-why-ts__shell {
       height: 100%;
       min-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
       justify-content: center;
     }
 
