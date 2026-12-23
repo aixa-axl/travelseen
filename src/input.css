@@ -471,8 +471,9 @@
     .ts-wwu-editorial__news-site {
       top: 0;
       left: 30.191%;
-      width: 69.809%;
+      width: calc(69.809% + max(0px, (100vw - 80rem) / 2));
       height: 100%;
+      object-position: top center;
     }
 
     .ts-wwu-editorial__news-phone {
