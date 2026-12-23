@@ -310,12 +310,14 @@
     height: auto;
   }
 
-  .ts-wwu-editorial__slide--newsletter {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 838 / 766;
-    overflow: hidden;
+  @media (max-width: 767.98px) {
+    .ts-wwu-editorial__slide.ts-wwu-editorial__slide--newsletter {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 838 / 766;
+      overflow: hidden;
+    }
   }
 
   .ts-wwu-editorial__news-site,
